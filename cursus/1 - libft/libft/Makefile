@@ -1,24 +1,90 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2024/02/25 09:31:37 by as-rakot          #+#    #+#              #
+#    Updated: 2024/02/25 16:57:37 by as-rakot         ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
 # Arguments
 NAME		= libft.a
 CFLAGS		= -Wall -Wextra -Werror
 
 # Sources
-OBJ_FILES	= ft_isascii.o
+SRC_FILES	=	ft_isalpha.c \
+				ft_isdigit.c \
+				ft_isalnum.c \
+				ft_isascii.c \
+				ft_isprint.c \
+				ft_strlen.c \
+				ft_memset.c \
+				ft_bzero.c \
+				ft_memcpy.c \
+				ft_memmove.c \
+				ft_strlcpy.c
+
+OBJ_FILES	= 	ft_isalpha.o \
+				ft_isdigit.o \
+				ft_isalnum.o \
+				ft_isascii.o \
+				ft_isprint.o \
+				ft_strlen.o \
+				ft_memset.o \
+				ft_bzero.o \
+				ft_memcpy.o \
+				ft_memmove.o \
+				ft_strlcpy.o
 
 all: ${NAME}
 
 ${NAME}: ${OBJ_FILES}
-	cc ${CFLAGS} -c -I . ${OBJ_FILES} -o ${NAME}
-	ar rcs ${NAME} ${OBJ_FILES}
+	#cc ${CFLAGS} -c ${OBJ_FILES} -o ${NAME}
+	ar -rc ${NAME} ${OBJ_FILES}
+
+ft_isalpha.o: ft_isalpha.c
+	cc ${CFLAGS} -c ft_isalpha.c -o ft_isalpha.o
+
+ft_isdigit.o: ft_isdigit.c
+	cc ${CFLAGS} -c ft_isdigit.c -o ft_isdigit.o
+
+ft_isalnum.o: ft_isalnum.c
+	cc ${CFLAGS} -c ft_isalnum.c -o ft_isalnum.o
 
 ft_isascii.o: ft_isascii.c
 	cc ${CFLAGS} -c ft_isascii.c -o ft_isascii.o
+
+ft_isprint.o: ft_isprint.c
+	cc ${CFLAGS} -c ft_isprint.c -o ft_isprint.o
+
+ft_strlen.o: ft_strlen.c
+	cc ${CFLAGS} -c ft_strlen.c -o ft_strlen.o
+
+ft_memset.o : ft_memset.c
+	cc ${CFLAGS} -c ft_memset.c -o ft_memset.o
+
+ft_bzero.o: ft_bzero.c
+	cc ${CFLAGS} -c ft_bzero.c -o ft_bzero.o
+
+ft_memcpy.o: ft_memcpy.c
+	cc ${CFLAGS} -c ft_memcpy.c -o ft_memcpy.o
+
+ft_memmove.o: ft_memmove.c
+	cc ${CFLAGS} -c ft_memmove.c -o ft_memmove.o
+
+ft_strlcpy.o: ft_strlcpy.c
+	cc ${CFLAGS} -c ft_strlcpy.c -o ft_strlcpy.o
+
+bonus:
 
 clean:
 	rm -rf *.o
 
 # Suppression de l'executable
-fclean:
+fclean: clean
 	rm -rf ${NAME}
 
 re: fclean all
