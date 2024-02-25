@@ -8,10 +8,11 @@ OBJ_FILES	= ft_isascii.o
 all: ${NAME}
 
 ${NAME}: ${OBJ_FILES}
-	cc ${OBJ_FILES} -o ${NAME}
+	cc ${CFLAGS} -c -I . ${OBJ_FILES} -o ${NAME}
+	ar rcs ${NAME} ${OBJ_FILES}
 
 ft_isascii.o: ft_isascii.c
-	cc -c ft_isascii.c -o ft_isascii.o
+	cc ${CFLAGS} -c ft_isascii.c -o ft_isascii.o
 
 clean:
 	rm -rf *.o
