@@ -12,80 +12,80 @@
 
 # Arguments
 NAME		= libft.a
-CFLAGS		= -Wall -Wextra -Werror
+CFLAGS		= -Wall -Wextra -Werror -I.
 
 # Sources
 SRC_FILES	=	ft_isalpha.c \
-			ft_isdigit.c \
-			ft_isalnum.c \
-			ft_isascii.c \
-			ft_isprint.c \
-			ft_strlen.c \
-			ft_memset.c \
-			ft_bzero.c \
-			ft_memcpy.c \
-			ft_memmove.c \
-			ft_strlcpy.c
+				ft_isdigit.c \
+				ft_isalnum.c \
+				ft_isascii.c \
+				ft_isprint.c \
+				ft_strlen.c \
+				ft_memset.c \
+				ft_bzero.c \
+				ft_memcpy.c \
+				ft_memmove.c \
+				ft_strlcpy.c
 
 OBJ_FILES	= 	ft_isalpha.o \
-			ft_isdigit.o \
-			ft_isalnum.o \
-			ft_isascii.o \
-			ft_isprint.o \
-			ft_strlen.o \
-			ft_memset.o \
-			ft_bzero.o \
-			ft_memcpy.o \
-			ft_memmove.o \
-			ft_strlcpy.o
+				ft_isdigit.o \
+				ft_isalnum.o \
+				ft_isascii.o \
+				ft_isprint.o \
+				ft_strlen.o \
+				ft_memset.o \
+				ft_bzero.o \
+				ft_memcpy.o \
+				ft_memmove.o \
+				ft_strlcpy.o
 
-all: ${NAME}
+all: $(NAME)
 
-${NAME}: ${OBJ_FILES}
-	#cc ${CFLAGS} -c ${OBJ_FILES} -o ${NAME}
-	ar -rcs ${NAME} ${OBJ_FILES}
+$(NAME): $(OBJ_FILES) libft.h
+	#cc $(CFLAGS) -c $(OBJ_FILES) -o $(NAME)
+	ar rcs $(NAME) $(OBJ_FILES)
 
 ft_isalpha.o: ft_isalpha.c
-	cc ${CFLAGS} -c ft_isalpha.c -o ft_isalpha.o
+	gcc $(CFLAGS) -c ft_isalpha.c -o ft_isalpha.o
 
 ft_isdigit.o: ft_isdigit.c
-	cc ${CFLAGS} -c ft_isdigit.c -o ft_isdigit.o
+	gcc $(CFLAGS) -c ft_isdigit.c -o ft_isdigit.o
 
 ft_isalnum.o: ft_isalnum.c
-	cc ${CFLAGS} -c ft_isalnum.c -o ft_isalnum.o
+	gcc $(CFLAGS) -c ft_isalnum.c -o ft_isalnum.o
 
 ft_isascii.o: ft_isascii.c
-	cc ${CFLAGS} -c ft_isascii.c -o ft_isascii.o
+	gcc $(CFLAGS) -c ft_isascii.c -o ft_isascii.o
 
 ft_isprint.o: ft_isprint.c
-	cc ${CFLAGS} -c ft_isprint.c -o ft_isprint.o
+	gcc $(CFLAGS) -c ft_isprint.c -o ft_isprint.o
 
 ft_strlen.o: ft_strlen.c
-	cc ${CFLAGS} -c ft_strlen.c -o ft_strlen.o
+	gcc $(CFLAGS) -c ft_strlen.c -o ft_strlen.o
 
 ft_memset.o: ft_memset.c
-	cc ${CFLAGS} -c ft_memset.c -o ft_memset.o
+	gcc $(CFLAGS) -c ft_memset.c -o ft_memset.o
 
 ft_bzero.o: ft_bzero.c
-	cc ${CFLAGS} -c ft_bzero.c -o ft_bzero.o
+	gcc $(CFLAGS) -c ft_bzero.c -o ft_bzero.o
 
 ft_memcpy.o: ft_memcpy.c
-	cc ${CFLAGS} -c ft_memcpy.c -o ft_memcpy.o
+	gcc $(CFLAGS) -c ft_memcpy.c -o ft_memcpy.o
 
 ft_memmove.o: ft_memmove.c
-	cc ${CFLAGS} -c ft_memmove.c -o ft_memmove.o
+	gcc $(CFLAGS) -c ft_memmove.c -o ft_memmove.o
 
 ft_strlcpy.o: ft_strlcpy.c
-	cc ${CFLAGS} -c ft_strlcpy.c -o ft_strlcpy.o
+	gcc $(CFLAGS) -c ft_strlcpy.c -o ft_strlcpy.o
 
-bonus:
+# bonus:
 
 clean:
 	rm -rf *.o
 
 # Suppression de l'executable
 fclean: clean
-	rm -rf ${NAME}
+	rm -rf $(NAME)
 
 re: fclean all
 
