@@ -20,9 +20,13 @@ void	*ft_memmove(void *dest, const void *src, size_t n)
 
 	i = -1;
 	str_dest = dest;
-	while (*((char *)src + ++i))
-		*(str_src + i) = *((int *)src + i);
-	while (n--)
-		*(str_dest + n) = *((char *)str_src + n);
+	if (n)
+	{
+		while (++i < n)
+			*(str_src + i) = *((int *)(src + i));
+		i = -1;
+		while (++i < n)
+			str_dest[i] = *((char *)(str_src + i));
+	}
 	return (dest);
 }
