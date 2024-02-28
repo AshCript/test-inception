@@ -30,16 +30,16 @@ int	ft_strlcat(char *dst, const char *src, size_t size)
 	else
 		applied_size = ft_strlen(dst) + ft_strlen(src);
 
-	i = ft_strlen(dst) - 1;
-	while (src[++i - ft_strlen(dst) + 1] != '\0' && i < applied_size - 1)
-		dst[i] = src[i - ft_strlen(dst) + 1];
+	i = initial_size_dst - 1;
+	while (src[++i - initial_size_dst] != '\0' && i < applied_size)
+		dst[i] = src[i - initial_size_dst];
 	//if (i >= size){
 		dst[i] = '\0';
 	//}
-	if (initial_size_dst + ft_strlen(src) >= applied_size)
+	if (initial_size_dst < (int)size)
 	{
-		return (ft_strlen(src) + applied_size);
+		return (ft_strlen(src) + initial_size_dst);
 	} else {
-		return (initial_size_dst - 1 + ft_strlen(src));
+		return (applied_size + ft_strlen(src));
 	}
 }
