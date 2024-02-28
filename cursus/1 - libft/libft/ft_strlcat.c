@@ -18,22 +18,28 @@ int	ft_strlcat(char *dst, const char *src, size_t size)
 {
 	size_t	i;
 	int		initial_size_dst;
+	size_t	applied_size;
 
 	initial_size_dst = ft_strlen(dst);
 
-	if(size == 0){
+	if (size == 0){
 		return ft_strlen(src);
 	}
-	i = -1;
-	while (src[++i] != '\0' && i < size - ft_strlen(src) - initial_size_dst + 1)
-		dst[initial_size_dst + i] = src[i];
+	if (ft_strlen(dst) + ft_strlen(src) > size)
+		applied_size = size;
+	else
+		applied_size = ft_strlen(dst) + ft_strlen(src);
+
+	i = ft_strlen(dst) - 1;
+	while (src[++i - ft_strlen(dst) + 1] != '\0' && i < applied_size - 1)
+		dst[i] = src[i - ft_strlen(dst) + 1];
 	//if (i >= size){
-		dst[initial_size_dst + i] = '\0';
+		dst[i] = '\0';
 	//}
-	if (ft_strlen(src) + size - initial_size_dst > 0)
+	if (initial_size_dst + ft_strlen(src) >= applied_size)
 	{
-		return (initial_size_dst + ft_strlen(src));
+		return (ft_strlen(src) + applied_size);
 	} else {
-		return (ft_strlen(src) + size);
+		return (initial_size_dst - 1 + ft_strlen(src));
 	}
 }
