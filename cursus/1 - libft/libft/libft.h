@@ -27,4 +27,5 @@ void	*ft_memmove(void *dest, const void *src, size_t n);
 int		ft_strlcpy(char *dst, const char *src, size_t size);
 int		ft_strlcat(char *dst, const char *src, size_t size);
 int		ft_toupper(int c);
+int		ft_tolower(int c);
 #endif
