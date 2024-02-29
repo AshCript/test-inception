@@ -28,7 +28,8 @@ SRC_FILES	=	ft_isalpha.c \
 				ft_strlcpy.c \
 				ft_strlcat.c \
 				ft_toupper.c \
-				ft_tolower.c
+				ft_tolower.c \
+				ft_strchr.c
 
 OBJ_FILES	= 	ft_isalpha.o \
 				ft_isdigit.o \
@@ -43,8 +44,8 @@ OBJ_FILES	= 	ft_isalpha.o \
 				ft_strlcpy.o \
 				ft_strlcat.o \
 				ft_toupper.o \
-				ft_tolower.o
-
+				ft_tolower.o \
+				ft_strchr.o
 all: $(NAME)
 
 $(NAME): $(OBJ_FILES) libft.h
@@ -92,6 +93,9 @@ ft_toupper.o: ft_toupper.c
 
 ft_tolower.o: ft_tolower.c
 	gcc $(CFLAGS) -c ft_tolower.c -o ft_tolower.o
+
+ft_strchr.o: ft_strchr.c
+	gcc $(CFLAGS) -c ft_strchr.c -o ft_strchr.o
 
 # bonus:
 
