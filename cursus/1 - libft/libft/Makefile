@@ -6,7 +6,7 @@
 #    By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/02/25 09:31:37 by as-rakot          #+#    #+#              #
-#    Updated: 2024/02/25 16:57:37 by as-rakot         ###   ########.fr        #
+#    Updated: 2024/03/03 12:42:57 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -29,7 +29,13 @@ SRC_FILES	=	ft_isalpha.c \
 				ft_strlcat.c \
 				ft_toupper.c \
 				ft_tolower.c \
-				ft_strchr.c
+				ft_strchr.c \
+				ft_strrchr.c \
+				ft_strncmp.c \
+				ft_memchr.c \
+				ft_memcmp.c \
+				ft_strnstr.c \
+				ft_atoi.c
 
 OBJ_FILES	= 	ft_isalpha.o \
 				ft_isdigit.o \
@@ -45,7 +51,14 @@ OBJ_FILES	= 	ft_isalpha.o \
 				ft_strlcat.o \
 				ft_toupper.o \
 				ft_tolower.o \
-				ft_strchr.o
+				ft_strchr.o \
+				ft_strrchr.o \
+				ft_strncmp.o \
+				ft_memchr.o \
+				ft_memcmp.o \
+				ft_strnstr.o \
+				ft_atoi.o
+				
 all: $(NAME)
 
 $(NAME): $(OBJ_FILES) libft.h
@@ -96,6 +109,24 @@ ft_tolower.o: ft_tolower.c
 
 ft_strchr.o: ft_strchr.c
 	gcc $(CFLAGS) -c ft_strchr.c -o ft_strchr.o
+
+ft_strrchr.o: ft_strrchr.c
+	gcc $(CFLAGS) -c ft_strrchr.c -o ft_strrchr.o
+
+ft_strncmp.o: ft_strncmp.c
+	gcc $(CFLAGS) -c ft_strncmp.c -o ft_strncmp.o
+
+ft_memchr.o: ft_memchr.c
+	gcc $(CFLAGS) -c ft_memchr.c -o ft_memchr.o
+
+ft_memcmp.o: ft_memcmp.c
+	gcc $(CFLAGS) -c ft_memcmp.c -o ft_memcmp.o
+
+ft_strnstr.o: ft_strnstr.c
+	gcc $(CFLAGS) -c ft_strnstr.c -o ft_strnstr.o
+
+ft_atoi.o: ft_atoi.c
+	gcc $(CFLAGS) -c ft_atoi.c -o ft_atoi.o
 
 # bonus:
 
