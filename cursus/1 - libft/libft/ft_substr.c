@@ -1,0 +1,36 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_substr.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: as-rakot <asjosvah@42student.fr>           +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/03/07 22:29:39 by as-rakot          #+#    #+#             */
+/*   Updated: 2024/03/07 22:29:39 by as-rakot         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include <stddef.h>
+#include <stdlib.h>
+#include "libft.h"
+
+char	*ft_substr(char const *s, unsigned int start, size_t len)
+{
+	char				*out;
+	unsigned int		i;
+	unsigned int		size;
+
+	size = len;
+	out = malloc(sizeof(char) * size + 1);
+	out[0] = '\0';
+	if (out == (char *) NULL || start > ft_strlen(s))
+		return (out);
+	i = start;
+	while (s[i] != '\0' && i - start < len)
+	{
+		out[i - start] = s[i];
+		i++;
+	}
+	out[i - start] = '\0';
+	return (out);
+}
