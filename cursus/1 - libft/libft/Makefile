@@ -37,7 +37,8 @@ SRC_FILES	=	ft_isalpha.c \
 				ft_strnstr.c \
 				ft_atoi.c \
 				ft_calloc.c \
-				ft_strdup.c
+				ft_strdup.c \
+				ft_substr.c
 
 OBJ_FILES	= 	ft_isalpha.o \
 				ft_isdigit.o \
@@ -61,7 +62,8 @@ OBJ_FILES	= 	ft_isalpha.o \
 				ft_strnstr.o \
 				ft_atoi.o \
 				ft_calloc.o \
-				ft_strdup.o
+				ft_strdup.o \
+				ft_substr.o
 
 all: $(NAME)
 
@@ -137,6 +139,9 @@ ft_calloc.o: ft_calloc.c
 
 ft_strdup.o: ft_strdup.c
 	gcc $(CFLAGS) -c ft_strdup.c -o ft_strdup.o
+
+ft_substr.o: ft_substr.c
+	gcc $(CFLAGS) -c ft_substr.c -o ft_substr.o
 
 # bonus:
 
