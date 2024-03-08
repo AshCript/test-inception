@@ -1,0 +1,78 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strtrim.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/03/08 13:01:10 by as-rakot          #+#    #+#             */
+/*   Updated: 2024/03/08 14:51:35 by as-rakot         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include <stddef.h>
+#include <stdlib.h>
+#include "libft.h"
+
+int	ft_is_char_exist(char const *s, char c)
+{
+	while (*s)
+	{
+		if (*s == c)
+			return (1);
+		s++;
+	}
+	return (0);
+}
+
+int	ft_compute(char const *set, char const *str, int index, int is_incr)
+{
+	if (is_incr)
+	{
+		while (1)
+		{
+			if (!ft_is_char_exist(set, str[index]))
+				break ;
+			index++;
+		}
+	}
+	else
+	{
+		while (1)
+		{
+			if (!ft_is_char_exist(set, str[index]))
+				break ;
+			index--;
+		}
+	}
+	return (index);
+}
+
+char	*ft_strtrim(char const *s1, char const *set)
+{
+	char	*out;
+	int		s1_len;
+	int		start;
+	int		end;
+	int		i;
+
+	s1_len = ft_strlen(s1);
+	start = 0;
+	end = s1_len - 1;
+	start = ft_compute(set, s1, start, 1);
+	end = ft_compute(set, s1, end, 0);
+	out = malloc(sizeof(char) * (end - start + 2));
+	if (out == (char *) NULL)
+		return (out);
+	out[0] = '\0';
+	i = start - 1;
+	if (!start && !end)
+		return (out);
+	if (i + 1 < end)
+	{
+		while (++i <= end)
+			out[i - start] = s1[i];
+		out[i - start] = '\0';
+	}
+	return (out);
+}
