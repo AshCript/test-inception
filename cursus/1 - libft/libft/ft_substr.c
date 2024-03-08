@@ -6,7 +6,7 @@
 /*   By: as-rakot <asjosvah@42student.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/07 22:29:39 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/07 22:29:39 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/08 12:17:57 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,10 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	unsigned int		i;
 	unsigned int		size;
 
-	size = len;
-	out = malloc(sizeof(char) * size + 1);
+	size = (unsigned int)len + 1;
+	if (ft_strlen(s) - start < len)
+		size = ft_strlen(s) - start + 1;
+	out = malloc(sizeof(char) * size);
 	out[0] = '\0';
 	if (out == (char *) NULL || start > ft_strlen(s))
 		return (out);
