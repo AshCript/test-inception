@@ -6,7 +6,7 @@
 #    By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/02/25 09:31:37 by as-rakot          #+#    #+#              #
-#    Updated: 2024/03/03 12:42:57 by as-rakot         ###   ########.fr        #
+#    Updated: 2024/03/08 14:59:30 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -38,7 +38,10 @@ SRC_FILES	=	ft_isalpha.c \
 				ft_atoi.c \
 				ft_calloc.c \
 				ft_strdup.c \
-				ft_substr.c
+				ft_substr.c \
+				ft_strjoin.c \
+				ft_strtrim.c \
+				ft_split.c
 
 OBJ_FILES	= 	ft_isalpha.o \
 				ft_isdigit.o \
@@ -63,7 +66,10 @@ OBJ_FILES	= 	ft_isalpha.o \
 				ft_atoi.o \
 				ft_calloc.o \
 				ft_strdup.o \
-				ft_substr.o
+				ft_substr.o \
+				ft_strjoin.o \
+				ft_strtrim.o \
+				ft_split.o
 
 all: $(NAME)
 
@@ -142,6 +148,15 @@ ft_strdup.o: ft_strdup.c
 
 ft_substr.o: ft_substr.c
 	gcc $(CFLAGS) -c ft_substr.c -o ft_substr.o
+
+ft_strjoin.o: ft_strjoin.c
+	gcc $(CFLAGS) -c ft_strjoin.c -o ft_strjoin.o
+
+ft_strtrim.o: ft_strtrim.c
+	gcc $(CFLAGS) -c ft_strtrim.c -o ft_strtrim.o
+
+ft_split.o: ft_split.c
+	gcc $(CFLAGS) -c ft_split.c -o ft_split.o
 
 # bonus:
 
