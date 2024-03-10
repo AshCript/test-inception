@@ -6,7 +6,7 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/08 13:01:10 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/08 14:51:35 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/10 15:41:59 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ int	ft_is_char_exist(char const *s, char c)
 	return (0);
 }
 
-int	ft_compute(char const *set, char const *str, int index, int is_incr)
+int	ft_compute_trim(char const *set, char const *str, int index, int is_incr)
 {
 	if (is_incr)
 	{
@@ -59,8 +59,8 @@ char	*ft_strtrim(char const *s1, char const *set)
 	s1_len = ft_strlen(s1);
 	start = 0;
 	end = s1_len - 1;
-	start = ft_compute(set, s1, start, 1);
-	end = ft_compute(set, s1, end, 0);
+	start = ft_compute_trim(set, s1, start, 1);
+	end = ft_compute_trim(set, s1, end, 0);
 	out = malloc(sizeof(char) * (end - start + 2));
 	if (out == (char *) NULL)
 		return (out);
