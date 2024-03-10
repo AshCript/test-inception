@@ -6,7 +6,7 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/02/25 17:25:20 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/08 16:14:09 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/10 13:51:30 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,4 +55,3 @@ int	ft_strlcat(char *dst, const char *src, size_t size)
 	dst[i] = '\0';
 	return (len);
 }
-
