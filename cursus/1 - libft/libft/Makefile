@@ -6,7 +6,7 @@
 #    By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/02/25 09:31:37 by as-rakot          #+#    #+#              #
-#    Updated: 2024/03/08 14:59:30 by as-rakot         ###   ########.fr        #
+#    Updated: 2024/03/10 15:39:31 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -41,7 +41,14 @@ SRC_FILES	=	ft_isalpha.c \
 				ft_substr.c \
 				ft_strjoin.c \
 				ft_strtrim.c \
-				ft_split.c
+				ft_split.c \
+				ft_itoa.c \
+				ft_strmapi.c \
+				ft_striteri.c \
+				ft_putchar_fd.c \
+				ft_putstr_fd.c \
+				ft_putendl_fd.c \
+				ft_putnbr_fd.c
 
 OBJ_FILES	= 	ft_isalpha.o \
 				ft_isdigit.o \
@@ -69,7 +76,14 @@ OBJ_FILES	= 	ft_isalpha.o \
 				ft_substr.o \
 				ft_strjoin.o \
 				ft_strtrim.o \
-				ft_split.o
+				ft_split.o \
+				ft_itoa.o \
+				ft_strmapi.o \
+				ft_striteri.o \
+				ft_putchar_fd.o \
+				ft_putstr_fd.o \
+				ft_putendl_fd.o \
+				ft_putnbr_fd.o
 
 all: $(NAME)
 
@@ -157,6 +171,27 @@ ft_strtrim.o: ft_strtrim.c
 
 ft_split.o: ft_split.c
 	gcc $(CFLAGS) -c ft_split.c -o ft_split.o
+
+ft_itoa.o: ft_itoa.c
+	gcc $(CFLAGS) -c ft_itoa.c -o ft_itoa.o
+
+ft_strmapi.o: ft_strmapi.c
+	gcc $(CFLAGS) -c ft_strmapi.c -o ft_strmapi.o
+
+ft_striteri.o: ft_striteri.c
+	gcc $(CFLAGS) -c ft_striteri.c -o ft_striteri.o
+
+ft_putchar_fd.o: ft_putchar_fd.c
+	gcc $(CFLAGS) -c ft_putchar_fd.c -o ft_putchar_fd.o
+
+ft_putstr_fd.o: ft_putstr_fd.c
+	gcc $(CFLAGS) -c ft_putstr_fd.c -o ft_putstr_fd.o
+
+ft_putendl_fd.o: ft_putendl_fd.c
+	gcc $(CFLAGS) -c ft_putendl_fd.c -o ft_putendl_fd.o
+
+ft_putnbr_fd.o: ft_putnbr_fd.c
+	gcc $(CFLAGS) -c ft_putnbr_fd.c -o ft_putnbr_fd.o
 
 # bonus:
 
