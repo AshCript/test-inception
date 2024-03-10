@@ -6,32 +6,14 @@
 /*   By: as-rakot <asjosvah@42student.fr>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/02/21 06:03:28 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/02/21 06:03:28 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/10 15:40:58 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 /*#include <stdio.h>
 #include <ctype.h>*/
 
-int	ft_isalpha(int c)
-{
-	char	x;
-
-	x = (char)c;
-	if ((x >= 'a' && x <= 'z') || (x >= 'A' && x <= 'Z'))
-		return (8);
-	return (0);
-}
-
-int	ft_isdigit(int c)
-{
-	int	is_digit;
-
-	is_digit = 0;
-	if (c >= '0' && c <= '9')
-		is_digit = 8;
-	return (is_digit);
-}
+#include "libft.h"
 
 int	ft_isalnum(int c)
 {
