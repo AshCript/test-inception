@@ -50,6 +50,13 @@ SRC_FILES	=	ft_isalpha.c \
 				ft_putendl_fd.c \
 				ft_putnbr_fd.c
 
+BONUS_SRC	=	ft_lstnew.c \
+				ft_lstadd_front.c \
+				ft_lstsize.c \
+				ft_lstlast.c \
+				ft_lstadd_back.c \
+				ft_lstdelone.c
+
 OBJ_FILES	= 	ft_isalpha.o \
 				ft_isdigit.o \
 				ft_isalnum.o \
@@ -83,12 +90,18 @@ OBJ_FILES	= 	ft_isalpha.o \
 				ft_putchar_fd.o \
 				ft_putstr_fd.o \
 				ft_putendl_fd.o \
-				ft_putnbr_fd.o
+				ft_putnbr_fd.o \
+
+BONUS_OBJ	=	ft_lstnew.o \
+				ft_lstadd_front.o \
+				ft_lstsize.o \
+				ft_lstlast.o \
+				ft_lstadd_back.o \
+				ft_lstdelone.o
 
 all: $(NAME)
 
-$(NAME): $(OBJ_FILES) libft.h
-	#cc $(CFLAGS) -c $(OBJ_FILES) -o $(NAME)
+$(NAME): $(OBJ_FILES)
 	ar rcs $(NAME) $(OBJ_FILES)
 
 ft_isalpha.o: ft_isalpha.c
@@ -193,7 +206,26 @@ ft_putendl_fd.o: ft_putendl_fd.c
 ft_putnbr_fd.o: ft_putnbr_fd.c
 	gcc $(CFLAGS) -c ft_putnbr_fd.c -o ft_putnbr_fd.o
 
-# bonus:
+ft_lstnew.o: ft_lstnew.c
+	gcc $(CFLAGS) -c ft_lstnew.c -o ft_lstnew.o
+
+ft_lstadd_front.o: ft_lstadd_front.c
+	gcc $(CFLAGS) -c ft_lstadd_front.c -o ft_lstadd_front.o
+
+ft_lstsize.o: ft_lstsize.c
+	gcc $(CFLAGS) -c ft_lstsize.c -o ft_lstsize.o
+
+ft_lstlast.o: ft_lstlast.c
+	gcc $(CFLAGS) -c ft_lstlast.c -o ft_lstlast.o
+
+ft_lstadd_back.o: ft_lstadd_back.c
+	gcc $(CFLAGS) -c ft_lstadd_back.c -o ft_lstadd_back.o
+
+ft_lstdelone.o: ft_lstdelone.c
+	gcc $(CFLAGS) -c ft_lstdelone.c -o ft_lstdelone.o
+
+bonus: $(OBJ_FILES) $(BONUS_OBJ)
+	ar rcs $(NAME) $(OBJ_FILES) $(BONUS_OBJ)
 
 clean:
 	rm -rf *.o
