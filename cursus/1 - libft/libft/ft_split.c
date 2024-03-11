@@ -14,6 +14,14 @@
 #include <stdlib.h>
 #include "libft.h"
 
+int	ft_free_all(char **ts, int i)
+{
+	while (i >= 0)
+		free(ts[i--]);
+	free(ts);
+	return (1);
+}
+
 /* **************************************************** */
 /*                                                      */
 /* Cette fonction permet de compter le nombre de blocks */
@@ -52,13 +60,13 @@ int	ft_count_blocks(char const *s, char c)
 char	**ft_split(char const *s, char c)
 {
 	char	**out;
-	int		len;
 	int		i;
 	int		j;
 
 	i = 0;
-	len = ft_count_blocks(s, c);
-	out = (char **)malloc(sizeof(char *) * (len + 1));
+	out = (char **)malloc(sizeof(char *) * (ft_count_blocks(s, c) + 1));
+	if (out == NULL)
+		return (out);
 	while (*s)
 	{
 		if (*s == c && s++)
@@ -67,6 +75,8 @@ char	**ft_split(char const *s, char c)
 		while (s[j] && s[j] != c)
 			j++;
 		out[i] = (char *)malloc(sizeof(char) * (j + 1));
+		if (out[i] == NULL && ft_free_all(out, i))
+			return (NULL);
 		ft_strlcpy(out[i], s, j + 1);
 		out[i][j] = '\0';
 		i++;
