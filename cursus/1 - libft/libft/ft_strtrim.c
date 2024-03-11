@@ -76,8 +76,6 @@ char	*ft_strtrim(char const *s1, char const *set)
 	if (out == (char *) NULL)
 		return (out);
 	out[0] = '\0';
-	if(ft_is_full_blank(s1))
-		return (out);
 	i = start - 1;
 	if (!start && !end)
 		return (out);
