@@ -12,10 +12,7 @@
 
 int	ft_isalpha(int c)
 {
-	char	x;
-
-	x = (char)c;
-	if ((x >= 'a' && x <= 'z') || (x >= 'A' && x <= 'Z'))
+	if ((c >= 65 && c <= 90) || (c >= 97 && c <= 122))
 		return (1);
 	return (0);
 }
