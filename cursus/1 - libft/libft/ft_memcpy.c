@@ -15,11 +15,11 @@
 void	*ft_memcpy(void *dest, const void *src, size_t n)
 {
 	size_t	i;
-	char	*str_dest;
 
+	if (dest == NULL && src == NULL)
+		return (dest);
 	i = -1;
-	str_dest = dest;
 	while (++i < n)
-		*(str_dest + i) = *((char *)src + i);
+		*((char *)dest + i) = *((char *)src + i);
 	return (dest);
 }
