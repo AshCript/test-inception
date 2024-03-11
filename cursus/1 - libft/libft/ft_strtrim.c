@@ -48,6 +48,17 @@ int	ft_compute_trim(char const *set, char const *str, int index, int is_incr)
 	return (index);
 }
 
+int	ft_is_full_blank(char const *s)
+{
+	while (*s)
+	{
+		if (!((*s >= 8 && *s <= 13) || *s == 32))
+			return (0);
+		s++;
+	}
+	return (1);
+}
+
 char	*ft_strtrim(char const *s1, char const *set)
 {
 	char	*out;
@@ -65,6 +76,8 @@ char	*ft_strtrim(char const *s1, char const *set)
 	if (out == (char *) NULL)
 		return (out);
 	out[0] = '\0';
+	if(ft_is_full_blank(s1))
+		return (out);
 	i = start - 1;
 	if (!start && !end)
 		return (out);
