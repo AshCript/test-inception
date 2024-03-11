@@ -16,7 +16,7 @@
 void	*ft_calloc(size_t nmemb, size_t size)
 {
 	char	*output;
-	size_t		i;
+	size_t	i;
 
 	i = 0;
 	output = (char *)malloc(nmemb * size);
