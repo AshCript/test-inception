@@ -21,7 +21,9 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	unsigned int		size;
 
 	size = (unsigned int)len + 1;
-	if (ft_strlen(s) - start < len)
+	if (ft_strlen(s) < start)
+		size = 1;
+	else if (ft_strlen(s) - start < len)
 		size = ft_strlen(s) - start + 1;
 	out = malloc(sizeof(char) * size);
 	if (out == NULL)
