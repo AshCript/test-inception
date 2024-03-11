@@ -12,90 +12,58 @@
 
 #include "libft.h"
 #include <stddef.h>
-#include <stdio.h>
 
-int	ft_is_strdigit(char *str)
+int	ft_strintlen(const char *s)
+{
+	int	c;
+
+	c = 0;
+	while (s[c] && ft_isdigit((int)s[c]))
+		c++;
+	return (c);
+}
+
+int	ft_pow(int n, int p)
 {
 	int	i;
+	int	out;
 
-	i = -1;
-	while (*(str + ++i))
-		if (!ft_isdigit(str[i]))
-			return (0);
-	return (1);
-}
-
-int	ft_converter_atoi(char c, int power)
-{
-	int	pow10;
-
-	pow10 = 1;
-	while (power--)
-		pow10 *= 10;
-	return (pow10 * (c - '0'));
-}
-
-char	*ft_retrieve_nbrstr(const char *str)
-{
-	char	s[10000];
-	char	*output;
-	int		i;
-
+	if (p == 0)
+		return (1);
+	out = n;
 	i = 0;
-	output = s;
-	while (1)
-	{
-		if (!(*str >= '0' && *str <= '9'))
-		{
-			output[i] = '\0';
-			break ;
-		}
-		output[i] = *str;
-		str++;
-		i++;
-	}
-	return (output);
-}
-
-int	ft_convert(char *str, int is_negative)
-{
-	int	len;
-	int	output;
-	int	i;
-
-	i = -1;
-	output = 0;
-	len = ft_strlen(str);
-	while (len--)
-	{
-		if (is_negative)
-			output -= ft_converter_atoi(str[++i], len);
-		else
-			output += ft_converter_atoi(str[++i], len);
-	}
-	return (output);
+	while (++i < p)
+		out *= n;
+	return (out);
 }
 
 int	ft_atoi(const char *nptr)
 {
-	int		is_negative;
-	char	*nbrstr;
+	int	sign;
+	int	len;
+	int	out;
+	int	i;
 
-	is_negative = 0;
+	out = 0;
+	len = 0;
+	i = -1;
+	sign = 1;
 	while ((int)*nptr == 32 || ((int)*nptr > 8 && (int)*nptr <= 13))
 		nptr++;
 	if (*nptr == '-')
 	{
 		nptr++;
-		is_negative = 1;
+		sign = -1;
 	}
 	else if (*nptr == '+')
-	{
 		nptr++;
-		is_negative = 0;
-	}
-	nbrstr = ft_retrieve_nbrstr(nptr);
-	if (!ft_is_strdigit(nbrstr))
-		return (0);
-	return (ft_convert(nbrstr, is_negative));
+	len = ft_strintlen(nptr);
+	while (++i < len)
+		out += (sign) * (nptr[i] - '0') * ft_pow(10, len - 1 - i);
+	return (out);
 }
+/*
+int main()
+{
+	printf("%d", ft_atoi("054854"))
+}*/
