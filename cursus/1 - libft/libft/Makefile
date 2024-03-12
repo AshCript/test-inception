@@ -6,7 +6,7 @@
 #    By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/02/25 09:31:37 by as-rakot          #+#    #+#              #
-#    Updated: 2024/03/10 15:39:31 by as-rakot         ###   ########.fr        #
+#    Updated: 2024/03/12 09:34:53 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -55,7 +55,10 @@ BONUS_SRC	=	ft_lstnew.c \
 				ft_lstsize.c \
 				ft_lstlast.c \
 				ft_lstadd_back.c \
-				ft_lstdelone.c
+				ft_lstdelone.c \
+				ft_lstclear.c \
+				ft_lstiter.c \
+				ft_lstmap.c
 
 OBJ_FILES	= 	ft_isalpha.o \
 				ft_isdigit.o \
@@ -97,7 +100,10 @@ BONUS_OBJ	=	ft_lstnew.o \
 				ft_lstsize.o \
 				ft_lstlast.o \
 				ft_lstadd_back.o \
-				ft_lstdelone.o
+				ft_lstdelone.o \
+				ft_lstclear.o \
+				ft_lstiter.o \
+				ft_lstmap.o
 
 all: $(NAME)
 
@@ -223,6 +229,15 @@ ft_lstadd_back.o: ft_lstadd_back.c
 
 ft_lstdelone.o: ft_lstdelone.c
 	gcc $(CFLAGS) -c ft_lstdelone.c -o ft_lstdelone.o
+
+ft_lstclear.o: ft_lstclear.c
+	gcc $(CFLAGS) -c ft_lstclear.c -o ft_lstclear.o
+
+ft_lstiter.o: ft_lstiter.c
+	gcc $(CFLAGS) -c ft_lstiter.c -o ft_lstiter.o
+
+ft_lstmap.o: ft_lstmap.c
+	gcc $(CFLAGS) -c ft_lstmap.c -o ft_lstmap.o
 
 bonus: $(OBJ_FILES) $(BONUS_OBJ)
 	ar rcs $(NAME) $(OBJ_FILES) $(BONUS_OBJ)
