@@ -70,8 +70,11 @@ char	*ft_strtrim(char const *s1, char const *set)
 
 	if (*set == '\0' && *s1)
 	{
-		out = (char *)s1;
-		return (out);
+		//out = (char *)malloc(sizeof(char) * (ft_strlen(s1) + 1));
+		//if (out == NULL)
+		//	return (out);
+		//out = ft_strdup(s1);
+		return (ft_strdup(s1));
 	}
 	s1_len = ft_strlen(s1);
 	start = 0;
