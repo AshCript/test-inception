@@ -6,7 +6,7 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/02 16:40:17 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/15 18:45:18 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/16 16:55:51 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,16 +15,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /* Cette fonction permet de comparer deux pointeurs de types non defini A     */
-/* l'avance jusqu'A l'indice n - 1 au maximum. C'est un peu comme ft_strcmp   */
-/* mais ici, les types des pointeurs sont indefini alors que dans ft_strcmp,  */
-/* on connait que le pointeur est de type chr *.                              */
+/* l'avance jusqu'A l'indice n - 1 au maximum. C'est un peu comme ft_strncmp  */
+/* mais ici, les types des pointeurs sont indefini alors que dans ft_strncmp, */
+/* on connait que les pointeurs sont de type char *.                          */
 /*                                                                            */
 /*  PARAMETRES :                                                              */
 /*   - *s1 : C'est le premier pointeur de type non defini que l'on va         */
 /*           comparer avec le deuxieme pointeur.                              */
 /*   - *s2 : C'est le deuxieme pointeur de type non defini que l'on va        */
 /*           comparer avec le premier pointeur.                               */
-/*   -   n : C'est le nombre d'element maximale A comparer.                   */
+/*   -   n : C'est le nombre d'elements maximal A comparer.                   */
 /*                                                                            */
 /*  VARIABLES :                                                               */
 /*   - *str1 : Pointeur de type unsigned char afin de pouvoir caster s1 et de */
