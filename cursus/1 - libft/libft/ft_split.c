@@ -6,7 +6,7 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/08 14:54:53 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/09 18:16:49 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/17 18:24:42 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,23 @@
 #include <stdlib.h>
 #include "libft.h"
 
+/* ************************************************************************** */
+/*                                                                            */
+/* This function frees the memory allocated for the string array passed as    */
+/* an argument to this function. It first deletes all elements contained in   */
+/* *ts, then it directly frees the memory allocated for the ts array.         */
+/*                                                                            */
+/*  PARAMETERS :                                                              */
+/*   - **ts : String array whose memory will be freed.                        */
+/*   -    i : Number of elements in ts, used as a counter to delete each      */
+/*            element of *ts until it reaches 0.                              */
+/*                                                                            */
+/*  VARIABLES : None.                                                         */
+/*                                                                            */
+/*  RETURN VALUE : int                                                        */
+/*   - Indicates that this function has been executed successfully.           */
+/*                                                                            */
+/* ************************************************************************** */
 int	ft_free_all(char **ts, int i)
 {
 	while (i >= 0)
@@ -22,12 +39,27 @@ int	ft_free_all(char **ts, int i)
 	return (1);
 }
 
-/* **************************************************** */
-/*                                                      */
-/* Cette fonction permet de compter le nombre de blocks */
-/* necessaires pour le tableau de chaines de caracteres */
-/*                                                      */
-/* **************************************************** */
+/* ************************************************************************** */
+/*                                                                            */
+/* This function counts the number of blocks needed for the string array.     */
+/*                                                                            */
+/*  PARAMETERS :                                                              */
+/*   - *s : Constant pointer to the first character of the string.            */
+/*   -  c : Separator character necessary for partitioning the string.        */
+/*                                                                            */
+/*  VARIABLES :                                                               */
+/*   -  tab_len : It will contain the size of the array needed to store the   */
+/*                values of s after split.                                    */
+/*   -        i : It is a counter that will serve as an index.                */
+/*   - is_block : It is a flag variable that indicates whether we are facing  */
+/*                a block of characters or a separator character (if it is    */
+/*                the case, it is not a block of characters, and is_block is  */
+/*                0 in this case).                                            */
+/*  RETURN VALUES : int                                                       */
+/*   - It returns the size of the array needed to store the values of s after */
+/*     split (i.e., tab_len variable).                                        */
+/*                                                                            */
+/* ************************************************************************** */
 int	ft_count_blocks(char const *s, char c)
 {
 	int	tab_len;
@@ -47,16 +79,29 @@ int	ft_count_blocks(char const *s, char c)
 	return (tab_len);
 }
 
-/* **************************************************************** */
-/*                                                                  */
-/* Pour eviter des erreurs de calcul de l'allocation memoire,       */
-/* j'ai directement travaillE avec le pointeur s, en utilisant      */
-/* l'indexation memoire offert par le pointeur au lieu de le        */
-/* mettre dans de fonctions sEparEes. Ainsi, l'allocation memoire   */
-/* ne peux plus causer d'ennuis, et il suffit d'utiliser uniquement */
-/* une fonction ft_count_blocks.                                    */
-/*                                                                  */
-/* **************************************************************** */
+/* ************************************************************************** */
+/*                                                                            */
+/* This function splits a string into a string array and returns this string  */
+/* array. To avoid memory allocation errors, I directly worked with the       */
+/* pointer s, using the memory indexing offered by the pointer instead of     */
+/* putting it in separate functions. Thus, memory allocation cannot cause     */
+/* any trouble, and only one function ft_count_blocks is used.                */
+/*                                                                            */
+/*  PARAMETERS :                                                              */
+/*   - *s : Pointer to the first character of the string to be split.         */
+/*   -  c : Separator character.                                              */
+/*                                                                            */
+/*  VARIABLES :                                                               */
+/*   - **out : String array that will contain all the strings after applying  */
+/*             the split.                                                     */
+/*   -     i : Counter that will serve as the first index of the out variable.*/
+/*   -     j : Counter that will serve as the second index of the out         */
+/*             variable.                                                      */
+/*                                                                            */
+/*  RETURN VALUE : char **                                                    */
+/*   - **out.                                                                 */
+/*                                                                            */
+/* ************************************************************************** */
 char	**ft_split(char const *s, char c)
 {
 	char	**out;

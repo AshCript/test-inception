@@ -6,7 +6,7 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/02/21 06:03:28 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/12 11:50:07 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/17 12:46:19 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,19 +15,19 @@
 
 /* ************************************************************************* */
 /*                                                                           */
-/* Cette fonction permet de verifier si la valeur ASCII de la variable c     */
-/* represente bien une chaine de caractere ou un nombre.                     */
+/* This function checks whether the ASCII value of the variable c represents */
+/* a character or a number.                                                  */
 /*                                                                           */
-/*  PARAMETRES :                                                             */
-/*   - c : Le nombre en valeur decimal ASCII dont on veut verifier. Si ce    */
-/*         nombre est compris entre [65 - 90] [97 - 122] [48 - 57], alors il */
-/*         represente bien une caractere alphanumerique.                     */
+/*  PARAMETERS :                                                             */
+/*   - c : The decimal ASCII value of the variable we want to check. If this */
+/*         number is between [65 - 90][97 - 122][48 - 57], then it           */
+/*         represents an alphanumeric character.                             */
 /*                                                                           */
-/*  VARIABLES : Aucune                                                       */
+/*  VARIABLES : None                                                         */
 /*                                                                           */
-/*  VALEUR DE RETOUR : int                                                   */
-/*   - La fonction retourne la taille de char si le nombre represente une    */
-/*     caractere alphanumerique, et 0 sinon.                                 */
+/*  RETURN VALUE : int                                                       */
+/*   - The function returns the size of char if the number represents an     */
+/*     alphanumeric character, and 0 otherwise.                              */
 /*                                                                           */
 /* ************************************************************************* */
 int	ft_isalnum(int c)

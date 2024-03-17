@@ -6,7 +6,7 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/12 09:32:32 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/15 17:24:30 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/17 17:03:29 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,31 +15,29 @@
 
 /* ************************************************************************** */
 /*                                                                            */
-/* Cette fonction permet d'iterer sur une liste chainEe, d'appliquer la       */
-/* fonction f au contenu de chaque element de la liste, et de le mettre dans  */
-/* une nouvelle liste qui va pointer vers une toute nouvelle element, dont le */
-/* contenu de chaque element est celui de l'element lst dont on a appliquE    */
-/* une transformation via la fonction f. S'il y a une erreur d'allocation     */
-/* memoire, alors on retourne NULL. Si le pointeur de la liste pointe vers    */
-/* NULL au debut, alors on retourne tout simplement ce pointeur NULL.         */
+/* This function iterates over a linked list, applies the function f to the   */
+/* content of each element of the list, and puts it into a new list that will */
+/* point to a completely new element, whose content of each element is that   */
+/* of the lst element transformed via the f function. If there is a memory    */
+/* allocation error, then NULL is returned. If the list pointer points to     */
+/* NULL at the beginning, then simply return this NULL pointer.               */
 /*                                                                            */
-/*  PARAMETRES :                                                              */
-/*   - *lst : C'est le pointeur vers un element.                              */
-/*   - *f   : C'est la fonction que l'on va appliquer pour modifier           */
-/*            lst->content.                                                   */
-/*   - *del : C'est la fonction utilisEe pour supprimer un pointeur.          */
+/*  PARAMETERS :                                                              */
+/*   - *lst : It's the pointer to an element.                                 */
+/*   - *f   : It's the function that we will apply to modify lst->content.    */
+/*   - *del : It's the function used to delete a pointer.                     */
 /*                                                                            */
 /*  VARIABLES :                                                               */
-/*   - *tmp : C'est un pointeur temporaire qui va servir A stocker            */
-/*            temporairement la valeur de out, afin de pouvoir naviguer dans  */
-/*            les adresses memoires. La variable out pointe toujours vers le  */
-/*            debut de l'element nouvellement crEE avec ft_lstnew.            */
-/*   - *out : C'est le pointeur qui va pointer vers une nouvelle liste        */
-/*            resultant de l'application du mapping. Le contenu de chacun de  */
-/*            ses elements etant modifiE via la fonction f.                   */
+/*   - *tmp : It's a temporary pointer that will temporarily store the value  */
+/*            of out, in order to be able to navigate through the memory      */
+/*            addresses. The out variable always points to the beginning of   */
+/*            the newly created element with ft_lstnew.                       */
+/*   - *out : It's the pointer that will point to a new list resulting from   */
+/*            the application of the mapping. The content of each of its      */
+/*            elements being modified via the f function.                     */
 /*                                                                            */
-/*  VALEUR DE RETOUR : t_list                                                 */
-/*   - La nouvelle liste resultant de la transformation, NULL si erreur       */
+/*  RETURN VALUE : t_list                                                     */
+/*   - The new list resulting from the transformation, NULL if error.         */
 /*                                                                            */
 /* ************************************************************************** */
 t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))

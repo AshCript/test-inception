@@ -6,7 +6,7 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/02 14:40:31 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/15 18:38:19 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/17 17:22:36 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,28 +15,27 @@
 
 /* ************************************************************************** */
 /*                                                                            */
-/* Cette fonction permet de chercher une occurrence de la valeur ASCII d'un   */
-/* nombre dans les n premiers elements d'un pointeur de type non dEfini A     */
-/* l'avance puis de retourner un nouveau element A partir de l'indice oU on a */
-/* trouvE la valeur ASCII de c dans s. C'est un peut comme ft_strchr mais ici,*/
-/* le type est non dEfini alors que dans ft_strchr, on connait le type du     */
-/* pointeur A l'avance.                                                       */
+/* This function searches for an occurrence of the ASCII value of a number    */
+/* within the first n elements of a pointer of undefined type and then        */
+/* returns a new element starting from the index where we found the ASCII     */
+/* value of c in s. it's a bit like ft_strchr but here, the type is undefined */
+/* whereas in ft_strchr, we know the type of the pointer in advance.          */
 /*                                                                            */
-/*  PARAMETRES :                                                              */
-/*   - *s : C'est le pointeur dont le type est non defini. On recherche       */
-/*          l'occurrence de c dans ca.                                        */
-/*   -  c : C'est le nombre avec lequel on cherche sa valeur ASCII dans s     */
-/*   -  n : C'est la taille maximale dans *s pour rechercher l'occurrence de  */
-/*          c dans s                                                          */
+/*  PARAMETERS :                                                              */
+/*   - *s : It's the pointer of undefined type. We search for the occurrence  */
+/*          of c in it.                                                       */
+/*   -  c : It's the number whose ASCII value we're looking for in s.         */
+/*   -  n : It's the maximum size in *s to search for the occurrence of c in  */
+/*          s.                                                                */
 /*                                                                            */
-/*  VARIABLES :                                                               */
-/*   - i : C'est l'indice que l'on incremente jusqu'A ce qu'on trouve une     */
-/*         occurrence de la valeur ASCII de c dans s.                         */
+/*  VARIABLE :                                                                */
+/*   - i : It's the index that we increment until we find an occurrence of    */
+/*         the ASCII value of c in s.                                         */
 /*                                                                            */
-/*  VALEUR DE RETOUR : void * (Pointeur de type indefini.)                    */
-/*   - Si on trouve une occurrence de c jusqu'A l'indice n - 1, alors, on     */
-/*     renvoie le pointeur s commencant A l'indice i.                         */
-/*   - Si on n'a rien trouvE, alors on retourne NULL.                         */
+/*  RETURN VALUE : void * (Pointer of undefined type.)                        */
+/*   - If we find an occurrence of c up to index n - 1, then we return the    */
+/*     pointer s starting from index i.                                       */
+/*   - If we find nothing, then we return NULL.                               */
 /*                                                                            */
 /* ************************************************************************** */
 void	*ft_memchr(const void *s, int c, size_t n)

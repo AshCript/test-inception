@@ -6,7 +6,7 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/02 16:40:17 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/16 16:55:51 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/17 17:34:51 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,31 +14,30 @@
 
 /* ************************************************************************** */
 /*                                                                            */
-/* Cette fonction permet de comparer deux pointeurs de types non defini A     */
-/* l'avance jusqu'A l'indice n - 1 au maximum. C'est un peu comme ft_strncmp  */
-/* mais ici, les types des pointeurs sont indefini alors que dans ft_strncmp, */
-/* on connait que les pointeurs sont de type char *.                          */
+/* This function compares two pointers of undefined types up to index n - 1   */
+/* at maximum. It's a bit like ft_strncmp but here, the types of the pointers */
+/* are undefined whereas in ft_strncmp, we know that the pointers are of type */
+/* char *.                                                                    */
 /*                                                                            */
-/*  PARAMETRES :                                                              */
-/*   - *s1 : C'est le premier pointeur de type non defini que l'on va         */
-/*           comparer avec le deuxieme pointeur.                              */
-/*   - *s2 : C'est le deuxieme pointeur de type non defini que l'on va        */
-/*           comparer avec le premier pointeur.                               */
-/*   -   n : C'est le nombre d'elements maximal A comparer.                   */
+/*  PARAMETERS :                                                              */
+/*   - *s1 : It's the first pointer of undefined type that we'll compare with */
+/*           the second pointer.                                              */
+/*   - *s2 : It's the second pointer of undefined type that we'll compare     */
+/*           with the first pointer.                                          */
+/*   -   n : It's the maximum number of elements to compare.                  */
 /*                                                                            */
 /*  VARIABLES :                                                               */
-/*   - *str1 : Pointeur de type unsigned char afin de pouvoir caster s1 et de */
-/*             pouvoir appliquer la comparaison.                              */
-/*   - *str2 : Pointeur de type unsigned char afin de pouvoir caster s2 et de */
-/*             pouvoir appliquer la comparaison.                              */
-/*   N.B. : On a utilisE unsigned char, car cela represente une valeur entre  */
-/*          [0 et 255], c'est A dire 2^8 - 1. D'ailleurs, size_t est un type  */
-/*          positif.                                                          */
+/*   - *str1 : Pointer of type unsigned char to cast s1 and perform the       */
+/*             comparison.                                                    */
+/*   - *str2 : Pointer of type unsigned char to cast s2 and perform the       */
+/*             comparison.                                                    */
+/*   Note : We used unsigned char because it represents a value betweem       */
+/*          [0 and 255], i.e., 2^8 - 1. Also, size_t is a positive type.      */
 /*                                                                            */
-/*  VALEUR DE RETOUR : int                                                    */
-/*   - C'est la difference numerique (en decimal) entre l'element courrant    */
-/*     pointE par s1 et l'element courrant pointE par s2. s'il n'y a pas de   */
-/*     difference, alors on retourne 0.                                       */
+/*  RETURN VALUE : int                                                        */
+/*   - It's the numeric difference (in decimal) between the current element   */
+/*     pointed to by s1 and the current element pointed to by s2. If there's  */
+/*     no difference or if n is equal to 0, then we return 0.                 */
 /*                                                                            */
 /* ************************************************************************** */
 int	ft_memcmp(const void *s1, const void *s2, size_t n)

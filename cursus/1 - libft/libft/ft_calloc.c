@@ -6,7 +6,7 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/06 19:05:22 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/12 11:35:52 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/17 12:42:00 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,22 +15,22 @@
 
 /* ************************************************************************** */
 /*                                                                            */
-/* Cette fonction permet d'allouer de la memoire A un tableau d'elements de   */
-/* taille size. C'est un peu comme malloc mais avec la gestion des erreurs au */
-/* cas ou il y a une erreur d'allocation memoire. la valeur de chaque adresse */
-/* memoire est initialisE A 0, et si nmemb ou size est 0, alors on retourne   */
-/* NULL, car malloc va retourner NULL de toute facon.                         */
+/* This function allocates memory for an array of elements of size 'size'. It */
+/* is somewhat like malloc but with error handling in case of memory          */
+/* memory allocation failure. The value of each memory address is initialized */
+/* to 0, and if nmemb or size is 0, then NULL is returned because malloc will */
+/* return NULL anyway.                                                        */
 /*                                                                            */
-/*  PARAMETRES :                                                              */
-/*   - nmemb : le nombre d'elements du tableau.                               */
-/*   - size  : la taille de chaque element du tableau.                        */
+/*  PARAMETERS :                                                              */
+/*   - nmemb : The number of elements in the array.                           */
+/*   - size  : The size of each element in the array.                         */
 /*                                                                            */
 /*  VARIABLES :                                                               */
-/*   - *output : le pointeur retournE apres allocation memoire avec calloc.   */
-/*   -       i : Variable compteur qui va iterer jusqu'a nmemb * size - 1.    */
+/*   - *output : The pointer returned after memory allocation with calloc.    */
+/*   -       i : Counter variable that will iterate up to nmemb * size - 1    */
 /*                                                                            */
-/*  VALEUR DE RETOUR : void *                                                 */
-/*   - C'est le pointeur dont on a initialisE ses valeurs avec calloc.        */
+/*  RETURN VALUE : void *                                                     */
+/*   - This is the pointer whose values have been initialized with calloc.    */
 /*                                                                            */
 /* ************************************************************************** */
 void	*ft_calloc(size_t nmemb, size_t size)

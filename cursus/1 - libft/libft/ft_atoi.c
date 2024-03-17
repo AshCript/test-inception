@@ -6,28 +6,27 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/03 12:40:29 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/12 11:11:52 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/17 12:31:23 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-/* ****************************************************************** */
-/*                                                                    */
-/* Cette fonction permet de determiner la longueur en tant que chaine */
-/* de caracteres d'un nombre.                                         */
-/*                                                                    */
-/*  Parametre :                                                       */
-/*   - *s : Chaine de caracteres representant un entier.              */
-/*                                                                    */
-/*  Variables :                                                       */
-/*   - c : Variable qui sert de compteur.                             */
-/*                                                                    */
-/*  Valeur de retour : int                                            */
-/*     - La longueur du nombre passE en parametre de la fonction.     */
-/*                                                                    */
-/* ****************************************************************** */
-int	ft_strintlen(const char *s)
+/* ************************************************************************** */
+/*                                                                            */
+/* This function determines the length of a number as a string.               */
+/*                                                                            */
+/*  PARAMETER:                                                                */
+/*   - *s: String representing an integer.                                    */
+/*                                                                            */
+/*  VARIABLES:                                                                */
+/*   - c: Variable used as a counter.                                         */
+/*                                                                            */
+/*  RETURN VALUE: int                                                         */
+/*   - The length of the number passed as a parameter to the function.        */
+/*                                                                            */
+/* ************************************************************************** */
+static int	ft_strintlen(const char *s)
 {
 	int	c;
 
@@ -37,24 +36,23 @@ int	ft_strintlen(const char *s)
 	return (c);
 }
 
-/* *********************************************************** */
-/*                                                             */
-/* Cette fonction permet de determiner la valeur d'un nompre n */
-/* a la puissance p.                                           */
-/*                                                             */
-/*  Parametres :                                               */
-/*   - n : Le nombre dont on veut determiner sa puissance.     */
-/*   - p : La puissance que l'on applique a n.                 */
-/*                                                             */
-/*  Variables :                                                */
-/*   - i   : compteur de puissance.                            */
-/*   - out : le resultat de calcul que l'on va retourner.      */
-/*                                                             */
-/*  Valeur de retour : int                                     */
-/*   - Un entier representant la valeur de n a la puissance p. */
-/*                                                             */
-/* *********************************************************** */
-int	ft_pow(int n, int p)
+/* ************************************************************************** */
+/*                                                                            */
+/* This function determines the value of a number n raised to the power p.    */
+/*                                                                            */
+/*  PARAMETERS :                                                              */
+/*   - n : The number to determine its power.                                 */
+/*   - p : The power applied to n.                                            */
+/*                                                                            */
+/*  VARIABLES :                                                               */
+/*   - i   : Power counter.                                                   */
+/*   - out : the result of the calculation to be returned.                    */
+/*                                                                            */
+/*  RETURN VALUE : int                                                        */
+/*   - An integer representing the value of n raised to the power p.          */
+/*                                                                            */
+/* ************************************************************************** */
+static int	ft_pow(int n, int p)
 {
 	int	i;
 	int	out;
@@ -68,30 +66,30 @@ int	ft_pow(int n, int p)
 	return (out);
 }
 
-/* ************************************************************************ */
-/*                                                                          */
-/* Cette fonction permet de transformer une chaine de caractere             */
-/* en entier signE.                                                         */
-/*                                                                          */
-/*  Parametre :                                                             */
-/*   - *nptr : Une chaine de caracteres constante dont on veut determiner   */
-/*             sa valeur entier.                                            */
-/*                                                                          */
-/*  Variables :                                                             */
-/*   - sign : Cette variable represente le signe de la chaine s'elle est    */
-/*            negative ou positive.                                         */
-/*   - len  : Cette variable represente la longueur de la chaine apres      */
-/*            suppression des blanks et du signe.                           */
-/*   - out  : Cette variable represente la valeur entiere de la chaine que  */
-/*            la fonction va retourner.                                     */
-/*   - i    : Cette variable est un compteur, necessaire au calcul de la    */
-/*            valeur de retour. Elle permet de calculer A chaque iteration, */
-/*            la puissance de 10 de chaque nombre en fonction de sa valeur. */
-/*                                                                          */
-/*  Valeur de retour : int                                                  */
-/*   - C'est le resultat entier retournE par la transformation de la chaine */
-/*     de caractere en entree.                                              */
-/* ************************************************************************ */
+/* ************************************************************************** */
+/*                                                                            */
+/* This function transforms a string into a signed integer.                   */
+/*                                                                            */
+/*  PARAMETER :                                                               */
+/*   - *nptr : A constant string of characters from which we want to          */
+/*             determine the integer value.                                   */
+/*                                                                            */
+/*  VARIABLES :                                                               */
+/*   - sign : This variable represents the sign of the string, whether it is  */
+/*            negative or positive.                                           */
+/*   - len  : This variable represents the length of the string after         */
+/*            removing blanks and the sign.                                   */
+/*   - out  : This variable represents the integer value of the string that   */
+/*            the function will return.                                       */
+/*   - i    : This variable is a counter, necessary for calculating the       */
+/*            return value. It calculates at each iteration the power of 10   */
+/*            of each number based on its value.                              */
+/*                                                                            */
+/*  RETURN VALUE : int                                                        */
+/*   - This is the integer result returned by the transformation of the input */
+/*     string.                                                                */
+/*                                                                            */
+/* ************************************************************************** */
 int	ft_atoi(const char *nptr)
 {
 	int	sign;

@@ -6,25 +6,25 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/02/24 15:45:46 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/12 12:30:42 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/17 12:53:34 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 /* ************************************************************************* */
 /*                                                                           */
-/* Cette fonction permet de verifier si la valeur ASCII de la variable c     */
-/* represente bien une ASCII.                                                */
+/* This function checks whether the ASCII value of the c variable represents */
+/* an ASCII character.                                                       */
 /*                                                                           */
-/*  PARAMETRES :                                                             */
-/*   - c : Le nombre en valeur decimal ASCII dont on veut verifier. Si ce    */
-/*         nombre est compris entre [0 - 127], alors il represente bien une  */
-/*         caractere ASCII.                                                  */
+/*  PARAMETERS :                                                             */
+/*   - c : The decimal ASCII value of the variable we want to check. If this */
+/*         number is between [0 - 127], then it represents an ASCII          */
+/*         character.                                                        */
 /*                                                                           */
-/*  VARIABLES : Aucune                                                       */
+/*  VARIABLES : None.                                                        */
 /*                                                                           */
-/*  VALEUR DE RETOUR : int                                                   */
-/*   - La fonction retourne 1 si le nombre represente caractere ASCII, et 0  */
-/*     sinon.                                                                */
+/*  RETURN VALUE : int                                                       */
+/*   - The function returns 1 if the number represents an ASCII character,   */
+/*     and 0 otherwise.                                                      */
 /*                                                                           */
 /* ************************************************************************* */
 int	ft_isascii(int c)

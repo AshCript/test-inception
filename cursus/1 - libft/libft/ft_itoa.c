@@ -6,32 +6,31 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/10 11:27:06 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/12 13:17:25 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/17 15:38:42 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
-#include "libft.h"
 
 /* ************************************************************************** */
 /*                                                                            */
-/* Cette fonction permet de determiner le nombre de chiffres de la valeur     */
-/* passee en parametre. Ex : Pour x = 12345, la fonction doit retourner 5.    */
-/* L'algorithme consiste a utiliser la division par 10 de x jusqu'a ce que x  */
-/* obtienne la valeur 0. Ainsi, on peut determiner combien de chiffres il y a */
-/* dans x. Si x = 0, alors on retourne directement 1.                         */
+/* This function determines the number of digits in the value passed as a     */
+/* parameter. For example, for x = 12345, the function should return 5. The   */
+/* algorithm involves using division by 10 of x until x becomes 0. This way,  */
+/* we can determine how many digits there are in x. If x = 0, then we         */
+/* directly return 1.                                                         */
 /*                                                                            */
-/*  PARAMETRE :                                                               */
-/*   - x : C'est le nombre dont on veut determiner sa longueur.               */
+/*  PARAMETER :                                                               */
+/*   - x : It's the number whose length we want to determine.                 */
 /*                                                                            */
 /*  VARIABLES :                                                               */
-/*   - c : Compteur du nombre de chiffres de x.                               */
+/*   - c : Counter for the number of digits in x.                             */
 /*                                                                            */
-/*  VALEUR DE RETOUR : int                                                    */
-/*   - C'est la longueur (nombre de chiffres de x) de x.                      */
+/*  RETURN VALUE : int                                                        */
+/*   - This is the length (number of digits) of x.                            */
 /*                                                                            */
 /* ************************************************************************** */
-int	ft_intlen(int x)
+static int	ft_intlen(int x)
 {
 	int	c;
 
@@ -48,31 +47,30 @@ int	ft_intlen(int x)
 
 /* ************************************************************************* */
 /*                                                                           */
-/* Cette fonction permet de transformer un nombre entier en chaine de        */
-/* caractere et de placer chaque valeur retournEe au niveau d'une variable   */
-/* pointeur de type char. L'algorithme consiste a recuperer la valeur du     */
-/* nombre, puis d'appliquer la transformation en divisant par 10 cette       */
-/* valeur, puis en recuperant la valeur modulo 10 de cette valeur afin de    */
-/* l'inserer au niveau de la variable pointeur. Cette fonction est RECURSIVE */
-/* jusqu'a ce que la division par 10 de n soit egale a 0. J'ai ajoutE une    */
-/* condition n < 0 afin de rendre la valeur de n positive A la prochaine     */
-/* recursion. Ainsi, ca permettra de gerer les valeurs INT_MIN et INT_MAX.   */
+/* This function transforms an integer into a string of characters and       */
+/* places each returned value at a char pointer variable level. The          */
+/* algorithm involves retrieving the value of the number, then applying the  */
+/* transformation by dividing this value by 10, and then retrieving the      */
+/* modulo 10 value of this value in order to insert it at the char pointer   */
+/* variable level. This function is RECURSIVE until the division by 10 of n  */
+/* is equal to 0. I added a condition n < 0 to make the value of n positive  */
+/* in the next recursion. This will handle the values INT_MIN and INT_MAX.   */
 /*                                                                           */
-/*  PARAMETRES :                                                             */
-/*   - *s     : C'est le pointeur dans lequel on va placer le nombre en tant */
-/*              que chaine de caracteres.                                    */
-/*   -  n     : C'est le nombre A transformer en chaine de caractere.        */
-/*   -  index : C'est l'index de *s oU on doit placer le modulo precedemment */
-/*              calcule.                                                     */
+/*  PARAMETERS :                                                             */
+/*   - *s     : It's the pointer where we will place the number as a string  */
+/*              of characters.                                               */
+/*   -  n     : It's the number to transform into a string of characters.    */
+/*   -  index : It's the index of *s where we should place the previously    */
+/*              calculated modulo.                                           */
 /*                                                                           */
 /*  VARIABLES :                                                              */
-/*   - div : C'est la valeur de la division par 10 de n.                     */
-/*   - mod : C'est la valeur de la modulo 10 de n.                           */
+/*   - div : It's the value of the division by 10 of n.                      */
+/*   - mod : It's the value of the modulo 10 of n.                           */
 /*                                                                           */
-/*  VALEUR DE RETOUR : Aucune.                                               */
+/*  RETURN VALUE : None.                                               */
 /*                                                                           */
 /* ************************************************************************* */
-void	ft_compute_itoa(char *s, int n, int index)
+static void	ft_compute_itoa(char *s, int n, int index)
 {
 	int		div;
 	int		mod;
@@ -96,31 +94,29 @@ void	ft_compute_itoa(char *s, int n, int index)
 
 /* ************************************************************************* */
 /*                                                                           */
-/* Cette fonction permet de transformer la valeur en chaine de caracteres    */
-/* d'un nombre. En effet, cette fonction fait appel a la fonction            */
-/* ft_compute_itoa pour executer la transformation, mais l'algorithme        */
-/* consiste d'abord a appliquer la fonction ft_intlen afin de calculer       */
-/* l'exacte taille de la chaine pour pouvoir allouer de la memoire a la      */
-/* variable ou l'on va mettre les caracteres. Ensuite, on verifie si le      */
-/* nombre passE en parametre est negative. Apres, on alloue de la memoire a  */
-/* la variable de type char * et en transforme le nombre en chaine avec la   */
-/* fonction ft_compute_itoa. On ajoute '\0' a la fin de la chaine de         */
-/* caracteres.                                                               */
+/* This function transforms the value of a number into a string of           */
+/* characters. Indeed, this function calls the ft_compute_itoa function to   */
+/* execute the transformation, but the algorithm first applies the ft_intlen */
+/* function to calculate the exact size of the string in order to allocate   */
+/* memory to the variable where the characters will be placed. Then, we      */
+/* check if the number passed as a parameter is negative. After that, we     */
+/* allocate memory to the variable of type char * and transform the number   */
+/* into a string with the ft_compute_itoa function. We add '\0' at the end   */
+/* of the character string.                                                  */
 /*                                                                           */
-/*  PARAMETRE :                                                              */
-/*   - n : C'est le nombre dont on veut transformer en chaine de caracteres. */
+/*  PARAMETER :                                                              */
+/*   - n : It's the number to transform into a string of characters.         */
 /*                                                                           */
 /*  VARIABLES :                                                              */
-/*   - *out         : C'est la variable qui va contenir le resultat de la    */
+/*   - *out         : It's the variable that will contain the result of the  */
 /*                    transformation.                                        */
-/*   -  i           : Ce nombre represente le nombre de chiffres qui         */
-/*                    represente n.                                          */
-/*   -  is_negative : C'est le drapeau qui va permettre d'indiquer que n est */
-/*                    positive ou negative. 0 etant considere comme positive.*/
+/*   -  i           : It represents the number of digits representing n.     */
+/*   -  is_negative : It's the flag that will indicate whether n is positive */
+/*                    or negative. 0 is considered positive.                 */
 /*                                                                           */
-/*  VALEUR DE RETOUR : char *                                                */
-/*   - C'est le resultat de la transformation, c'est a dire, la valeur       */
-/*     retournee ici est *out.                                               */
+/*  RETURN VALUE : char *                                                    */
+/*   - This is the result of the transformation, i.e., the value returned    */
+/*     here is *out.                                                         */
 /*                                                                           */
 /* ************************************************************************* */
 char	*ft_itoa(int n)

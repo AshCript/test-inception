@@ -6,43 +6,48 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/02/25 17:25:20 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/10 13:51:30 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/17 18:44:02 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stddef.h>
 #include "libft.h"
-/*
-int	ft_strlcat(char *dst, const char *src, size_t size)
-{
-	size_t	i;
-	int		initial_size_dst;
-	size_t	applied_size;
 
-	initial_size_dst = ft_strlen(dst);
-	if (size == 0)
-		return (ft_strlen(src));
-	if (ft_strlen(dst) + ft_strlen(src) >= size)
-		applied_size = size - 1;
-	else
-		applied_size = ft_strlen(dst) + ft_strlen(src);
-	i = initial_size_dst - 1;
-	if (i - initial_size_dst != '\0')
-		while (src[++i - initial_size_dst] != '\0' && i < applied_size)
-			dst[i] = src[i - initial_size_dst];
-	dst[i] = '\0';
-	if (initial_size_dst < (int)size)
-		return (ft_strlen(src) + initial_size_dst);
-	else
-		return (applied_size + ft_strlen(src) + 1);
-}
-*/
-int	ft_strlcat(char *dst, const char *src, size_t size)
+/* ************************************************************************** */
+/*                                                                            */
+/* This function concatenates the value of src into dst starting from the end */
+/* of the dst string up to the first "size" characters of src.                */
+/*  - If dst and src are both NULL, then 0 is returned.                       */
+/*  - If size is 0, then the length of src is returned and no concatenation   */
+/*    is performed.                                                           */
+/*  - If the length of dest is greater than size, then concatenation is       */
+/*    performed, and the sum of size and the length of src is returned.       */
+/*  - If the length of dest is less than or equal to size, then concatenation */
+/*    is performed, and the sum of the length of dst and the length of src    */
+/*    is returned.                                                            */
+/*                                                                            */
+/*  PARAMETERS:                                                               */
+/*   - *dst : Pointer to the first character of the string to concatenate     */
+/*            with another string.                                            */
+/*   - *src : Pointer to the first character of the string to be added to     */
+/*            the end of the dst string.                                      */
+/*   - size : Maximum number of elements to concatenate into dst.             */
+/*                                                                            */
+/*  VARIABLES:                                                                */
+/*   - i   : Counter serving as an index for dst.                             */
+/*   - len : Variable to store the length to return.                          */
+/*                                                                            */
+/*  RETURN VALUE: int                                                         */
+/*   - It's the variable containing the length based on the starting          */
+/*     conditions.                                                            */
+/*                                                                            */
+/* ************************************************************************** */
+size_t	ft_strlcat(char *dst, const char *src, size_t size)
 {
 	size_t	i;
 	size_t	len;
 
-	if (!dst && !src)
+	if (dst == NULL && src == NULL)
 		return (0);
 	if (size == 0)
 		return (ft_strlen(src));

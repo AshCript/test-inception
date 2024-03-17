@@ -6,25 +6,25 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/02/25 10:58:13 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/12 12:37:00 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/17 13:01:21 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 /* ************************************************************************* */
 /*                                                                           */
-/* Cette fonction permet de verifier si la valeur ASCII de la variable c     */
-/* represente bien une chaine de caractere printable.                        */
+/* This function checks whether the ASCII value of the c variable represents */
+/* a printable character.                                                    */
 /*                                                                           */
-/*  PARAMETRES :                                                             */
-/*   - c : Le nombre en valeur decimal ASCII dont on veut verifier. Si ce    */
-/*         nombre est compris entre [0 - 31] ou 127, alors il represente     */
-/*         bien une caractere printable.                                     */
+/*  PARAMETERS :                                                             */
+/*   - c : The decimal ASCII value of the variable we want to check. If this */
+/*         number is between [0 - 31] or 127, then it represents a printable */
+/*         character.                                                        */
 /*                                                                           */
-/*  VARIABLES : Aucune                                                       */
+/*  VARIABLES : None.                                                        */
 /*                                                                           */
-/*  VALEUR DE RETOUR : int                                                   */
-/*   - La fonction retourne 1 si le nombre represente une caractere          */
-/*     printable, et 0 sinon.                                                */
+/*  RETURN VALUE : int                                                       */
+/*   - The function returns 1 if the number represents a printable character,*/
+/*     and 0 otherwise.                                                      */
 /*                                                                           */
 /* ************************************************************************* */
 int	ft_isprint(int c)

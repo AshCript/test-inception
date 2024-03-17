@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstlast.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: as-rakot <asjosvah@42student.fr>           +#+  +:+       +#+        */
+/*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/11 16:20:39 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/15 16:45:03 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/17 16:33:27 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,18 +14,18 @@
 
 /* ************************************************************************** */
 /*                                                                            */
-/* Cette fonction permet de determiner la derniere element d'une liste passEe */
-/* en parametre. Tant que lst contient quelque chose, on affecte lst->next A  */
-/* lst. Ainsi, on avance jusqu'A ce que lst->next pointe sur NULL, et lA,     */
-/* on sort de la boucle et on retourne lst.                                   */
+/* This function determines the last element of a list passed as a parameter. */
+/* As long as lst contains something, we assign lst->next to lst. Thus, we    */
+/* move forward until lst->next points to NULL, and there, we exit the loop   */
+/* and return lst.                                                            */
 /*                                                                            */
-/*  PARAMETRES :                                                              */
-/*   - *lst : C'est le pointeur vers le premier element de la liste.          */
+/*  PARAMETERS :                                                              */
+/*   - *lst : It's the pointer to the first element of the list.              */
 /*                                                                            */
-/*  VARIABLES : Aucune.                                                       */
+/*  VARIABLES : None.                                                         */
 /*                                                                            */
-/*  VALEUR DE RETOUR : t_list                                                 */
-/*   - C'est le dernier element de la liste.                                  */
+/*  RETURN VALUE : t_list                                                     */
+/*   - This is the last element of the list.                                  */
 /*                                                                            */
 /* ************************************************************************** */
 t_list	*ft_lstlast(t_list *lst)

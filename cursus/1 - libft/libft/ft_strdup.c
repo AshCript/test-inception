@@ -3,16 +3,33 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strdup.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: as-rakot <asjosvah@42student.fr>           +#+  +:+       +#+        */
+/*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/07 21:49:27 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/07 21:49:27 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/17 18:31:09 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
 #include "libft.h"
 
+/* ************************************************************************** */
+/*                                                                            */
+/* This function duplicates a constant string to a new pointer.               */
+/*                                                                            */
+/*  PARAMETER :                                                               */
+/*   - *s : Pointer to the first character of the string to be duplicated.    */
+/*                                                                            */
+/*  VARIABLES :                                                               */
+/*   - *str : Pointer that will be used to hold each duplicated character     */
+/*            from s.                                                         */
+/*   -    i : Counter that will serve as an index for str and s.              */
+/*                                                                            */
+/*  RETURN VALUE : char *                                                     */
+/*   - It's the pointer to the first new character that has just been         */
+/*     duplicated.                                                            */
+/*                                                                            */
+/* ************************************************************************** */
 char	*ft_strdup(const char *s)
 {
 	char	*str;

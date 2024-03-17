@@ -6,7 +6,7 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/12 09:10:45 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/12 14:06:30 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/17 16:09:15 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,19 +14,18 @@
 
 /* ************************************************************************** */
 /*                                                                            */
-/* Cette fonction permet d'iterer sur une liste passee en argument et         */
-/* d'appliquer la fonction f au contenu de chaque element. J'ai utilise la    */
-/* recursivite afin de resoudre le probleme lie a la valeur NULL de lst. Cela */
-/* permet d'appliquer f a tous les elements suivants de lst jusqu'a ce que    */
-/* lst->next soit egale a NULL.                                               */
+/* This function iterates over a list passed as an argument and applies the   */
+/* function f to the content of each element. I used recursion to solve the   */
+/* problem related to the NULL value of lst. This allows applying f to all    */
+/* the following elements of lst until lst->next is equal to NULL.            */
 /*                                                                            */
-/*  PARAMETRES :                                                              */
-/*   - *lst : C'est le pointeur vers un element.                              */
-/*   - *f : C'est la fonction callback a appliquer.                           */
+/*  PARAMETERS :                                                              */
+/*   - *lst : It's the pointer to an element.                                 */
+/*   -   *f : It's the callback function to apply.                            */
 /*                                                                            */
-/*  VARIABLES : Aucune.                                                       */
+/*  VARIABLES : None.                                                         */
 /*                                                                            */
-/*  VALEUR DE RETOUR : Aucune.                                                */
+/*  RETURN VALUE : None.                                                      */
 /*                                                                            */
 /* ************************************************************************** */
 void	ft_lstiter(t_list *lst, void (*f)(void *))

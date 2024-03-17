@@ -6,7 +6,7 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/12 09:00:10 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/12 13:57:03 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/17 16:00:51 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,27 +14,25 @@
 
 /* ************************************************************************** */
 /*                                                                            */
-/* Cette fonction permet de supprimer une par une chaque element de la liste, */
-/* en utilisant la recursivitE. On commence par recuperer l'element suivant   */
-/* de la liste, puis appliquer la fonction ft_lstdelone qui permet de         */
-/* supprimer un element de la liste. Enfin, on reppelle la meme fonction,     */
-/* d'ou la recursivitE de la fonction. On s'arrete quand on atteint la fin de */
-/* la liste.                                                                  */
+/* This function deletes each element of the list one by one, using recursion.*/
+/* We start by retrieving the next element of the list, then apply the        */
+/* ft_lstdelone function, which deletes an element from the list. Finally, we */
+/* call the same function again, hence the recursion of the function. We stop */
+/* when we reach the end of the list.                                         */
 /*                                                                            */
-/*  PARAMETRES :                                                              */
-/*   - *lst : C'est le pointeur vers un element.                              */
-/*   - *del : C'est la fonction permettant de supprimer le                    */
-/*            contenu d'un element.                                           */
+/*  PARAMETERS :                                                              */
+/*   - *lst : It's the pointer to an element.                                 */
+/*   - *del : It's the function used to delete the content of an element.     */
 /*                                                                            */
 /*  VARIABLES :                                                               */
-/*   - *l : Cette variable sert a stocker l'element suivant de la liste avant */
-/*          chaque recursion, avant chaque suppression, afin de pouvoir       */
-/*          recurser cette meme fonction sur l'element suivant de la liste.   */
+/*   - *l : It is used to store the next element of the list before each      */
+/*          recursion, before each deletion, in order to be able to recurse   */
+/*          this same function on the next element of the list.               */
 /*                                                                            */
-/*  VALEUR DE RETOUR : Aucune.                                                */
+/*  RETURN VALUE : None.                                                      */
 /*                                                                            */
 /* ************************************************************************** */
-void	ft_delete(t_list *lst, void (*del)(void *))
+static void	ft_delete(t_list *lst, void (*del)(void *))
 {
 	t_list	*l;
 
@@ -49,19 +47,18 @@ void	ft_delete(t_list *lst, void (*del)(void *))
 
 /* ************************************************************************** */
 /*                                                                            */
-/* Cette fonction permet de supprimer et de liberer de la memoire de          */
-/* l'element passe en parametre, et de tous les elements qui suivent, a       */
-/* l'aide de del et de free, en utilisant notre fonction ft_delete precedente.*/
-/* On met le pointeur initial a NULL a la fin.                                */
+/* This function deletes and frees the memory of the element passed as a      */
+/* parameter, and all the elements that follow, using del and free, using our */
+/* previous ft_delete function. We set the initial pointer to NULL at the end.*/
 /*                                                                            */
-/*  PARAMETRES :                                                              */
-/*   - **lst : C'est ladresse du pointeur vers un element.                    */
-/*   -  *del : C'est l'adresse de la fonction permettant de supprimer le      */
-/*             contenu d'un element.                                          */
+/*  PARAMETERS :                                                              */
+/*   - **lst : It's the address of the pointer to an element.                 */
+/*   -  *del : It's the address of the function used to delete the content of */
+/*             an element.                                                    */
 /*                                                                            */
-/*  VARIABLES : Aucune.                                                       */
+/*  VARIABLES : None.                                                         */
 /*                                                                            */
-/*  VALEUR DE RETOUR : Aucune.                                                */
+/*  RETURN VALUE : None.                                                      */
 /*                                                                            */
 /* ************************************************************************** */
 void	ft_lstclear(t_list **lst, void (*del)(void *))

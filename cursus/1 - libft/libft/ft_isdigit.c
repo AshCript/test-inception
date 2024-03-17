@@ -3,28 +3,28 @@
 /*                                                        :::      ::::::::   */
 /*   ft_isdigit.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: as-rakot <asjosvah@42student.fr>           +#+  +:+       +#+        */
+/*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/02/21 05:21:28 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/12 12:33:01 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/17 12:57:47 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 /* ************************************************************************* */
 /*                                                                           */
-/* Cette fonction permet de verifier si la valeur ASCII de la variable c     */
-/* represente bien un nombre.                                                */
+/* This function checks whether the ASCII value of the c variable represents */
+/* a number.                                                                 */
 /*                                                                           */
-/*  PARAMETRES :                                                             */
-/*   - c : Le nombre en valeur decimal ASCII dont on veut verifier. Si ce    */
-/*         nombre est compris entre [48 - 57], alors il represente bien une  */
-/*         caractere numerique.                                              */
+/*  PARAMETERS :                                                             */
+/*   - c : The decimal ASCII value of the variable we want to check. If this */
+/*         number is between [48 - 57], then it represents a numeric         */
+/*         character.                                                        */
 /*                                                                           */
-/*  VARIABLES : Aucune                                                       */
+/*  VARIABLES : None.                                                        */
 /*                                                                           */
-/*  VALEUR DE RETOUR : int                                                   */
-/*   - La fonction retourne 1 si le nombre represente une caractere          */
-/*     numerique, et 0 sinon.                                                */
+/*  RETURN VALUE : int                                                       */
+/*   - The function returns 1 if the number represents a numeric character   */
+/*     and 0 otherwise.                                                      */
 /*                                                                           */
 /* ************************************************************************* */
 int	ft_isdigit(int c)

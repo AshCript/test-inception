@@ -6,7 +6,7 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/02/25 13:26:28 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/16 18:23:31 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/17 17:54:26 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,23 +14,22 @@
 
 /* ************************************************************************** */
 /*                                                                            */
-/* Cette fonction permet de remplacer les n premiers elements d'un pointeur   */
-/* de type non defini avec un entier representant un code ASCII.              */
+/* This function replaces the first n elements of a pointer of undefined type */
+/* (*s) with an integer representing an ASCII code (c).                       */
 /*                                                                            */
-/*  PARAMETRES :                                                              */
-/*   - *s : Pointeur de type non defini dont on va remplacer les n premiers   */
-/*          elements.                                                         */
-/*   -  c : C'est le nombre representant un code ASCII que l'on va utiliser   */
-/*          comme valeur de remplacement des n premiers elements de s.        */
-/*   -  n : C'est le nombre nombre d'elements que l'on va remplacer. On le    */
-/*          decremente jusqu'A atteindre 0, puis on sort de la boucle.        */
+/*  PARAMETERS:                                                               */
+/*   - *s : Pointer of undefined type whose first n elements will be replaced.*/
+/*   -  c : The integer representing an ASCII code to be used as the value    */
+/*          for replacing the first n elements of s.                          */
+/*   -  n : The number of elements to be replaced. It decrements until it     */
+/*          reaches 0, then exits the loop.                                   */
 /*                                                                            */
-/*  VARIABLES :                                                               */
-/*   - *str : Pointeur de type char * que l'on va utiliser temporairement     */
-/*            pour stocker (caster) le parametre s.                           */
+/*  VARIABLES:                                                                */
+/*   - *str: Temporary pointer of type char * used to temporarily store       */
+/*           (cast) the parameter s.                                          */
 /*                                                                            */
-/*  VALEUR DE RETOUR : void * (pointeur de type non defini)                   */
-/*   - C'est le pointeur apres le remplacement des n premiers elements par c  */
+/*  RETURN VALUE: void * (pointer of undefined type)                          */
+/*   - It's the pointer after replacing the first n elements with c.          */
 /*                                                                            */
 /* ************************************************************************** */
 void	*ft_memset(void *s, int c, size_t n)

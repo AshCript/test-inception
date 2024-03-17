@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstadd_back.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: as-rakot <asjosvah@42student.fr>           +#+  +:+       +#+        */
+/*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/11 16:40:57 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/12 13:58:15 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/17 15:45:02 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,16 @@
 
 /* ************************************************************************** */
 /*                                                                            */
-/* Cette fonction permet d'ajouter une nouvelle liste a la fin d'une liste    */
-/* contenu dans un conteneur de listes.                                       */
+/* This function adds a new list at the end of a list contained in a list     */
+/* container.                                                                 */
 /*                                                                            */
-/*  PARAMETRES :                                                              */
-/*   - **lst : C'est le pointeur vers le premier element de la liste.         */
-/*   -  *new : Cest le pointeur vers l'element a rajouter a la liste.         */
+/*  PARAMETERS :                                                              */
+/*   - **lst : It's the pointer to the first element of the list.             */
+/*   -  *new : It's the pointer to the element to be added to the list.       */
 /*                                                                            */
-/*  VARIABLES : Aucune.                                                       */
+/*  VARIABLES : None.                                                         */
 /*                                                                            */
-/*  VALEUR DE RETOUR : Aucune.                                                */
+/*  RETURN VALUE : None.                                                      */
 /*                                                                            */
 /* ************************************************************************** */
 void	ft_lstadd_back(t_list **lst, t_list *new)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstdelone.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: as-rakot <asjosvah@42student.fr>           +#+  +:+       +#+        */
+/*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/11 17:16:30 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/12 13:56:34 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/17 16:04:52 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,18 +15,17 @@
 
 /* ************************************************************************** */
 /*                                                                            */
-/* Cette fonction permet de liberer de la memoire a l'element passe en        */
-/* argument. On fait appel a del pour supprimer le contenu de la liste, puis  */
-/* free pour liberer de la memoire a lst.                                     */
+/* This function frees the memory of the element passed as an argument. We    */
+/* call del to delete the content of the list, then free to free the memory   */
+/* of lst.                                                                    */
 /*                                                                            */
-/*  PARAMETRES :                                                              */
-/*   - *lst : C'est le pointeur vers un element.                              */
-/*   - *del : C'est la fonction permettant de supprimer le contenu d'un       */
-/*            element.                                                        */
+/*  PARAMETERS :                                                              */
+/*   - *lst : It's the pointer to an element.                                 */
+/*   - *del : It's the function used to delete the content of an element.     */
 /*                                                                            */
-/*  VARIABLES : Aucune.                                                       */
+/*  VARIABLES : None.                                                         */
 /*                                                                            */
-/*  VALEUR DE RETOUR : Aucune.                                                */
+/*  RETURN VALUE : None.                                                      */
 /*                                                                            */
 /* ************************************************************************** */
 void	ft_lstdelone(t_list *lst, void (*del)(void *))

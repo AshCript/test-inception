@@ -6,7 +6,7 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/02/25 15:13:53 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/16 17:19:17 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/17 17:52:24 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,29 +15,30 @@
 
 /* ************************************************************************** */
 /*                                                                            */
-/* Cette fonction permet de deplacer les n premiers elements dans src afin de */
-/* les palcer dans dest. Leurs types etant non defini A l'avance.             */
+/* This function moves the first n elements in src to dest. Their types being */
+/* undefined at the start.                                                    */
 /*                                                                            */
-/*  PARAMETRES :                                                              */
-/*   - *dest : C'est le pointeur de type non defini que l'on va servir comme  */
-/*             destination du deplacement.                                    */
-/*   - *src  : C'est un pointeur constant de type non defini dont on va       */
-/*             deplacer ses elements                                          */
+/*  PARAMETERS :                                                              */
+/*   - *dest : It's the pointer of undefined type that we'll use as the       */
+/*             destination of the move.                                       */
+/*   - *src  : It's a constant pointer of undefined type whose elements we'll */
+/*             move.                                                          */
 /*  VARIABLE :                                                                */
-/*   - i : C'est A la fois le compteur et l'index du nombre d'elements        */
-/*         deplacE. il va incrementer                                         */
-/*         jusqu'A n - 1 si adresse de dest est inferieure A celle de src.    */
-/*         Sinon, il va decrementer de n jusqu'A 0. CelA facilite le          */
-/*         deplacement de src dans dest dans la bonne index.                  */
+/*   - i : It serves both as the counter and the index of the number of moved */
+/*         elements. It will increment until n - 1 if the address of dest is  */
+/*         less thant that of src. Otherwise, it will decrement from n to 0.  */
+/*         This facilitates moving src into dest at the correct index.        */
 /*                                                                            */
-/*  VALEUR DE RETOUR : void * (Pointeur de type non defini)                   */
-/*   - C'est le pointeur de destination de la copie (c'est A dire, *dest).    */
-/*  - Si dest et src sont NULL, alors on retourne NULL                        */
-/*  - Si n est 0, on retourne dest                                            */
-/*  - Si n différent de zéro et dest plus petit que src, alors on copie les n */
-/*    premiers caractères de src à partir du début de dest.                   */
-/*  - Si n différent de zéro et dest supérieure ou égal à src, alors on copie */
-/*    les n premiers caractères de src à partir de la fin de dest.            */
+/*  RETURN VALUE : void * (Pointer of undefined type)                         */
+/*   - It's the destination pointer of the move (i.e., *dest).                */
+/*   - If dest and src are NULL, we return NULL.                              */
+/*   - If n is 0, we return dest.                                             */
+/*   - If n is non-zero and dest address is less than src address, then we    */
+/*     copy the first n characters from src starting from the beginning of    */
+/*     dest.                                                                  */
+/*  - Si n is non-zero and dest address is greaten than or equal to src       */
+/*    address, then we copy the first n characters from src starting from the */
+/*    n-th position of dest.                                                  */
 /*                                                                            */
 /* ************************************************************************** */
 void	*ft_memmove(void *dest, const void *src, size_t n)

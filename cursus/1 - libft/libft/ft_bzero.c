@@ -6,7 +6,7 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/02/25 13:45:53 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/12 11:36:18 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/17 12:36:33 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,21 +14,21 @@
 
 /* ************************************************************************** */
 /*                                                                            */
-/* Cette fonction permet d'affecter une valeur par defaut (code ASCII \0 = 0  */
-/* en decimal) aux n premieres adresses memoires.                             */
+/* This function assigns a default value (ASCII code '\0' = 0 in decimal) to  */
+/* the first n memory addresses.                                              */
 /*                                                                            */
-/*  PARAMETRES :                                                              */
-/*   - *s : Le pointeur dont on veut initialiser sa valeur.                   */
-/*   -  n : la taille  maximale representant le nombre d'adresses memoires    */
-/*          dont on veut initialiser A 0.                                     */
+/*  PARAMETERS :                                                              */
+/*   - *s : The pointer whose value we want to initialize.                    */
+/*   -  n : The maximum size representing the number of memory addresses we   */
+/*          want to initialize to 0.                                          */
 /*                                                                            */
 /*  VARIABLES :                                                               */
-/*   -    i : Variable compteur des n premiers adresses memoires A            */
-/*            initialiser.                                                    */
-/*   - *str : Cast de *s en chaine de caracteres afin que l'on puisse         */
-/*            appliquer l'initialisation.                                     */
+/*   -    i : Counter variable for the first n memory addresses to            */
+/*            initialize.                                                     */
+/*   - *str : Casting of *s to a string of characters so that we can apply    */
+/*            the initialization.                                             */
 /*                                                                            */
-/*  VALEUR DE RETOUR : Aucune                                                 */
+/*  RETURN VALUE : None.                                                      */
 /*                                                                            */
 /* ************************************************************************** */
 void	ft_bzero(void *s, size_t n)
