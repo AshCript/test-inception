@@ -6,7 +6,7 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/20 12:32:16 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/20 16:45:33 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/23 12:23:04 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,8 @@
 # define FT_PRINTF_H
 # include "libft/libft.h"
 
-char	*ft_ulitob(unsigned long int nbr, char *base);
-int		ft_printf(const char *str, ...);
+typedef unsigned long int	t_uli;
+char						*ft_ulitob(unsigned long int nbr, char *base);
+int							ft_printf(const char *str, ...);
 
 #endif
