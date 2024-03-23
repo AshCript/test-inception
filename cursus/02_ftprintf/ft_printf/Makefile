@@ -6,7 +6,7 @@
 #    By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/03/20 10:23:45 by as-rakot          #+#    #+#              #
-#    Updated: 2024/03/20 16:33:51 by as-rakot         ###   ########.fr        #
+#    Updated: 2024/03/23 12:00:59 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -31,12 +31,15 @@ OBJ_FILES	= ft_printf.o \
 # All requirements
 all: $(NAME)
 
-make_libft:
-	make -C libft/
+#libft:
+#	make -C libft/
+#	gcc  $(CFLAGS) -c $(OBJ_FILES) -Llibft -o libft.a
 
-$(NAME): make_libft $(OBJ_FILES)
-	ar rcs $(NAME) $(OBJ_FILES) libft/libft.a
-	#gcc  $(CFLAGS) -c $(OBJ_FILES) -Llibft -lft -o $(NAME)
+$(NAME): $(OBJ_FILES)
+	make -C libft/
+	cp libft/libft.a $(NAME)
+	ar rcs $(NAME) $(OBJ_FILES)
+	#gcc  $(CFLAGS) -c $(OBJ_FILES) -o $(NAME)
 
 ft_printf.o: ft_printf.c
 	gcc $(CFLAGS) -c ft_printf.c -o ft_printf.o
@@ -48,9 +51,11 @@ ft_ulitob.o: ft_ulitob.c
 
 clean:
 	rm -rf *.o
+	make clean -C libft/
 
 fclean: clean
 	rm -rf $(NAME)
+	make fclean -C libft/
 
 re: fclean all
 
