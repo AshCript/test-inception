@@ -6,7 +6,7 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/10 14:46:56 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/24 10:15:25 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/27 10:20:44 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@
 /*  RETURN VALUE: None.                                                       */
 /*                                                                            */
 /* ************************************************************************** */
-static void	ft_compute_putunbr_fd(unsigned int n, int fd)
+static void	ft_compute_putunbr_fd(t_ui n, int fd)
 {
 	int		div;
 	int		mod;
@@ -54,7 +54,22 @@ static void	ft_compute_putunbr_fd(unsigned int n, int fd)
 	}
 }
 
-void	ft_putunbr_fd(unsigned int n, int fd)
+/* ************************************************************************** */
+/*                                                                            */
+/* This function allows us to print in the screen the value of an unsigned    */
+/* number of int type on the screen.                                          */
+/*                                                                            */
+/*  PARAMETERS :                                                              */
+/*   -  n : It contains the unsigned integer value to be printed.             */
+/*   - fd : It contains the file descriptor, which will be used as the last   */
+/*          argument of the ft_putchar_fd function.                           */
+/*                                                                            */
+/*  VARIABLES : None.                                                         */
+/*                                                                            */
+/*  RETURN VALUES : None.                                                     */
+/*                                                                            */
+/* ************************************************************************** */
+void	ft_putunbr_fd(t_ui n, int fd)
 {
 	if (n == 0)
 		ft_putchar_fd('0', fd);
