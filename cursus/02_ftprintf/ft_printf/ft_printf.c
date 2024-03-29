@@ -6,7 +6,7 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/20 10:37:50 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/03/24 17:11:22 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/03/27 12:44:40 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -140,7 +140,7 @@ int	ft_printf(const char *str, ...)
 
 	len = 0;
 	plen = &len;
-	va_start(pstr, *str);
+	va_start(pstr, str);
 	ft_print_loop((char *)str, &pstr, plen);
 	va_end(pstr);
 	return (len);
