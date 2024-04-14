@@ -6,15 +6,119 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/30 17:19:37 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/04/13 15:06:41 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/04/14 17:55:03 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <stdio.h>
 #include "get_next_line.h"
+
+const size_t	BUFFER_SIZE = 3;
+
+size_t	ft_strlen(const char *s)
+{
+	size_t	count;
+
+	count = 0;
+	while (*(s++))
+		count++;
+	return (count);
+}
+
+size_t	ft_strlcat(char *dst, const char *src, size_t size)
+{
+	size_t	i;
+	size_t	len;
+
+	if (dst == NULL && src == NULL)
+		return (0);
+	if (size == 0)
+		return (ft_strlen(src));
+	len = ft_strlen(dst) + ft_strlen(src);
+	if (ft_strlen(dst) > size)
+		len = size + ft_strlen(src);
+	i = ft_strlen(dst);
+	while (*src && i < size - 1 && src[i] != '\n')
+		dst[i++] = *src++;
+	dst[i] = '\0';
+	return (len);
+}
+
+char	*ft_strchr(const char *s, int c)
+{
+	int		i;
+	int		str_len;
+	char	c_char;
+
+	i = -1;
+	c_char = c;
+	str_len = ft_strlen(s);
+	while (++i <= str_len)
+		if (*(s + i) == c_char)
+			return ((char *)(s + i));
+	return (NULL);
+}
 
 char	*get_next_line(int fd)
 {
-	
+	void		*buffer;
+	int			len;
+	char		*line;
+	char 		*pline;
+	static char *stash;
+	int			n_reached;
 
-	return (NULL);
+	n_reached = 0;
+	buffer = (char *)malloc((BUFFER_SIZE + 1) * sizeof(char));
+	if (!buffer)
+		return (NULL);
+	//if (ft_strlen(stash) > 0)
+	//{
+	//	line = stash;
+		//i = ft_strlen(stash);
+	//}
+	line = (char *)malloc(1000 * sizeof(char));
+	if (!line)
+		return (NULL);
+	pline = line;
+
+	while (!n_reached && read(fd, buffer, BUFFER_SIZE))
+	{
+		while (buffer && *((char *)buffer) != '\n')
+		{
+			if (*((char *)buffer) != '\n')
+			{
+				*(line++) = *((char *)(buffer++));
+				printf("%c\n", *(line - 1));
+			}
+			else
+			{
+				n_reached = 1;
+				buffer++;
+				break;
+			}
+			if (n_reached)
+				break;
+		}
+		//if (n_reached && buffer)
+		//	while (buffer++)
+		//		*(stash++) = *((char *)buffer);
+		
+	}
+	//*line = '\0';
+	//while (*((char *)buffer))
+	//	*stash++ = *((char *)buffer++);
+	return (pline);
+	//while (len = read(fd, buffer, BUFFER_SIZE) > 0)
+	//{
+	//	while (*((char *)buffer) != '\n')
+	//		*(line++) = *((char *)buffer++);
+	//	if (*((char *)buffer) == '\n')
+	//	{
+	//		*line = '\0';
+	//		//i = 0;
+	//		stash = (char *) ++buffer;
+	//		return (line);
+	//	}
+	//}
 }
