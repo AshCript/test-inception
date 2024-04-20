@@ -6,14 +6,14 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/30 17:19:37 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/04/14 17:55:03 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/04/20 17:43:44 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdio.h>
 #include "get_next_line.h"
 
-const size_t	BUFFER_SIZE = 3;
+const size_t	BUFFER_SIZE = 1000000;
 
 size_t	ft_strlen(const char *s)
 {
@@ -61,14 +61,19 @@ char	*ft_strchr(const char *s, int c)
 
 char	*get_next_line(int fd)
 {
-	void		*buffer;
-	int			len;
-	char		*line;
-	char 		*pline;
-	static char *stash;
-	int			n_reached;
+	void			*buffer;
+	char			*buff_str;
+	int				len;
+	char			*line;
+	char 			*pline;
+	static char 	*stash;
+	int				n_reached;
+	int				index;
+	int				count;
 
+	count = 0;
 	n_reached = 0;
+	index = 0;
 	buffer = (char *)malloc((BUFFER_SIZE + 1) * sizeof(char));
 	if (!buffer)
 		return (NULL);
@@ -77,33 +82,52 @@ char	*get_next_line(int fd)
 	//	line = stash;
 		//i = ft_strlen(stash);
 	//}
-	line = (char *)malloc(1000 * sizeof(char));
+	line = (char *)malloc(1000000 * sizeof(char));
 	if (!line)
 		return (NULL);
 	pline = line;
 
+	while (stash && stash[++index] && index < BUFFER_SIZE)
+	{
+		if (stash[index] != '\n')
+		{
+			line[count++] = stash[index];
+		}
+		else
+		{
+			stash = (stash + index);
+			//printf("%s", stash);
+			n_reached = 1;
+			line[count++] = '\0';
+			break;
+		}
+	}
+	//buff_str = (char *)buffer;
 	while (!n_reached && read(fd, buffer, BUFFER_SIZE))
 	{
-		while (buffer && *((char *)buffer) != '\n')
+	//	printf("%s", (char *)buffer);
+		index = 0;
+		buff_str = (char *)buffer;
+		while (index < BUFFER_SIZE)
 		{
-			if (*((char *)buffer) != '\n')
+			if (buff_str[index] != '\n')
 			{
-				*(line++) = *((char *)(buffer++));
-				printf("%c\n", *(line - 1));
+				line[count++] = buff_str[index];
 			}
 			else
 			{
+				stash = (buff_str + index);
+				//printf("%s", stash);
 				n_reached = 1;
-				buffer++;
+				line[count++] = '\0';
+				
 				break;
 			}
-			if (n_reached)
-				break;
-		}
+			index++;
 		//if (n_reached && buffer)
 		//	while (buffer++)
 		//		*(stash++) = *((char *)buffer);
-		
+		}
 	}
 	//*line = '\0';
 	//while (*((char *)buffer))
