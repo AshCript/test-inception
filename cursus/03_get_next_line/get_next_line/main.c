@@ -23,9 +23,7 @@ int	main(void)
 	{
 		line = get_next_line(fd);
 		if (line == NULL)
-		{
 			break;
-		}
 		ft_putstr(line);
 		free(line);
 	}
