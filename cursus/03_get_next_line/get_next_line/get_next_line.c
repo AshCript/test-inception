@@ -6,14 +6,14 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/30 17:19:37 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/04/21 15:32:05 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/04/21 16:38:52 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdio.h>
 #include "get_next_line.h"
 #ifndef BUFFER_SIZE
-#define	BUFFER_SIZE 200
+#define	BUFFER_SIZE 50 
 #endif
 
 char	*get_next_line(int fd)
@@ -45,8 +45,6 @@ char	*get_next_line(int fd)
 		if (stash[index] == '\0')
 		{
 			o_reached = 1;
-			printf("EOL reached!!\n");
-			printf("STASH : %s", stash);
 			free(line);
 			free(buffer);
 			return (NULL);
@@ -99,8 +97,9 @@ char	*get_next_line(int fd)
 			}
 			else
 			{
-				stash = (buff_str + index + 1);
 				remaining = BUFFER_SIZE - index - 1;
+				if (remaining > 0)
+					stash = buff_str + index + 1;
 				n_reached = 1;
 				line[count++] = '\n';
 				line[count++] = '\0';
@@ -111,5 +110,6 @@ char	*get_next_line(int fd)
 	}
 	free(line);
 	free(buffer);
+	printf("(null)");
 	return (NULL);
 }
