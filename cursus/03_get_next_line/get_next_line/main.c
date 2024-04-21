@@ -15,10 +15,8 @@ int	main(void)
 {
 	int		fd;
 	char	*line;
-	int		count;
 
-	count = 0;
-	fd = open("/home/as-rakot/42/42-main-clone/cursus/03_get_next_line/get_next_line/file_test0.txt", O_RDONLY);
+	fd = open("/home/as-rakot/42/42-main-clone/cursus/03_get_next_line/get_next_line/file_test.txt", O_RDONLY);
 	if (fd == -1)
 		return (1);
 	while (1)
@@ -26,7 +24,6 @@ int	main(void)
 		line = get_next_line(fd);
 		if (line == NULL)
 		{
-			free(line);
 			break;
 		}
 		ft_putstr(line);
