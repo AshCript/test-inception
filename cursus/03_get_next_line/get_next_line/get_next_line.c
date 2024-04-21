@@ -6,14 +6,17 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/30 17:19:37 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/04/20 17:43:44 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/04/21 14:18:09 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdio.h>
 #include "get_next_line.h"
+//#ifndef BUFFER_SIZE
+//#define	BUFFER_SIZE 100
+//#endif
 
-const size_t	BUFFER_SIZE = 1000000;
+const size_t BUFFER_SIZE = 3;
 
 size_t	ft_strlen(const char *s)
 {
@@ -63,13 +66,14 @@ char	*get_next_line(int fd)
 {
 	void			*buffer;
 	char			*buff_str;
-	int				len;
 	char			*line;
 	char 			*pline;
 	static char 	*stash;
 	int				n_reached;
-	int				index;
+	static int		o_reached;
+	size_t			index;
 	int				count;
+	static	int		remaining;
 
 	count = 0;
 	n_reached = 0;
@@ -77,72 +81,72 @@ char	*get_next_line(int fd)
 	buffer = (char *)malloc((BUFFER_SIZE + 1) * sizeof(char));
 	if (!buffer)
 		return (NULL);
-	//if (ft_strlen(stash) > 0)
-	//{
-	//	line = stash;
-		//i = ft_strlen(stash);
-	//}
-	line = (char *)malloc(1000000 * sizeof(char));
+	line = (char *)malloc(sizeof(char));
 	if (!line)
 		return (NULL);
+	line[index] = '\0';
 	pline = line;
 
-	while (stash && stash[++index] && index < BUFFER_SIZE)
+	while (stash && index < remaining)
 	{
-		if (stash[index] != '\n')
+		if (stash[index] == '\0')
+		{
+			printf("%s", stash);
+			o_reached = 1;
+			printf("\n\nEOL reached!!\n\n");
+			line[count++] = stash[index];
+			return (NULL);
+		}
+		else if (stash[index] != '\n')
 		{
 			line[count++] = stash[index];
 		}
 		else
 		{
-			stash = (stash + index);
-			//printf("%s", stash);
+			stash = (stash + index + 1);
 			n_reached = 1;
+			line[count++] = '\n';
 			line[count++] = '\0';
-			break;
+			return (line);
 		}
+		index++;
 	}
-	//buff_str = (char *)buffer;
-	while (!n_reached && read(fd, buffer, BUFFER_SIZE))
+	stash = NULL;
+	while (!n_reached && !o_reached && read(fd, buffer, BUFFER_SIZE))
 	{
-	//	printf("%s", (char *)buffer);
 		index = 0;
 		buff_str = (char *)buffer;
 		while (index < BUFFER_SIZE)
 		{
-			if (buff_str[index] != '\n')
+			if (buff_str[index] == '\0')
+			{
+				o_reached = 1;
+				line[count++] = '\n';
+				line[count++] = buff_str[index];
+				stash = NULL;
+				printf("EOL reached!");
+				return (line);
+			}
+			else if (buff_str[index] != '\n')
 			{
 				line[count++] = buff_str[index];
 			}
 			else
 			{
-				stash = (buff_str + index);
-				//printf("%s", stash);
+				stash = (buff_str + index + 1);
+				remaining = BUFFER_SIZE - index - 1;
 				n_reached = 1;
+				line[count++] = '\n';
 				line[count++] = '\0';
-				
 				break;
 			}
 			index++;
-		//if (n_reached && buffer)
-		//	while (buffer++)
-		//		*(stash++) = *((char *)buffer);
 		}
 	}
-	//*line = '\0';
-	//while (*((char *)buffer))
-	//	*stash++ = *((char *)buffer++);
+	if (ft_strlen(line) == 0)
+	{
+		free(line);
+		return (NULL);
+	}
 	return (pline);
-	//while (len = read(fd, buffer, BUFFER_SIZE) > 0)
-	//{
-	//	while (*((char *)buffer) != '\n')
-	//		*(line++) = *((char *)buffer++);
-	//	if (*((char *)buffer) == '\n')
-	//	{
-	//		*line = '\0';
-	//		//i = 0;
-	//		stash = (char *) ++buffer;
-	//		return (line);
-	//	}
-	//}
 }
