@@ -6,28 +6,28 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/30 17:19:37 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/04/21 16:38:52 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/04/22 08:27:52 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdio.h>
 #include "get_next_line.h"
 #ifndef BUFFER_SIZE
-#define	BUFFER_SIZE 50 
+#define	BUFFER_SIZE  2747483649
 #endif
 
 char	*get_next_line(int fd)
 {
-	void			*buffer;
-	char			*buff_str;
-	char			*line;
-	int				count;
+	void		*buffer;
+	char		*buff_str;
+	char		*line;
+	int		count;
 	static char 	*stash;
-	int				n_reached;
-	static int		o_reached;
-	size_t			index;
-	static	size_t		remaining;
-	int				len;
+	int		n_reached;
+	static int	o_reached;
+	size_t		index;
+	static	size_t	remaining;
+	int		len;
 
 	count = 0;
 	n_reached = 0;
@@ -42,6 +42,11 @@ char	*get_next_line(int fd)
 
 	while (stash && index < remaining)
 	{
+		if (!remaining)
+		{
+			printf("NOTHING");
+			return (NULL);
+		}
 		if (stash[index] == '\0')
 		{
 			o_reached = 1;
@@ -56,7 +61,7 @@ char	*get_next_line(int fd)
 		else
 		{
 			stash = (stash + index + 1);
-			remaining = BUFFER_SIZE - index - 1;
+			remaining = remaining - index - 1;
 			n_reached = 1;
 			line[count++] = '\n';
 			line[count++] = '\0';
@@ -68,7 +73,7 @@ char	*get_next_line(int fd)
 	while (!n_reached && !o_reached)
 	{
 		len = read(fd, buffer, BUFFER_SIZE);
-		if (!len)
+		if (len <= 0)
 		{
 			printf("NOTHING ANYMORE.");
 			free(buffer);
@@ -77,7 +82,7 @@ char	*get_next_line(int fd)
 		}
 		index = 0;
 		buff_str = (char *)buffer;
-		while (index < BUFFER_SIZE)
+		while (index < len)
 		{
 			if (buff_str[index] == '\0')
 			{
@@ -86,7 +91,6 @@ char	*get_next_line(int fd)
 				line[count++] = buff_str[index];
 				stash = NULL;
 				remaining = 0;
-				free(line);
 				free(buffer);
 				printf("EOL reached!!!");
 				return (line);
@@ -97,7 +101,7 @@ char	*get_next_line(int fd)
 			}
 			else
 			{
-				remaining = BUFFER_SIZE - index - 1;
+				remaining = len - index - 1;
 				if (remaining > 0)
 					stash = buff_str + index + 1;
 				n_reached = 1;
