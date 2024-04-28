@@ -6,7 +6,7 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/30 17:19:37 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/04/22 08:27:52 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/04/28 15:27:28 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,79 +16,94 @@
 #define	BUFFER_SIZE  1
 #endif
 
+int	ft_read_fd(int fd, void *buffer)
+{
+	int	buffer_length;
+
+	buffer_length = read(fd, buffer, BUFFER_SIZE);
+	if (buffer_length < 0)
+		return (-1);
+	return (buffer_length);
+}
+
+void	ft_cleanup(int fd, void *buffer)
+{
+	free(buffer);
+	close(fd);
+}
+
 char	*get_next_line(int fd)
 {
+	static char	*stash;
+	static int	stash_length;
 	void		*buffer;
 	char		*buff_str;
 	char		*line;
-	int		count;
-	static char 	*stash;
-	size_t		index;
-	static	size_t	remaining;
-	int		len;
+	int			buffer_length;
+	int			i;
+	int			j;
 
-	count = 0;
-	index = 0;
-	buffer = (char *)malloc((BUFFER_SIZE + 1) * sizeof(char));
-	if (!buffer)
+	line = "\0";
+	buffer = (char *)malloc(sizeof(char) * (BUFFER_SIZE + 1));
+	if (fd < 0  || !buffer)
 		return (NULL);
-	line = (char *)malloc(2147483647 * sizeof(char));
-	if (!line)
-		return (NULL);
-	line[index] = '\0';
-
-	while (stash && index < remaining)
+	i = 0;
+	while (i < stash_length)
 	{
-		if (stash[index] != '\n')
-			line[count++] = stash[index];
-		else
+		if (stash[i] != '\n' && stash[i] != '\0')
+			line = ft_strappend(line, stash[i]);
+		else if (stash[i] == '\n')
 		{
-			remaining = remaining - index - 1;
-			if (remaining > 0)
-				stash = stash + index + 1;
-			line[count++] = '\n';
-			line[count++] = '\0';
+			line = ft_strappend(line, '\n');
+			stash_length = stash_length - i - 1;
+			if (stash_length > 0)
+				stash = stash + i + 1;
+			else
+				stash = NULL;
 			return (line);
 		}
-		index++;
+		i++;
 	}
 	stash = NULL;
-	while (1)
+	while ((buffer_length = ft_read_fd(fd, buffer)) > 0)
 	{
-		len = read(fd, buffer, BUFFER_SIZE);
-		if (len <= 0)
-		{
-			free(buffer);
-			free(line);
-			return (NULL);
-		}
-		index = 0;
 		buff_str = (char *)buffer;
-		while ((int)index < len)
+		i = 0;
+		//printf("BUFFER LENGTH : %d\n", buffer_length);
+		while (i < buffer_length)
 		{
-			if (buff_str[index] == '\0')
+		//	printf("BUFFER %d = %c", i, buff_str[i]);
+			if (buff_str[i] != '\n' && buff_str[i] != '\0')
+				line = ft_strappend(line, buff_str[i]);
+			else if (buff_str[i] == '\n')
 			{
-				line[count++] = '\n';
-				line[count++] = '\0';
-				remaining = 0;
-				free(buffer);
+				line = ft_strappend(line, '\n');
+				stash_length = buffer_length - i - 1;
+				if (stash_length > 0)
+				{
+					stash = (char *)malloc(sizeof(char) * (stash_length + 1));
+					if (!stash)
+						return (NULL);
+					j = ++i;
+					while (i < buffer_length)
+					{
+						stash[i - j] = buff_str[i];
+						i++;
+					}
+					free(buffer);
+					stash[stash_length] = '\0';
+				}
+		//		printf("\n-------------------\n");
+		//		printf("LINE : %s", line);
+		//		printf("STASH : %s\n", stash);
+		//		printf("STASH LENGTH : %d\n", stash_length);
+		//		printf("\n-------------------\n");
+
 				return (line);
 			}
-			else if (buff_str[index] != '\n')
-				line[count++] = buff_str[index];
-			else
-			{
-				remaining = len - index - 1;
-				if (remaining > 0)
-					stash = buff_str + index + 1;
-				line[count++] = '\n';
-				line[count++] = '\0';
-				return (line);
-			}
-			index++;
+			i++;
 		}
 	}
-	free(line);
-	free(buffer);
+	ft_cleanup(fd, buffer);
 	return (NULL);
 }
