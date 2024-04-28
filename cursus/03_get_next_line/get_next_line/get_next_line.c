@@ -6,15 +6,12 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/30 17:19:37 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/04/28 15:27:28 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/04/28 17:47:07 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdio.h>
 #include "get_next_line.h"
-#ifndef BUFFER_SIZE
-#define	BUFFER_SIZE  1
-#endif
 
 int	ft_read_fd(int fd, void *buffer)
 {
@@ -26,10 +23,29 @@ int	ft_read_fd(int fd, void *buffer)
 	return (buffer_length);
 }
 
-void	ft_cleanup(int fd, void *buffer)
+int	ft_push_stash(char *stash, int *stash_length, char *line)
 {
-	free(buffer);
-	close(fd);
+	int	i;
+
+	i = 0;
+	while (i < *stash_length)
+	{
+		if (*(stash + i) != '\n' && *(stash + i) != '\0')
+			line = ft_strappend(line, *(stash + i));
+		else if (*(stash + i) == '\n')
+		{
+			line = ft_strappend(line, *(stash + i));
+			*stash_length = *stash_length - i - 1;
+			if (*stash_length > 0)
+				*stash = *stash + i + 1;
+			else
+				stash = NULL;
+			return (1);
+		}
+		i++;
+	}
+	printf("LINE : %s", line);
+	return (0);
 }
 
 char	*get_next_line(int fd)
@@ -47,6 +63,13 @@ char	*get_next_line(int fd)
 	buffer = (char *)malloc(sizeof(char) * (BUFFER_SIZE + 1));
 	if (fd < 0  || !buffer)
 		return (NULL);
+	if (ft_push_stash(stash, &stash_length, line))
+	{
+		printf("PUSH STASHED");
+		//printf("STASH LENGTH : %d", stash_length);
+		return (line);
+	}
+/*
 	i = 0;
 	while (i < stash_length)
 	{
@@ -64,15 +87,14 @@ char	*get_next_line(int fd)
 		}
 		i++;
 	}
+*/
 	stash = NULL;
 	while ((buffer_length = ft_read_fd(fd, buffer)) > 0)
 	{
 		buff_str = (char *)buffer;
 		i = 0;
-		//printf("BUFFER LENGTH : %d\n", buffer_length);
 		while (i < buffer_length)
 		{
-		//	printf("BUFFER %d = %c", i, buff_str[i]);
 			if (buff_str[i] != '\n' && buff_str[i] != '\0')
 				line = ft_strappend(line, buff_str[i]);
 			else if (buff_str[i] == '\n')
@@ -93,17 +115,10 @@ char	*get_next_line(int fd)
 					free(buffer);
 					stash[stash_length] = '\0';
 				}
-		//		printf("\n-------------------\n");
-		//		printf("LINE : %s", line);
-		//		printf("STASH : %s\n", stash);
-		//		printf("STASH LENGTH : %d\n", stash_length);
-		//		printf("\n-------------------\n");
-
 				return (line);
 			}
 			i++;
 		}
 	}
-	ft_cleanup(fd, buffer);
 	return (NULL);
 }
