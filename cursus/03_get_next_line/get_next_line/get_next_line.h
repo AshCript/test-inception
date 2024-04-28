@@ -6,7 +6,7 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/30 17:19:53 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/04/28 15:27:53 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/04/28 17:32:23 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 # include <unistd.h>
 # include <fcntl.h>
 # ifndef BUFFER_SIZE
-# define BUFFER_SIZE 100000
+# define BUFFER_SIZE 100
 # endif
 char	*get_next_line(int fd);
 size_t  ft_strlen(const char *s);
