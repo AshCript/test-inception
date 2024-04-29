@@ -16,7 +16,7 @@ int	main(void)
 	int		fd;
 	char	*line;
 
-	fd = open("file_test2.txt", O_RDONLY);
+	fd = open("file_test3.txt", O_RDONLY);
 	if (fd == -1)
 		return (1);
 	while (1)
