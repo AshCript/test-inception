@@ -6,7 +6,7 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/30 17:20:17 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/04/29 12:16:52 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/05/01 09:49:24 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,9 +38,9 @@ char	*ft_strchr(const char *str, int c)
 char	*ft_strjoin(const char *s1, const char *s2)
 {
 	char	*out;
-	int	out_len;
-	int	i;
-	int	j;
+	int		out_len;
+	int		i;
+	int		j;
 
 	if (!s1 && !s2)
 		return (NULL);
