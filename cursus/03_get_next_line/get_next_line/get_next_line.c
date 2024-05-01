@@ -66,12 +66,12 @@ static char	*ft_update_stash(char *stash)
 
 char	*get_next_line(int fd)
 {
-	char		buffer[BUFFER_SIZE + 1];
+	char		buffer[BUFFER_SIZE];
 	static char	*stash;
 	char		*line;
 	int			buff_len;
 
-	if (fd < 0 || read(fd, buffer, 0) < 0 || BUFFER_SIZE <= 0)
+	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	buffer[0] = '\0';
 	buff_len = 1;
