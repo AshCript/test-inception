@@ -1,0 +1,95 @@
+                                           ##################################
+                                           #    Partie 1 : Évaluation Q&R    #
+                                           ##################################
+!GOOGLE IT SI VOUS VOULEZ PLUS D'INFOS!
+
+Q : Pourquoi Debian ?
+R : C'est plus facile à installer et à configurer que CentOS (et je n'ai jamais utilisé CentOS avant)
+
+Q : Qu'est-ce qu'une machine virtuelle ?
+R : Une machine virtuelle (VM) est une ressource informatique qui utilise des logiciels au lieu d'un ordinateur physique pour exécuter des programmes et déployer des applications. Chaque machine virtuelle exécute son propre système d'exploitation et fonctionne indépendamment des autres VM, même lorsqu'elles fonctionnent toutes sur le même hôte. Par exemple, vous pouvez exécuter une machine virtuelle MacOS sur un PC physique.
+
+Q : Quel est son but ?
+R : Les VM peuvent être déployées pour répondre à différents niveaux de besoins en puissance de traitement, pour exécuter des logiciels nécessitant un système d'exploitation différent, ou pour tester des applications dans un environnement sécurisé et isolé.
+
+Q : Comment ça fonctionne ?
+R : Les VM fonctionnent grâce à la technologie de "virtualisation". La virtualisation utilise des logiciels pour simuler du matériel virtuel qui permet aux VM de fonctionner sur une seule machine hôte.
+
+Q : Différence entre aptitude et apt ?
+R : Aptitude est un gestionnaire de paquets de haut niveau tandis qu'APT est un gestionnaire de paquets de bas niveau qui peut être utilisé par d'autres gestionnaires de paquets de haut niveau.
+(lire plus : https://www.tecmint.com/difference-between-apt-and-aptitude/)
+
+Q : Qu'est-ce que AppArmor ?
+R : AppArmor ("Application Armor") est un module de sécurité du noyau Linux qui permet à l'administrateur système de restreindre les capacités des programmes avec des profils spécifiques à chaque programme.
+(lire plus : https://en.wikipedia.org/wiki/AppArmor)
+
+Q : Qu'est-ce que SSH ?
+R : SSH, également connu sous le nom de Secure Shell ou Secure Socket Shell, est un protocole réseau qui offre aux utilisateurs, en particulier aux administrateurs système, un moyen sécurisé d'accéder à un ordinateur sur un réseau non sécurisé.
+(lire plus : https://searchsecurity.techtarget.com/definition/Secure-Shell)
+
+/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
+| Vous devez créer un nouvel utilisateur ici.      |
+| $ sudo adduser nom_utilisateur                   | <- création d'un nouvel utilisateur (oui (non))
+| $ sudo chage -l nom_utilisateur                  | <- Vérifier les informations d'expiration du mot de passe pour le nouvel utilisateur
+|                                                  |
+| $ sudo adduser nom_utilisateur sudo              |
+| $ sudo adduser nom_utilisateur user42            |
+| OU                                               |
+| $ sudo usermod nom_utilisateur -a -G sudo user42 | <- attribuer le nouvel utilisateur aux groupes sudo et user42
+\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/
+
+Q : Comment fonctionne votre script ?
+R : ... README.md
+
+                                           ##################################
+                                           #    Partie 2 : Que vérifier ?    #
+                                           ##################################
+|********************************************|
+| 1) lsblk                                   1 <- Vérifier les partitions
+| 2) sudo aa-status                          2 <- Statut AppArmor
+| 3) getent group sudo                       3 <- Utilisateurs du groupe sudo
+| 4) getent group user42                     4 <- Utilisateurs du groupe user42
+| 5) sudo service ssh status                 5 <- Statut SSH
+| 6) sudo ufw status                         6 <- Statut UFW
+| 7) ssh nom_utilisateur@adresse_ip -p 4242  7 <- Connexion à la VM depuis votre machine hôte (physique) via SSH
+| 8) nano /etc/sudoers.d/<nom_fichier>       8 <- Oui, fichier de configuration sudo.
+						  Vous pouvez $ls /etc/sudoers.d d'abord
+| 9) nano /etc/login.defs                    9 <- Politique d'expiration du mot de passe
+| 10) nano /etc/pam.d/common-password        10 <- Politique de mot de passe
+| 11) sudo crontab -l                        11 <- Planification cron
+|********************************************|
+
+Je pense que cela nécessite une addition pour faciliter l'évaluation. Voici notre liste de contrôle et ses commandes.
+
+Comment changer le nom d'hôte ?
+[$sudo nano /etc/hostname]
+ou
+[$sudo hostnamectl set-hostname new_hostname]
+
+Où sont les journaux sudo dans /var/log/sudo ?
+[$cd /var/log/sudo/00/00 && ls]
+Vous verrez beaucoup de répertoires avec des noms comme 01 2B 9S 4D, etc. Ils contiennent les journaux dont nous avons besoin.
+[$ sudo apt update]
+[$ ls]
+Vous voyez maintenant que nous avons un nouveau répertoire ici.
+[$ cd <nomdunouveaurépertoire> && ls]
+[$ cat log] <- Journal d'entrée
+[$ cat ttyout] <- Journal de sortie
+
+Comment ajouter et supprimer le port 8080 dans UFW ?
+[$ sudo ufw allow 8080] <- autoriser
+[$ sudo ufw status] <- vérifier
+[$ sudo ufw deny 8080] <- refuser (oui oui)
+
+Comment exécuter un script toutes les 30 secondes ?
+[$ sudo crontab -e]
+Supprimez ou commentez la "planification" cron précédente et ajoutez les lignes suivantes dans le fichier crontab
+|*************************************************|
+| */1 * * * * /path/to/monitoring.sh              |
+| */1 * * * * sleep 30s && /path/to/monitoring.sh |
+|*************************************************|
+Pour arrêter l'exécution du script au démarrage, il suffit de supprimer ou de commenter
+|********************************|
+| @reboot /path/to/monitoring.sh |
+|********************************|
+la ligne dans le fichier crontab.
