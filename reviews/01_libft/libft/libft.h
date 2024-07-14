@@ -6,11 +6,12 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/13 15:59:39 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/07/13 16:10:28 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/07/14 16:51:27 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef LIBFT_H
 # define LIBFT_H
+
 int	ft_isalpha(int c);
 #endif
