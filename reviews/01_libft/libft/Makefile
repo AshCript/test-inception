@@ -2,7 +2,13 @@ NAME = libft.a
 CC = gcc
 CFLAGS = -Wextra -Wall -Werror
 SRC_FILES = ft_isalpha.c \
-	    ft_isdigit.c
+	    ft_isdigit.c \
+	    ft_isalnum.c \
+	    ft_isascii.c \
+	    ft_isprint.c \
+	    ft_strlen.c \
+	    ft_memset.c \
+	    ft_bzero.c
 OBJ_FILES = $(SRC_FILES:.c=.o)
 
 all: $(NAME)
