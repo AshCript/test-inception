@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_memmove.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: as-rakot <asjosvah@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/07/20 15:12:16 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/07/20 16:15:28 by as-rakot         ###   ########.fr       */
+/*   Created: 2024/07/20 20:37:51 by as-rakot          #+#    #+#             */
+/*   Updated: 2024/07/20 20:52:55 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,19 +16,16 @@ void	*ft_memmove(void *dest, const void *src, size_t n)
 {
 	size_t	i;
 
-	if (!n || (!dest && !src))
+	if (!dest && !src)
 		return (dest);
 	if (dest < src)
 	{
 		i = -1;
 		while (++i < n)
-			*((char *)dest + i) = *((char *)src + i);
+			*((char *)dest + i) = *((char *)(src + i));
 	}
 	else
-	{
-		i = n;
-		while (i--)
-			*((char *)dest + i) = *((char *)src + i);
-	}
+		while (n--)
+			*((char *)dest + n) = *((char *)src + n);
 	return (dest);
 }
