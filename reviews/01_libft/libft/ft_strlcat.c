@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strlcat.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: as-rakot <asjosvah@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/07/20 17:06:17 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/07/20 18:00:27 by as-rakot         ###   ########.fr       */
+/*   Created: 2024/07/20 22:53:41 by as-rakot          #+#    #+#             */
+/*   Updated: 2024/07/20 23:42:07 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,29 +14,22 @@
 
 size_t	ft_strlcat(char *dst, const char *src, size_t size)
 {
-	//size_t	i;
 	size_t	src_len;
 	size_t	dst_len;
 	size_t	total_len;
-	size_t	idx;
+	size_t	i;
 
-	//i = -1;
 	src_len = ft_strlen(src);
 	dst_len = ft_strlen(dst);
-	if (dst_len > size)
-		total_len = src_len + size;
-	else
+	if (dst_len < size)
 		total_len = src_len + dst_len;
-	idx = dst_len;
-	if (size)
-	{
-		while (*src && idx < size - 1)
-			*(dst + idx++) = *src++;
-		*(dst + idx) = '\0';
-	}
-	if (dst_len > size)
-		return (src_len + size);
 	else
-		return (src_len + dst_len);
+		total_len = src_len + size;
+	i = dst_len;
+	if (!size)
+		return (total_len);
+	while (*src && i < size - 1)
+		*(dst + i++) = *src++;
+	*(dst + i) = '\0';
 	return (total_len);
 }
