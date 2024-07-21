@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strlcpy.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: as-rakot <asjosvah@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/07/20 16:34:46 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/07/20 17:01:48 by as-rakot         ###   ########.fr       */
+/*   Created: 2024/07/20 20:53:36 by as-rakot          #+#    #+#             */
+/*   Updated: 2024/07/20 21:19:53 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,18 +14,13 @@
 
 size_t	ft_strlcpy(char *dst, const char *src, size_t size)
 {
-	size_t	i;
 	size_t	src_len;
 
 	src_len = ft_strlen(src);
-	i = 0;
 	if (!size)
 		return (src_len);
-	while (i < size - 1 && i < src_len)
-	{
-		*(dst + i) = *(src + i);
-		i++;
-	}
-	*(dst + i) = '\0';
+	while (*src && --size)
+		*dst++ = *src++;
+	*dst = '\0';
 	return (src_len);
 }
