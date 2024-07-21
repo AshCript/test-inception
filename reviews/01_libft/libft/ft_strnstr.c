@@ -6,7 +6,7 @@
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/21 17:09:08 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/07/21 18:12:41 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/07/21 21:23:31 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ char	*ft_strnstr(const char *big, const char *little, size_t len)
 	str_little = (char *)little;
 	if (!*str_little)
 		return (str_big);
-	while (*str_big && len--)
+	while (*str_big && len-- >= ft_strlen(str_little))
 	{
 		if (ft_search_little_in_big(str_big, str_little))
 			return (str_big);
