@@ -1,0 +1,75 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_atoi.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: as-rakot <asjosvah@gmail.com>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/07/24 08:13:39 by as-rakot          #+#    #+#             */
+/*   Updated: 2024/07/24 08:48:36 by as-rakot         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+char	*ft_skip_spaces(char *str)
+{
+	while (*str)
+	{
+		if ((*str >= '\t' && *str <= '\r') || *str == ' ')
+			str++;
+		else
+			break ;
+	}
+	return ((char *)str);
+}
+
+int	ft_str_int_len(char *str)
+{
+	int	len;
+
+	len = 0;
+	while (*str)
+	{
+		if (*str < '0' || *str > '9')
+			break ;
+		str++;
+		len++;
+	}
+	return (len);
+}
+
+int	ft_pow(int a, int b)
+{
+	int	res;
+
+	res = 1;
+	while (--b)
+		res *= a;
+	return (res);
+}
+
+int	ft_atoi(const char *nptr)
+{
+	char	*str;
+	int		sign;
+	int		len;
+	int		i;
+	int		res;
+
+	sign = 1;
+	str = ft_skip_spaces((char *)nptr);
+	if (!*str)
+		return (0);
+	if (*str == '-')
+	{
+		sign = -1;
+		str++;
+	}
+	else if (*str == '+')
+		str++;
+	i = -1;
+	len = ft_str_int_len(str);
+	res = 0;
+	while (++i < len)
+		res += sign * ((*(str + i)) - '0') * ft_pow(10, len - i);
+	return (res);
+}

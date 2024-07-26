@@ -1,0 +1,42 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strnstr.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: as-rakot <asjosvah@gmail.com>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/07/22 19:38:06 by as-rakot          #+#    #+#             */
+/*   Updated: 2024/07/22 19:50:48 by as-rakot         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+char	*ft_strnstr(const char *big, const char *little, size_t len)
+{
+	size_t	little_len;
+	size_t	i;
+	int		is_found;
+
+	is_found = 0;
+	if (!*little)
+		return ((char *)big);
+	little_len = ft_strlen(little);
+	while (*big && len-- >= little_len)
+	{
+		i = -1;
+		while (++i < little_len)
+		{
+			is_found = 1;
+			if (*(big + i) != *(little + i))
+			{
+				is_found = 0;
+				break ;
+			}
+		}
+		if (is_found)
+			return ((char *)big);
+		big++;
+	}
+	return (NULL);
+}

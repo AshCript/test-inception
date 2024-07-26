@@ -1,0 +1,51 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_substr.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: as-rakot <asjosvah@gmail.com>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/07/25 09:58:59 by as-rakot          #+#    #+#             */
+/*   Updated: 2024/07/25 11:16:16 by as-rakot         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include <stddef.h>
+#include <stdlib.h>
+
+size_t	ft_check_len(size_t str_len, unsigned int start, size_t len)
+{
+	if (str_len < (size_t)start)
+		return (0);
+	else if (str_len - (size_t)start < len)
+		return (str_len - (size_t)start);
+	else
+		return (len);
+}
+
+static size_t	ft_strlen(char *s)
+{
+	size_t	i;
+
+	i = 0;
+	while (*s++)
+		i++;
+	return (i);
+}
+
+char	*ft_substr(char const *s, unsigned int start, size_t len)
+{
+	char	*sub_str;
+	size_t	i;
+	size_t	size;
+
+	size = ft_check_len(ft_strlen((char *)s), start, len);
+	sub_str = (char *)malloc((size + 1) * sizeof(char));
+	if (!sub_str)
+		return (NULL);
+	i = -1;
+	while (++i < size)
+		*(sub_str + i) = (char)*(s + start + i);
+	*(sub_str + i) = '\0';
+	return (sub_str);
+}

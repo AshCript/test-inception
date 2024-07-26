@@ -3,41 +3,39 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strnstr.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: as-rakot <asjosvah@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/07/21 17:09:08 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/07/21 21:23:31 by as-rakot         ###   ########.fr       */
+/*   Created: 2024/07/22 22:21:07 by as-rakot          #+#    #+#             */
+/*   Updated: 2024/07/22 22:33:10 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_search_little_in_big(char *big, char *little)
-{
-	while (*little)
-	{
-		if (*big != *little)
-			return (0);
-		big++;
-		little++;
-	}
-	return (1);
-}
-
 char	*ft_strnstr(const char *big, const char *little, size_t len)
 {
-	char	*str_big;
-	char	*str_little;
+	size_t	little_len;
+	int		is_found;
+	int		i;
 
-	str_big = (char *)big;
-	str_little = (char *)little;
-	if (!*str_little)
-		return (str_big);
-	while (*str_big && len-- >= ft_strlen(str_little))
+	if (!*little)
+		return ((char *)big);
+	little_len = ft_strlen(little);
+	while (*big && len-- >= little_len)
 	{
-		if (ft_search_little_in_big(str_big, str_little))
-			return (str_big);
-		str_big++;
+		is_found = 1;
+		i = -1;
+		while (*(little + ++i))
+		{
+			if (*(big + i) != *(little + i))
+			{
+				is_found = 0;
+				break ;
+			}
+		}
+		if (is_found)
+			return ((char *)big);
+		big++;
 	}
 	return (NULL);
 }
