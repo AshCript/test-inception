@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/08/03 17:38:53 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/03 17:48:04 by as-rakot         ###   ########.fr       */
+/*   Created: 2024/08/04 11:24:40 by as-rakot          #+#    #+#             */
+/*   Updated: 2024/08/04 11:33:24 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,18 +29,16 @@ int	ft_strlen(char *s)
 	return (i);
 }
 
-void	ft_write_three_spaces(void)
+void	ft_print_three_spaces(void)
 {
-	write(1, " ", 1);
-	write(1, " ", 1);
-	write(1, " ", 1);
+	write(1, "   ", 3);
 }
 
 int	main(int argc, char **argv)
 {
-	int	is_prev_blank;
 	int	len;
 	int	i;
+	int	is_prev_blank;
 
 	if (argc == 2)
 	{
@@ -56,7 +54,7 @@ int	main(int argc, char **argv)
 			if (!ft_is_blank(argv[1][i]))
 			{
 				if (is_prev_blank)
-					ft_write_three_spaces();
+					ft_print_three_spaces();
 				write(1, &argv[1][i], 1);
 			}
 		}

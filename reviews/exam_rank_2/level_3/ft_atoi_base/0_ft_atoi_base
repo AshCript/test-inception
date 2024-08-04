@@ -1,0 +1,103 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_atoi_base.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/08/04 12:42:12 by as-rakot          #+#    #+#             */
+/*   Updated: 2024/08/04 14:08:23 by as-rakot         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include <unistd.h>
+
+static int	ft_indexof(char c)
+{
+	char	*str;
+	int		len;
+	int		i;
+
+	i = -1;
+	len = 16;
+	str = "0123456789abcdef";
+	if (c >= 'A' && c <= 'Z')
+		c += 32;
+	while (++i < len)
+		if (str[i] == c)
+			return (i);
+	return (-1);
+}
+
+static int	ft_contains(char *s, int len)
+{
+	char	*str;
+	int		is_contained;
+	int		i;
+
+	str = "0123456789abcdef";
+	while (*s)
+	{
+		is_contained = 0;
+		i = -1;
+		if (*s >= 'A' && *s <= 'Z')
+			*s = *s + 32;
+		while (++i < len)
+		{
+			if (str[i] == *s)
+			{
+				is_contained = 1;
+				break ;
+			}
+		}
+		if (!is_contained)
+			return (0);
+		s++;
+	}
+	return (1);
+}
+
+static int	ft_pow(int a, int b)
+{
+	int	pow;
+	int	i;
+
+	pow = 1;
+	i = -1;
+	while (++i < b)
+		pow *= a;
+	return (pow);
+}
+
+static int	ft_strlen(char *s)
+{
+	int	i;
+
+	i = 0;
+	while (*s++)
+		i++;
+	return (i);
+}
+
+int	ft_atoi_base(const char *str, int str_base)
+{
+	int		sign;
+	int		len;
+	int		i;
+	int		out;
+
+	out = 0;
+	sign = 1;
+	if (*str == '-')
+	{
+		sign = -1;
+		str++;
+	}
+	if (!ft_contains((char *)str, str_base))
+		return (0);
+	len = ft_strlen((char *)str);
+	i = -1;
+	while (++i < len)
+		out += sign * (ft_indexof(str[i]) * ft_pow(str_base, len - 1 - i));
+	return (out);
+}

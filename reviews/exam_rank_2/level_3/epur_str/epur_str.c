@@ -5,19 +5,12 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: as-rakot <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/08/03 17:14:40 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/03 17:23:31 by as-rakot         ###   ########.fr       */
+/*   Created: 2024/08/04 11:09:17 by as-rakot          #+#    #+#             */
+/*   Updated: 2024/08/04 11:16:44 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <unistd.h>
-
-int	ft_is_blank(char c)
-{
-	if ((c >= 9 && c <= 13) || c == 32)
-		return (1);
-	return (0);
-}
 
 int	ft_strlen(char *s)
 {
@@ -29,11 +22,18 @@ int	ft_strlen(char *s)
 	return (i);
 }
 
+int	ft_is_blank(char c)
+{
+	if ((c >= 9 && c <= 13) || c == 32)
+		return (1);
+	return (0);
+}
+
 int	main(int argc, char **argv)
 {
-	int	is_prev_blank;
 	int	len;
 	int	i;
+	int	is_prev_blank;
 
 	if (argc == 2)
 	{
