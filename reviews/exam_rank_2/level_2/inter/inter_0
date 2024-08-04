@@ -1,0 +1,48 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   inter.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: as-rakot <asjosvah@gmail.com>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/07/30 21:33:10 by as-rakot          #+#    #+#             */
+/*   Updated: 2024/07/30 21:52:14 by as-rakot         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include <unistd.h>
+
+void	ft_init_zero(int *tab, int len)
+{
+	int	i;
+
+	i = -1;
+	while (++i < len)
+		*(tab + i) = 0;
+}
+
+int	main(int argc, char **argv)
+{
+	int asciis[256];
+	int	i;
+	int	j;
+
+	ft_init_zero(asciis, 256);
+	if (argc == 3)
+	{
+		i = -1;
+		while (argv[1][++i])
+		{
+			j = -1;
+			while (argv[2][++j])
+				if (argv[1][i] == argv[2][j] && !asciis[(int)argv[1][i]])
+				{
+					write(1, &argv[1][i], 1);
+					asciis[(int)argv[1][i]] = 1;
+					break;
+				}
+		}
+	}
+	write(1, "\n", 1);
+	return (0);
+}

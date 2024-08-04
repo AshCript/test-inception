@@ -1,0 +1,49 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   last_word.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: as-rakot <asjosvah@gmail.com>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/07/30 22:13:57 by as-rakot          #+#    #+#             */
+/*   Updated: 2024/07/30 22:41:15 by as-rakot         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include <unistd.h>
+
+int	ft_strlen(char *s)
+{
+	int	i;
+
+	i = 0;
+	while (*s++)
+		i++;
+	return (i);
+}
+
+int	main(int argc, char **argv)
+{
+	int	word_len;
+	int	i_start;
+	int	i_end;
+	int	i;
+
+	if (argc == 2)
+	{
+		word_len = ft_strlen(argv[1]);
+		i = word_len - 1;
+		while ((argv[1][i] >= 9 && argv[1][i] <= 13) || argv[1][i] == 32)
+			i--;
+		i_end = i;
+		while (!((argv[1][i] >= 9 && argv[1][i] <= 13) || argv[1][i] == 32))
+			i--;
+		i_start = i + 1;
+		i = i_start;
+		if (i_start >= 0)
+			while (i <= i_end)
+				write(1, &argv[1][i++], 1);
+	}
+	write(1, "\n", 1);
+	return (0);
+}
