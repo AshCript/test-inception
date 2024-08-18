@@ -6,11 +6,11 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/15 17:23:27 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/17 17:48:50 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/18 09:45:33 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libps.h"
+#include "lib_push_swap.h"
 
 int	ft_strlen(char *s)
 {
@@ -87,23 +87,40 @@ int	ft_atoi(const char *str)
 /*    - If not sorted, implement our sorting algorithm.                      */
 /*        - Check for 2 numbers.                                             */
 /*            - If so, simply swap the numbers.                              */
+/*        - Check for 3 numbers.                                             */
+/*            - If so, implement our simple 'sort three' algorithm.          */
+/*        - Check if the stack has more than 3 numbers.                      */
+/*            - If so, implement Turk Algorithm.                             */
 /*                                                                           */
 /* ************************************************************************* */
+#include <stdio.h>
 int	main(int argc, char **argv)
 {
-	t_list	*start;
+	//t_node	*start;
+	char 	**words;
+	int		i;
 
 	if (argc == 1)
 		exit (0);
-	start = malloc(sizeof(t_list));
-	if (start)
+	//start = malloc(sizeof(t_node));
+	//if (start)
+	//{
+	//	start->next = (void *)0;
+	//	start->prev = (void *)0;
+	//	start->value = 0;
+	//}
+	//free(start);
+	if (argc > 1)
 	{
-		start->next = (void *)0;
-		start->prev = (void *)0;
-		start->value = 0;
-	}
-	if (argc >= 2)
-	{
+		words = ft_split(argv[1], ' ');
+		i = 0;
+		while (*words[i])
+		{
+			printf("%s\n", words[i]);
+			free(words[i++]);
+		}
+		free(words[i]);
+		free(words);
 	}
 	return (0);
 }
