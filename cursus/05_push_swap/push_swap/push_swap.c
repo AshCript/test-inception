@@ -6,58 +6,11 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/15 17:23:27 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/18 09:45:33 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/18 17:59:51 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "lib_push_swap.h"
-
-int	ft_strlen(char *s)
-{
-	int	len;
-
-	len = 0;
-	while (*s++)
-		len++;
-	return (len);
-}
-
-int	ft_isdigit(char c)
-{
-	if (c >= '0' && c <= '9')
-		return (1);
-	return (0);
-}
-
-int	ft_is_blank(char c)
-{
-	if ((c >= 9 && c <= 13) || c == 32)
-		return (1);
-	return (0);
-}
-
-int	ft_atoi(const char *str)
-{
-	char	*s;
-	int		sign;
-	int		out;
-
-	out = 0;
-	sign = 1;
-	s = (char *)str;
-	while (ft_is_blank(*s))
-		s++;
-	if (*s == '-')
-	{
-		sign = -1;
-		s++;
-	}
-	else if (*s == '+')
-		s++;
-	while (ft_isdigit(*s))
-		out = out * 10 + sign * (*s++ - '0');
-	return (out);	
-}
+#include "push_swap.h"
 
 /* ************************************************************************* */
 /*                                                                           */
@@ -93,10 +46,13 @@ int	ft_atoi(const char *str)
 /*            - If so, implement Turk Algorithm.                             */
 /*                                                                           */
 /* ************************************************************************* */
-#include <stdio.h>
+
+#include "push_swap.h"
+
 int	main(int argc, char **argv)
 {
-	//t_node	*start;
+	t_node	*stack_a;
+	t_node	*stack_b;
 	char 	**words;
 	int		i;
 
@@ -112,15 +68,25 @@ int	main(int argc, char **argv)
 	//free(start);
 	if (argc > 1)
 	{
-		words = ft_split(argv[1], ' ');
-		i = 0;
-		while (*words[i])
+		stack_a = NULL;
+		stack_b = NULL;
+		argv++;
+		if (ft_has_error(stack_a, argv))
 		{
-			printf("%s\n", words[i]);
-			free(words[i++]);
+			write(1, "Error\n", 6);
+			return (0);
 		}
-		free(words[i]);
-		free(words);
+		i = 0;
+		//words = ft_split(argv[1], ' ');
+		//while (*words[i])
+		//{
+		//	printf("%s\n", words[i]);
+		//	free(words[i++]);
+		//}
+		//free(words[i]);
+		//free(words);
+		//ft_free_stack(stack_a);
+		//ft_free_str_tab(words);
 	}
 	return (0);
 }

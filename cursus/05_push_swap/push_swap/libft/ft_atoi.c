@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/03 12:40:29 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/18 12:39:36 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/18 16:27:36 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,12 +90,12 @@ static int	ft_pow(int n, int p)
 /*     string.                                                                */
 /*                                                                            */
 /* ************************************************************************** */
-int	ft_atoi(const char *nptr)
+long	ft_atoi(const char *nptr)
 {
-	int	sign;
-	int	len;
-	int	out;
-	int	i;
+	int		sign;
+	int		len;
+	long	out;
+	int		i;
 
 	out = 0;
 	len = 0;

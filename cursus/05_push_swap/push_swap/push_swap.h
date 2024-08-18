@@ -1,21 +1,23 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   lib_push_swap.h                                    :+:      :+:    :+:   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/15 17:54:02 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/18 09:06:27 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/18 17:55:27 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef LIB_PUSH_SWAP_H
-# define LIBPS_PUSH_SWAP_H
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
 
 # include <stddef.h> // NULL
 # include <stdlib.h> // exit(..)
 # include <unistd.h>
+# include <stdio.h>
+# include "libft/libft.h"
 
 typedef struct s_node
 {
@@ -28,8 +30,10 @@ typedef struct s_node
 	int				is_cheapest;
 	int				is_half_up;
 }				t_node;
-char	**ft_split(char *str, char splitter);
-
+void	ft_stack_initializer(t_node **stack_node, char **str_tab);
+int		ft_has_error(t_node *stack, char **str_tab);
+void ft_free_stack(t_node *node);
+void    ft_free_str_tab(char **str_tab);
 // Handle errors
 
 // Stack initiation
