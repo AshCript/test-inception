@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/15 17:23:27 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/18 17:59:51 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/19 07:02:57 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,19 +53,9 @@ int	main(int argc, char **argv)
 {
 	t_node	*stack_a;
 	t_node	*stack_b;
-	char 	**words;
-	int		i;
 
 	if (argc == 1)
 		exit (0);
-	//start = malloc(sizeof(t_node));
-	//if (start)
-	//{
-	//	start->next = (void *)0;
-	//	start->prev = (void *)0;
-	//	start->value = 0;
-	//}
-	//free(start);
 	if (argc > 1)
 	{
 		stack_a = NULL;
@@ -76,17 +66,8 @@ int	main(int argc, char **argv)
 			write(1, "Error\n", 6);
 			return (0);
 		}
-		i = 0;
-		//words = ft_split(argv[1], ' ');
-		//while (*words[i])
-		//{
-		//	printf("%s\n", words[i]);
-		//	free(words[i++]);
-		//}
-		//free(words[i]);
-		//free(words);
-		//ft_free_stack(stack_a);
-		//ft_free_str_tab(words);
+		ft_free_stack(stack_a);
+		ft_free_str_tab(argv - 1);
 	}
 	return (0);
 }

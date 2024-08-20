@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/18 08:18:41 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/18 17:58:38 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/19 06:35:28 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,6 @@ static char	**ft_get_words(char **out, char *str, char splitter, int nb_words)
 	int			out_index;
 
 	len = 0;
-	i = -1;
 	cursor = 0;
 	out_index = -1;
 	while (++out_index < nb_words)
@@ -57,11 +56,11 @@ static char	**ft_get_words(char **out, char *str, char splitter, int nb_words)
 		next_word = (char *)malloc(sizeof(char) * (len + 1));
 		if (!next_word)
 			return (NULL);
+		i = -1;
 		while (str[cursor] && (str[cursor] != splitter))
 			next_word[++i] = str[cursor++];
 		next_word[i + 1] = '\0';
 		out[out_index] = next_word;
-		free(next_word);
 	}
 	out[out_index] = NULL;
 	return (out);
@@ -78,6 +77,6 @@ char	**ft_split(char *str, char splitter)
 	out = (char **)malloc(sizeof(char *) * (nb_words + 2));
 	if (!out)
 		return (NULL);
-	ft_get_words(out, str, splitter, nb_words);
+	out = ft_get_words(out, str, splitter, nb_words);
 	return (out);
 }
