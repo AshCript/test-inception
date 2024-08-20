@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/18 08:17:56 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/20 18:03:04 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/20 18:33:50 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -142,7 +142,7 @@ void	ft_print_stack(t_node *node)
 	}
 }
 
-static int	ft_duplicated_error(t_node *stack, char *str)
+static int	ft_duplicated_error(t_node **stack, char *str)
 {
 	char	**str_tab;
 	long	nbr;
@@ -160,14 +160,14 @@ static int	ft_duplicated_error(t_node *stack, char *str)
 			ft_free_str_tab(str_tab);
 			return (1);
 		}
-		if (ft_stack_length(stack) == 1)
+		if (ft_stack_length(*stack) == 1 && (*stack)->value == 0)
 		{
 			printf("SHOULD BE ONCE!!!\n");
-			stack->value = (int)nbr;
+			(*stack)->value = (int)nbr;
 		}
 		else
 		{
-			if (ft_is_value_in_stack(stack, (int)nbr))
+			if (ft_is_value_in_stack(*stack, (int)nbr))
 			{
 				ft_free_str_tab(str_tab);
 				return (1);
@@ -179,9 +179,9 @@ static int	ft_duplicated_error(t_node *stack, char *str)
 				return (1);
 			}
 			ft_init_node(new_node, (int) nbr);
-			ft_append_node_into_stack(stack, new_node);
+			ft_append_node_into_stack(*stack, new_node);
 		}
-		ft_print_stack(stack);
+		ft_print_stack(*stack);
 		//printf("%d", new_node->value);
 		//printf("i : %d, str : %s\n", (int)i, str_tab[0]);
 		//ft_init_node(new_node, (int)i);
@@ -192,7 +192,7 @@ static int	ft_duplicated_error(t_node *stack, char *str)
 	return (0);
 }
 
-int	ft_has_error(t_node *stack, char **str_tab)
+int	ft_has_error(t_node **stack, char **str_tab)
 {
 	int	i;
 	int	j;
@@ -209,7 +209,7 @@ int	ft_has_error(t_node *stack, char **str_tab)
 		if (ft_syntax_error(str_tab[i]) || ft_duplicated_error(stack, str_tab[i]))
 			return (1);
 		printf("For i = %d : ", i);
-		ft_print_stack(stack);
+		ft_print_stack(*stack);
 	}
 	//ft_free_str_tab(str_tab);
 	return (0);

@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/15 17:23:27 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/20 17:51:01 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/20 18:23:23 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@ int	main(int argc, char **argv)
 {
 	t_node	*stack_a;
 	t_node	*stack_b;
-	int		i;
 
 	stack_a = NULL;
 	stack_b = NULL;
