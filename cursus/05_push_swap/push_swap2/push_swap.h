@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/15 17:54:02 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/20 17:52:47 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/20 18:02:54 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ typedef struct s_node
 }				t_node;
 void	ft_init_node(t_node *node, int value);
 void	ft_stack_initializer(t_node **stack_node, char **str_tab);
-int		ft_has_error(t_node **stack, char **str_tab);
+int		ft_has_error(t_node *stack, char **str_tab);
 void	ft_free_stack(t_node *node);
 void    ft_free_str_tab(char **str_tab);
 // Handle errors
