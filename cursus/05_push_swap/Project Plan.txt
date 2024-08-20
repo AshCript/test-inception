@@ -1,0 +1,362 @@
+ 
+1. Create the stacks
+2. Implement swap, rotate, reverse rotate, push
+3. Choose a sort algorithm
+4. Pseudo code
+5. Implement the algorithm
+6. Test with a checker
+
+I. What is a stack ?
+
+    - A stack of objects piled on top of each other.
+    - Has a top, and a bottom.
+
+II. What is a linked list ?
+
+    - Data structure containing "nodes".
+    - Nodes are data elements.
+    - Each like a box, that stores data inside of it.
+    - E.g. values or numbers.
+    - Each node, connected in sequence.
+    - The head (top), connected to the next, and so on.
+    - Singly linked list : uni-directional.
+    - Doubly linked list : bi-directional.
+    - The tail's (bottom's) *next->NULL always, unless it's a circular linked list.
+
+III. What is a node ?
+
+    - Like a box that stores data.
+    - Many different data types.
+    - Our nodes will contain :
+        -> The Data :
+            => A value (type `int`)
+            => Its index (type `int`)
+        -> Reference pointers :
+            => *next node
+            => *prev node
+
+IV. Operations.
+
+    stack a = -38 <-> 10 <-> 7 <-> 42 -> NULL
+    stack b = 99 <-> 0 <-> 25 -> NULL
+
+    01. Swap a (sa)
+
+        stack a = 10 <-> -38 <-> 7 <-> 42 -> NULL
+        stack b = 99 <-> 0 <-> 25 -> NULL
+
+    02. Swap b (sb)
+
+        stack a = 10 <-> -38 <-> 7 <-> 42 -> NULL
+        stack b = 0 <-> 99 <-> 25 -> NULL
+
+    03. Swap s (ss)
+
+        stack a = -38 <-> 10 <-> 7 <-> 42 -> NULL
+        stack b = 99 <-> 0 <-> 25 -> NULL
+
+    04. Rotate a (ra)
+
+        stack a = 10 <-> 7 <-> 42 <-> -38 -> NULL
+        stack b = 99 <-> 0 <-> 25 -> NULL
+
+    05. Rotate b (rb)
+
+        stack a = 10 <-> 7 <-> 42 <-> -38 -> NULL
+        stack b = 0 <-> 25 <-> 99 -> NULL
+
+    06. Rotate r (rr)
+
+        stack a = 7 <-> 42 <-> -38 <-> 10 -> NULL
+        stack b = 25 <-> 99 <-> 0 -> NULL
+
+    07. Reverse rotate a (rra)
+
+        stack a = 10 <-> 7 <-> 42 <-> -38 -> NULL
+        stack b = 25 <-> 99 <-> 0 -> NULL
+
+    08. Reverse rotate b (rrb)
+
+        stack a = 10 <-> 7 <-> 42 <-> -38 -> NULL
+        stack b = 0 <-> 25 <-> 99 -> NULL
+
+    09. Reverse rotate r (rrr)
+
+        stack a = -38 <-> 10 <-> 7 <-> 42 -> NULL
+        stack b = 99 <-> 0 <-> 25 -> NULL
+
+    10. Push a (pa)
+
+        stack a = 99 <-> -38 <-> 10 <-> 7 <-> 42 -> NULL
+        stack b = 0 <-> 25 -> NULL
+
+    11. Push b (pb)
+
+        stack a = -38 <-> 10 <-> 7 <-> 42 -> NULL
+        stack b = 99 <-> 0 <-> 25 -> NULL
+
+V. Choosing our sort algorithm.
+
+    - The Turk Algorithm - A. Yigit Ogun.
+
+VI. The Turk Algorithm.
+
+    - Until there are 3 nodes left in stack `a`.
+        -> Push all nodes from stack `a` to stack `b`.
+        -> During each push, `b` is sorted in descending order.
+
+VII. Example.
+
+    stack a = 99 <-> 0 <-> 25 <-> -38 <-> 10 <-> 7 <-> 42 -> NULL
+    stack b = NULL
+
+    1. Push the first two `a` nodes into stack `b`
+
+        pb :
+        stack a = 0 <-> 25 <-> -38 <-> 10 <-> 7 <-> 42 -> NULL
+        stack b = 99 -> NULL
+
+        pb :
+        stack a = 25 <-> -38 <-> 10 <-> 7 <-> 42 -> NULL
+        stack b = 0 <-> 99 -> NULL
+
+        N.B. : Example with stack `a` containing only 4 nodes :
+        stack a = -38 <-> 10 <-> 7 <-> 42 -> NULL
+        stack b = NULL
+
+        pb :
+        stack a = 10 <-> 7 <-> 42 -> NULL
+        stack b = -38 -> NULL
+
+        Then we don't do pb anymore because stack a has already only 3 nodes.
+
+    2. Target nodes.
+
+        - Every `a` node needs a `target node` from stack `b`.
+        - A target node is the `closest smaller` number to the `a` node.
+        - If no "closest smaller number is found", the target node is the `max` value.
+
+        stack a = 25 <-> -38 <-> 10 <-> 7 <-> 42 -> NULL
+        stack b = 0 <-> 99 -> NULL
+
+        -----------------------------
+        | stacks a | target node  b |
+        -----------------------------
+        |    25    |       00       |
+        -----------------------------
+        |   -38    |       99       | <- no closest smaller
+        -----------------------------
+        |    10    |       00       |
+        -----------------------------
+        |    07    |       00       |
+        -----------------------------
+        |    42    |       00       |
+        -----------------------------
+
+    3. Cost analysis.
+
+        - Find the `cheapest` node to push.
+        - The formula :
+            x operations to bring `a` on top
+          + x operations to bring `a` -> target node on top
+          --------------------------------------------------
+          = push cost
+
+        Example :
+            Current configuration :
+
+        stack a = 25 <-> -38 <-> 10 <-> 7 <-> 42 -> NULL
+        stack b = 0 <-> 99 -> NULL
+
+        ------------------------------------------
+        | stacks a | target node  b | push  cost |
+        ------------------------------------------
+        |    25    |       00       |     00     | <- Choosen
+        ------------------------------------------
+        |   -38    |       99       |     --     |
+        ------------------------------------------
+        |    10    |       00       |     --     |
+        ------------------------------------------
+        |    07    |       00       |     --     |
+        ------------------------------------------
+        |    42    |       00       |     --     |
+        ------------------------------------------
+
+        pb : (Current configuration)
+        stack a = -38 <-> 10 <-> 7 <-> 42 -> NULL
+        stack b = 25 <-> 0 <-> 99 -> NULL
+
+        ------------------------------------------
+        | stacks a | target node  b | push  cost |
+        ------------------------------------------
+        |   -38    |       99       |     01     | <- Choosen
+        ------------------------------------------
+        |    10    |       00       |     01     |
+        ------------------------------------------
+        |    07    |       00       |     02     |
+        ------------------------------------------
+        |    42    |       25       |     01     |
+        ------------------------------------------
+
+        rrb :
+        stack a = -38 <-> 10 <-> 7 <-> 42 -> NULL
+        stack b = 99 <-> 25 <-> 0 -> NULL
+
+        pb : (Current configuration)
+        stack a = 10 <-> 7 <-> 42 -> NULL
+        stack b = -38 <-> 99 <-> 25 <-> 0 -> NULL
+
+        *** The size of a is 3, so we just need to sort a in ascending order :
+            Sort Three :
+                - Max number on bottom.
+                - If needed, do sa().
+
+        sa : (Current configuration)
+        stack a = 7 <-> 10 <-> 42 -> NULL
+        stack b = -38 <-> 99 <-> 25 <-> 0 -> NULL
+
+        *** Time to push back to stack `a` :
+
+            - Every `b` node has a target `a` node :
+                -> The "closest bigger"
+                -> If a "closest bigger" is not found, then target node is the `min` value.
+
+            - The median :
+                -> If target node above, do ra()
+                -> If below, do rra()
+
+        ------------------------------------------
+        | stacks b | target node  a | push  cost |
+        ------------------------------------------
+        |   -38    |       07       |     00     | <- Choosen
+        ------------------------------------------
+        |    99    |       42       |     --     |
+        ------------------------------------------
+        |    25    |       42       |     --     |
+        ------------------------------------------
+        |    00    |       07       |     --     |
+        ------------------------------------------
+
+        pa : (Current configuration)
+        stack a = -38 <-> 7 <-> 10 <-> 42 -> NULL
+        stack b = 99 <-> 25 <-> 0 -> NULL
+
+        ------------------------------------------
+        | stacks b | target node  a | push  cost |
+        ------------------------------------------
+        |    99    |      -38       |     00     | <- Choosen
+        ------------------------------------------
+        |    25    |       42       |     --     |
+        ------------------------------------------
+        |    00    |       07       |     --     |
+        ------------------------------------------
+
+        pa : (Current configuration)
+        stack a = 99 <-> -38 <-> 7 <-> 10 <-> 42 -> NULL
+        stack b = 25 <-> 0 -> NULL
+
+        ------------------------------------------
+        | stacks b | target node  a | push  cost |
+        ------------------------------------------
+        |    25    |       42       |     01     | <- Choosen
+        ------------------------------------------
+        |    00    |       07       |     02     |
+        ------------------------------------------
+
+        rra :
+        stack a = 42 <-> 99 <-> -38 <-> 7 <-> 10 -> NULL
+        stack b = 25 <-> 0 -> NULL
+
+        pa : (Current configuration)
+        stack a = 25 <-> 42 <-> 99 <-> -38 <-> 7 <-> 10 -> NULL
+        stack b = 0 -> NULL
+
+        ------------------------------------------
+        | stacks b | target node  a | push  cost |
+        ------------------------------------------
+        |    00    |       07       |     02     | <- Choosen
+        ------------------------------------------
+
+        rra :
+        stack a = 10 <-> 25 <-> 42 <-> 99 <-> -38 <-> 7 -> NULL
+        stack b = 0 -> NULL
+
+        rra :
+        stack a = 7 <-> 10 <-> 25 <-> 42 <-> 99 <-> -38 -> NULL
+        stack b = 0 -> NULL
+
+        pa : (Current configuration)
+        stack a = 0 <-> 7 <-> 10 <-> 25 <-> 42 <-> 99 <-> -38 -> NULL
+        stack b = NULL
+
+        *** Finally, `min` on top :
+            - Rotate or reverse rotate according to the median.
+
+        rra :
+        stack a = -38 <-> 0 <-> 7 <-> 10 <-> 25 <-> 42 <-> 99 -> NULL
+        stack b = NULL
+
+VIII. Summary.
+
+    1. If stack `a` > 3 :
+        - Push `a` node to stack `b` twice until `a` = 3.
+
+    2. If stack `a` = 3 :
+        - Push `a` node to stack `b`, sorting `b` in descending order.
+
+    3. Sort three Algorithm :
+        - Max number on bottom.
+        - If needed, do sa().
+
+    4. Push all `b` nodes back to stack `a`.
+
+    5. Complete with smallest number on top.
+
+* * * * * * * * * * * * * * * * * * * * * * * *
+* * * * * I M P L E M E N T A T I O N * * * * *
+* * * * * * * * * * * * * * * * * * * * * * * *
+
+I. Implementation plan.
+
+    - Write pseudo code.
+    - Code the algorithm.
+    - Test the algorithm.
+
+    1. Pseudo code.
+
+        - Declare pointers to two data structures/linked lists, one for stack 'a' and another for 'b'.
+            -> Set both pointers to NULL to avoid undefined behaviour and indicate we're starting with empty stacks.
+
+        - Handle input count errors. Argument count must be 2 or more, and the second input must not be empty.
+            -> If input errors, return error.
+
+        - Handle both cases of input, whether a variable number of command line arguments, or as a string.
+            -> If the input of numbers is as a string, call split() to split the substrings.
+
+        - Initialize stack 'a' by appending each imput number as a node to stack 'a'.
+            -> Handle integer overflow, duplicates, and syntax errors, e.g. input must only contain digits, or '-' '+' signs.
+                => If errors found, free stack 'a' and return error.
+
+            ->Check for each input, if it is a long integer.
+                => If the input is a string, convert it to a long integer.
+
+            ->Append the nodes to stack 'a'.
+
+        - Check if 'a' is sorted.
+            -> If not sorted, implement our sorting algorithm.
+                => Check for 2 numbers.
+                    [> If so, simply swap the numbers.
+                =>Check for 3 numbers.
+                    [> If so, implement our simple 'sort three' algorithm.
+                =>Check if the stack has more than 3 numbers.
+                    [> If so, implement Turk Algorithm.
+
+        - Clean up stacks.
+
+    2. Basic utils.
+
+        - Functions to handle errors.
+        - Operations.
+        - Stack length.
+        - Last node.
+        - Min and max nodes.
