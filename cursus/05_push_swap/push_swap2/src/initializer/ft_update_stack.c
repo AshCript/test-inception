@@ -1,14 +1,14 @@
-/* ************************************************************************** */
+/******************************************************************************/
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   ft_update_stack.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
+/*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/21 07:50:38 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/21 14:30:15 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/21 21:33:29 by as-rakot         ###   ########.fr       */
 /*                                                                            */
-/* ************************************************************************** */
+/******************************************************************************/
 
 #include "../../includes/push_swap.h"
 
@@ -20,7 +20,7 @@ int	ft_update_stack(t_node *stack, int value)
 	index = ft_get_last_stack_index(stack) + 1;
 	if (ft_is_stack_initialized(stack))
 	{
-		printf("SHOULD BE ONCE!!!\n");
+		//printf("SHOULD BE ONCE!!!\n");
 		stack->value = value;
 		stack->index = 0;
 		stack->current_position = 0;
