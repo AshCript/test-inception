@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/21 07:03:46 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/21 09:05:32 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/21 13:19:58 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	ft_print_stack(t_node *node)
 	{
 		while (node)
 		{
-			printf("%d->", node->value);
+			printf("%d(%d)->", node->value, node->index);
 			node = node->next;
 		}
 		printf("(null)\n");
