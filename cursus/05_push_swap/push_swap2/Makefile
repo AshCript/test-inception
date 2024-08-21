@@ -6,7 +6,7 @@
 #    By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/08/18 13:19:05 by as-rakot          #+#    #+#              #
-#    Updated: 2024/08/21 09:02:41 by as-rakot         ###   ########.fr        #
+#    Updated: 2024/08/21 09:26:44 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -70,7 +70,7 @@ clean:
 
 fclean: clean
 	make fclean -C $(LIBFT_DIR)
-	rm -rf $(OBJ_DIR)
+	rm -rf $(NAME)
 
 re: fclean all
 
