@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/15 17:54:02 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/20 18:23:51 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/21 09:05:01 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 # include <stdlib.h> // exit(..)
 # include <unistd.h>
 # include <stdio.h>
-# include "libft/libft.h"
+# include "../lib/libft/libft.h"
 
 typedef struct s_node
 {
@@ -30,18 +30,29 @@ typedef struct s_node
 	int				is_cheapest;
 	int				is_half_up;
 }				t_node;
-void	ft_init_node(t_node *node, int value);
-void	ft_stack_initializer(t_node **stack_node, char **str_tab);
-int		ft_has_error(t_node **stack, char **str_tab);
-void	ft_free_stack(t_node *node);
-void    ft_free_str_tab(char **str_tab);
+//void	ft_stack_initializer(t_node **stack_node, char **str_tab);
 // Handle errors
+int		ft_has_error(t_node **stack, char **str_tab);
+int		ft_syntax_error(char *str);
+int		ft_duplicated_error(t_node **stack, char *str);
+
+// Node initiation
+void	ft_init_node(t_node *node, int value);
 
 // Stack initiation
+int		ft_update_stack(t_node *stack, int value);
+int		ft_is_stack_initialized(t_node *stack);
 
-// Nodes initiation
-
-// Stack utils
+// Utils
+long	ft_atol(const char *nptr);
+int		ft_stack_length(t_node *node);
+void	ft_free_stack(t_node *node);
+void	ft_free_str_tab(char **str_tab);
+void	ft_append_node_into_stack(t_node *stack, t_node *node);
+int		ft_isblank(char c);
+int		ft_issign(char c);
+int		ft_is_value_in_stack(t_node *node, int i);
+void	ft_print_stack(t_node *node);
 
 // Commands
 

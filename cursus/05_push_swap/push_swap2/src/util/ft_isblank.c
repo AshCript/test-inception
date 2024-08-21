@@ -1,18 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_stack_initializer.c                             :+:      :+:    :+:   */
+/*   ft_isblank.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
+/*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/08/18 14:01:23 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/18 15:25:32 by as-rakot         ###   ########.fr       */
+/*   Created: 2024/08/21 06:33:43 by as-rakot          #+#    #+#             */
+/*   Updated: 2024/08/21 06:34:20 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
-
-void	ft_stack_initializer(t_node **stack_node, char **str_tab)
+int	ft_isblank(char c)
 {
-	return ;
+	return ((c >= 9 && c <= 13) || c == 32);
 }

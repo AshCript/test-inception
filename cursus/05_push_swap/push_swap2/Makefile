@@ -6,33 +6,71 @@
 #    By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/08/18 13:19:05 by as-rakot          #+#    #+#              #
-#    Updated: 2024/08/20 18:23:09 by as-rakot         ###   ########.fr        #
+#    Updated: 2024/08/21 09:02:41 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = push_swap
+
 CC = gcc
-CFLAGS = -Wextra -Wall -Werror
-SRC_FILES = push_swap.c\
-			ft_has_error.c\
-			ft_stack_initializer.c
-OBJ_FILES = $(SRC_FILES:.c=.o)
-all: $(NAME)
+CFLAGS = -Wextra -Wall -Werror -I$(INCLUDES_DIR)
+
+SRC_DIR = src
+INCLUDES_DIR = includes
+LIBFT_DIR = lib/libft
+OBJ_DIR = obj
+OBJ_DIRS = $(OBJ_DIR)/main\
+		   $(OBJ_DIR)/error\
+		   $(OBJ_DIR)/initializer\
+		   $(OBJ_DIR)/operations\
+		   $(OBJ_DIR)/stack\
+		   $(OBJ_DIR)/util\
+
+SRC_FILES = $(SRC_DIR)/main/push_swap.c\
+			\
+			$(SRC_DIR)/error/ft_has_error.c\
+			$(SRC_DIR)/error/ft_syntax_error.c\
+			$(SRC_DIR)/error/ft_duplicated_error.c\
+			\
+			$(SRC_DIR)/initializer/ft_init_node.c\
+			$(SRC_DIR)/initializer/ft_update_stack.c\
+			$(SRC_DIR)/initializer/ft_is_stack_initialized.c\
+			\
+			$(SRC_DIR)/util/ft_atol.c\
+			$(SRC_DIR)/util/ft_stack_length.c\
+			$(SRC_DIR)/util/ft_free_stack.c\
+			$(SRC_DIR)/util/ft_free_str_tab.c\
+			$(SRC_DIR)/util/ft_append_node_into_stack.c\
+			$(SRC_DIR)/util/ft_isblank.c\
+			$(SRC_DIR)/util/ft_issign.c\
+			$(SRC_DIR)/util/ft_is_value_in_stack.c\
+			$(SRC_DIR)/util/ft_print_stack.c
+			
+OBJ_FILES = $(SRC_FILES:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
+
+LIBFT = $(LIBFT_DIR)/libft.a
+
+all: $(OBJ_DIRS) $(NAME)
 
 $(NAME): $(OBJ_FILES) $(LIBFT)
-	make -C libft/
-	$(CC) -o $@ $^ libft/*.o
+	$(CC) $(CFLAGS) $(OBJ_FILES) -L$(LIBFT_DIR) -lft -o $(NAME)
 
-%.o: %.c
-	$(CC) -c $< -o $@
+$(OBJ_DIRS):
+	mkdir -p $(OBJ_DIRS)
+
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
+	$(CC) $(CFLAGS) -I$(INCLUDES_DIR) -o $@ -c $<
+
+$(LIBFT):
+	make -C $(LIBFT_DIR)
 
 clean:
-	rm -rf $(OBJ_FILES)
-	make clean -C libft/
+	make clean -C $(LIBFT_DIR)
+	rm -rf $(OBJ_DIR)
 
 fclean: clean
-	rm -rf $(NAME)
-	make fclean -C libft/
+	make fclean -C $(LIBFT_DIR)
+	rm -rf $(OBJ_DIR)
 
 re: fclean all
 
