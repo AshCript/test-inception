@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/21 06:16:48 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/21 08:31:34 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/21 12:04:43 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,8 @@ int	ft_syntax_error (char *str)
 
 	str_tab = ft_split(str, ' ');
 	i = -1;
+	if (!str_tab)
+		return (1);
 	while (str_tab && str_tab[++i])
 	{
 		j = -1;
