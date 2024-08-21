@@ -6,7 +6,7 @@
 #    By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/08/18 13:19:05 by as-rakot          #+#    #+#              #
-#    Updated: 2024/08/21 13:20:35 by as-rakot         ###   ########.fr        #
+#    Updated: 2024/08/21 16:19:58 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -45,7 +45,10 @@ SRC_FILES = $(SRC_DIR)/main/push_swap.c\
 			$(SRC_DIR)/util/ft_issign.c\
 			$(SRC_DIR)/util/ft_is_value_in_stack.c\
 			$(SRC_DIR)/util/ft_print_stack.c\
-			$(SRC_DIR)/util/ft_get_last_stack_index.c
+			$(SRC_DIR)/util/ft_get_last_stack_index.c\
+			$(SRC_DIR)/util/ft_update_stack_positions.c\
+			\
+			$(SRC_DIR)/operations/ft_push.c
 			
 OBJ_FILES = $(SRC_FILES:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 

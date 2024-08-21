@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/21 07:50:38 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/21 13:23:57 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/21 14:30:15 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ int	ft_update_stack(t_node *stack, int value)
 		printf("SHOULD BE ONCE!!!\n");
 		stack->value = value;
 		stack->index = 0;
+		stack->current_position = 0;
 	}
 	else
 	{
@@ -31,6 +32,7 @@ int	ft_update_stack(t_node *stack, int value)
 			return (0);
 		ft_init_node(new_node, value);
 		new_node->index = index;
+		new_node->current_position = index;
 		ft_append_node_into_stack(stack, new_node);
 	}
 	return (1);

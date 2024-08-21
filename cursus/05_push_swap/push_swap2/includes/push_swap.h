@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/15 17:54:02 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/21 13:16:23 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/21 14:36:23 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ typedef struct s_node
 	struct s_node	*prev;
 	struct s_node	*target;
 	int				index;
+	int				current_position;
 	int				value;
 	int				cost;
 	int				is_cheapest;
@@ -54,8 +55,14 @@ int		ft_issign(char c);
 int		ft_is_value_in_stack(t_node *node, int i);
 void	ft_print_stack(t_node *node);
 int		ft_get_last_stack_index(t_node *node);
+void	ft_update_stack_positions(t_node **stack);
 
 // Commands
-
+void	ft_push(t_node **stack_src, t_node **stack_dest);
+//void	ft_rotate(t_node **stack, int stack_id);
+//void	ft_rotate_all(t_node **stack_a, t_node **stack_b);
+//void	ft_reverse_rotate(t_node **stack, int stack_id);
+//void	ft_reverse_rotate_all(t_node **stack_a, t_node **stack_b);
+//void	ft_swap(t_node **stack, int stack_id);
 // Algorithm
 #endif
