@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/15 17:54:02 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/21 09:05:01 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/21 13:16:23 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,7 @@ int		ft_isblank(char c);
 int		ft_issign(char c);
 int		ft_is_value_in_stack(t_node *node, int i);
 void	ft_print_stack(t_node *node);
+int		ft_get_last_stack_index(t_node *node);
 
 // Commands
 
