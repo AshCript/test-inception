@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/15 17:54:02 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/21 22:19:38 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/22 10:12:49 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,14 +55,17 @@ int		ft_issign(char c);
 int		ft_is_value_in_stack(t_node *node, int i);
 void	ft_print_stack(t_node *node);
 int		ft_get_last_stack_index(t_node *node);
-void	ft_update_stack_positions(t_node **stack);
+void	ft_update_stack_positions(t_node *stack);
+t_node  *ft_get_last_stack_node(t_node *node);
+int		ft_is_stack_sorted(t_node *node);
 
 // Commands
 void	ft_push(t_node **stack_src, t_node **stack_dest, int stack_id);
-//void	ft_rotate(t_node **stack, int stack_id);
-//void	ft_rotate_all(t_node **stack_a, t_node **stack_b);
-//void	ft_reverse_rotate(t_node **stack, int stack_id);
-//void	ft_reverse_rotate_all(t_node **stack_a, t_node **stack_b);
-//void	ft_swap(t_node **stack, int stack_id);
+void	ft_swap(t_node **stack, int stack_id);
+void	ft_swap_all(t_node **stack_a, t_node **stack_b);
+void	ft_rotate(t_node **stack, int stack_id);
+void	ft_rotate_all(t_node **stack_a, t_node **stack_b);
+void	ft_reverse_rotate(t_node **stack, int stack_id);
+void	ft_reverse_rotate_all(t_node **stack_a, t_node **stack_b);
 // Algorithm
 #endif
