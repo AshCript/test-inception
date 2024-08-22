@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/15 17:54:02 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/22 18:45:02 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/22 21:03:09 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,4 +70,5 @@ void	ft_reverse_rotate_all(t_node **stack_a, t_node **stack_b);
 
 // Algorithm
 void	ft_sort_three(t_node **stack, int stack_id);
+void	ft_turk_algorithm(t_node **stack_a, t_node **stack_b);
 #endif

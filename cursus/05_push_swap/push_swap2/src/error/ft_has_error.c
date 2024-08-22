@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/18 08:17:56 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/22 18:59:59 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/23 00:28:04 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,6 @@ int	ft_has_error(t_node **stack, char **str_tab)
 			return (1);	
 		if (ft_duplicated_error(stack, str_tab[i]))
 			return (1);
-		//printf("For i = %d : ", i);
 		ft_print_stack(*stack);
 	}
 	return (0);

@@ -6,7 +6,7 @@
 #    By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/08/18 13:19:05 by as-rakot          #+#    #+#              #
-#    Updated: 2024/08/22 18:46:27 by as-rakot         ###   ########.fr        #
+#    Updated: 2024/08/22 21:03:40 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -61,7 +61,7 @@ SRC_FILES = $(SRC_DIR)/main/push_swap.c\
 			$(SRC_DIR)/operations/ft_reverse_rotate_all.c\
 			\
 			$(SRC_DIR)/algorithm/ft_sort_three.c\
-			# $(SRC_DIR)/algorithm/ft_turk_algorithm.c\
+			$(SRC_DIR)/algorithm/ft_turk_algorithm.c\
 			# $(SRC_DIR)/algorithm/ft_find_best_move.c\
 			# $(SRC_DIR)/algorithm/ft_execute_move.c\
 

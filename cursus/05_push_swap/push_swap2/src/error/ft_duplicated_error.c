@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/21 07:07:03 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/22 13:32:01 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/23 00:28:14 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,6 @@ int	ft_duplicated_error(t_node **stack, char *str)
 			ft_free_str_tab(str_tab);
 			return (1);
 		}
-		ft_print_stack(*stack);
 	}
 	ft_free_str_tab(str_tab);
 	return (0);

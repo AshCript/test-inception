@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/15 17:23:27 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/22 18:51:23 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/22 21:02:47 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,50 +47,57 @@ int	main(int argc, char **argv)
 	printf("Stack b : ");
 	ft_print_stack(stack_b);
 	printf("-----------\n");
-	if (!ft_is_stack_sorted(stack_a))
-	{
+	if (ft_stack_length(stack_a) == 2 && stack_a->value > stack_a->next->value)
+		ft_swap(&stack_a, 0);
+	else if (ft_stack_length(stack_a) == 3)
 		ft_sort_three(&stack_a, 0);
-		// ft_push(&stack_a, &stack_b, 1);
-		// printf("Stack a : ");
-		// ft_print_stack(stack_a);
-		// printf("Stack b : ");
-		// ft_print_stack(stack_b);
+	else 
+	{
+		if (!ft_is_stack_sorted(stack_a))
+		{
+			ft_turk_algorithm(&stack_a, &stack_b);
+			// ft_push(&stack_a, &stack_b, 1);
+			// printf("Stack a : ");
+			// ft_print_stack(stack_a);
+			// printf("Stack b : ");
+			// ft_print_stack(stack_b);
 
-		// ft_push(&stack_a, &stack_b, 1);
-		// printf("Stack a : ");
-		// ft_print_stack(stack_a);
-		// printf("Stack b : ");
-		// ft_print_stack(stack_b);
+			// ft_push(&stack_a, &stack_b, 1);
+			// printf("Stack a : ");
+			// ft_print_stack(stack_a);
+			// printf("Stack b : ");
+			// ft_print_stack(stack_b);
 
-		// ft_swap(&stack_a, 0);
-		// printf("Stack a : ");
-		// ft_print_stack(stack_a);
-		// printf("Stack b : ");
-		// ft_print_stack(stack_b);
+			// ft_swap(&stack_a, 0);
+			// printf("Stack a : ");
+			// ft_print_stack(stack_a);
+			// printf("Stack b : ");
+			// ft_print_stack(stack_b);
 
-		// ft_rotate(&stack_a, 0);
-		// printf("Stack a : ");
-		// ft_print_stack(stack_a);
-		// printf("Stack b : ");
-		// ft_print_stack(stack_b);
+			// ft_rotate(&stack_a, 0);
+			// printf("Stack a : ");
+			// ft_print_stack(stack_a);
+			// printf("Stack b : ");
+			// ft_print_stack(stack_b);
 
-		// ft_swap_all(&stack_a, &stack_b);
-		// printf("Stack a : ");
-		// ft_print_stack(stack_a);
-		// printf("Stack b : ");
-		// ft_print_stack(stack_b);
+			// ft_swap_all(&stack_a, &stack_b);
+			// printf("Stack a : ");
+			// ft_print_stack(stack_a);
+			// printf("Stack b : ");
+			// ft_print_stack(stack_b);
 
-		// ft_rotate_all(&stack_a, &stack_b);
-		// printf("Stack a : ");
-		// ft_print_stack(stack_a);
-		// printf("Stack b : ");
-		// ft_print_stack(stack_b);
+			// ft_rotate_all(&stack_a, &stack_b);
+			// printf("Stack a : ");
+			// ft_print_stack(stack_a);
+			// printf("Stack b : ");
+			// ft_print_stack(stack_b);
 
-		// ft_reverse_rotate_all(&stack_a, &stack_b);
-		// printf("Stack a : ");
-		// ft_print_stack(stack_a);
-		// printf("Stack b : ");
-		// ft_print_stack(stack_b);
+			// ft_reverse_rotate_all(&stack_a, &stack_b);
+			// printf("Stack a : ");
+			// ft_print_stack(stack_a);
+			// printf("Stack b : ");
+			// ft_print_stack(stack_b);
+		}
 	}
 	printf("Stack a : ");
 	ft_print_stack(stack_a);

@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/21 06:54:46 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/21 22:20:51 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/23 00:27:20 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ void	ft_free_stack(t_node *node)
 	while (node)
 	{
 		n = node->next;
-		//printf("Freed : %d\n", node->value);
 		free(node);
 		node = n;
 	}
