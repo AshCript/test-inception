@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/21 07:07:03 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/22 10:50:25 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/22 13:32:01 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,20 +23,17 @@ int	ft_duplicated_error(t_node **stack, char *str)
 	long	nbr;
 	int		i;
 
-	if (!*stack)
-		return (0);
 	i = -1;
 	str_tab = ft_split(str, ' ');
 	while (str_tab && str_tab[++i])
 	{
 		nbr = ft_atol(str_tab[i]);
-		// printf("nbr : %d\n", nbr);
 		if (ft_is_not_int(nbr) || ft_is_value_in_stack(*stack, nbr))
 		{
 			ft_free_str_tab(str_tab);
 			return (1);
 		}
-		if (!ft_update_stack(*stack, nbr))
+		if (!ft_update_stack(stack, nbr))
 		{
 			ft_free_str_tab(str_tab);
 			return (1);
