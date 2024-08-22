@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+         #
+#    By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/08/18 13:19:05 by as-rakot          #+#    #+#              #
-#    Updated: 2024/08/21 16:19:58 by as-rakot         ###   ########.fr        #
+#    Updated: 2024/08/22 10:11:20 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -47,8 +47,18 @@ SRC_FILES = $(SRC_DIR)/main/push_swap.c\
 			$(SRC_DIR)/util/ft_print_stack.c\
 			$(SRC_DIR)/util/ft_get_last_stack_index.c\
 			$(SRC_DIR)/util/ft_update_stack_positions.c\
+			$(SRC_DIR)/util/ft_get_last_stack_node.c\
+			$(SRC_DIR)/util/ft_is_stack_sorted.c\
 			\
-			$(SRC_DIR)/operations/ft_push.c
+			$(SRC_DIR)/operations/ft_push.c\
+			$(SRC_DIR)/operations/ft_swap.c\
+			$(SRC_DIR)/operations/ft_swap_all.c\
+			$(SRC_DIR)/operations/ft_rotate.c\
+			$(SRC_DIR)/operations/ft_rotate_all.c\
+			$(SRC_DIR)/operations/ft_reverse_rotate.c\
+			$(SRC_DIR)/operations/ft_reverse_rotate_all.c\
+
+			
 			
 OBJ_FILES = $(SRC_FILES:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 
