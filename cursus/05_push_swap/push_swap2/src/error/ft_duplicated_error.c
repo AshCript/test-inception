@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_duplicated_error.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
+/*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/21 07:07:03 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/21 08:59:18 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/22 10:50:25 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,8 @@ int	ft_duplicated_error(t_node **stack, char *str)
 	long	nbr;
 	int		i;
 
+	if (!*stack)
+		return (0);
 	i = -1;
 	str_tab = ft_split(str, ' ');
 	while (str_tab && str_tab[++i])
