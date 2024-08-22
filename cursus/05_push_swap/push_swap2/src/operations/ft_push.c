@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/21 15:51:42 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/21 22:19:28 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/22 09:56:40 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,4 +33,6 @@ void	ft_push(t_node **stack_src, t_node **stack_dest, int stack_id)
 		write(1, "pb\n", 3);
 	else
 		write(1, "pa\n", 3);
+	ft_update_stack_positions(*stack_src);
+	ft_update_stack_positions(*stack_dest);
 }
