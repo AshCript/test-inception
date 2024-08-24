@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/22 08:51:37 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/22 09:59:01 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/24 10:52:38 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	ft_reverse_rotate_all(t_node **stack_a, t_node **stack_b)
 {
-    ft_reverse_rotate(stack_a, -1);
-    ft_reverse_rotate(stack_b, -1);
-    write(1, "rrr\n", 4);
+	ft_reverse_rotate(stack_a, -1);
+	ft_reverse_rotate(stack_b, -1);
+	write(1, "rrr\n", 4);
 }
