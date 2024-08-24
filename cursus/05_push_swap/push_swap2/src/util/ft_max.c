@@ -6,13 +6,13 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/23 12:11:29 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/23 12:11:52 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/24 10:48:46 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int ft_max(int a, int b)
+int	ft_max(int a, int b)
 {
-    if (a > b)
-        return (a);
-    return (b);
+	if (a > b)
+		return (a);
+	return (b);
 }
