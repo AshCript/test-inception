@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/03 12:40:29 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/21 07:21:15 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/24 14:38:52 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ static int	ft_strintlen(const char *s)
 	return (c);
 }
 
-static int	ft_pow(int n, int p)
+static long	ft_pow(int n, int p)
 {
 	int	i;
 	int	out;
