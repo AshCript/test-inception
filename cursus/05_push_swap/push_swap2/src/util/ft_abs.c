@@ -6,13 +6,13 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/23 09:56:09 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/23 09:56:42 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/24 10:47:50 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int ft_abs(int n)
+int	ft_abs(int n)
 {
-    if (n < 0)
-        return (-n);
-    return (n);
+	if (n < 0)
+		return (-n);
+	return (n);
 }
