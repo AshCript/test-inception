@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/15 17:23:27 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/24 10:42:52 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/24 15:07:14 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ int	main(int argc, char **argv)
 	if ((argc == 2 && !argv[1][0]))
 	{
 		write(1, "Error\n", 6);
-		return (1);
+		exit(1);
 	}
 	if (argc > 1)
 	{
@@ -44,7 +44,7 @@ int	main(int argc, char **argv)
 			ft_free_stack(stack_a);
 			ft_free_stack(stack_b);
 			write(1, "Error\n", 6);
-			return (1);
+			exit(1);
 		}
 	}
 	ft_execute_algorithm(&stack_a, &stack_b);
