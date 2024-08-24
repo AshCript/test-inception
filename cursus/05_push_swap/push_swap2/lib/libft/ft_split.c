@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/18 08:18:41 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/20 13:49:56 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/24 10:17:29 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ static int	ft_count_words(char const *str, char splitter)
 	return (count);
 }
 
-static char	**ft_get_words(char **out, char const *str, char splitter, int nb_words)
+static char	**ft_get_words(char **out, char const *str, char c, int nb_words)
 {
 	int			cursor;
 	int			len;
@@ -52,9 +52,9 @@ static char	**ft_get_words(char **out, char const *str, char splitter, int nb_wo
 	while (++out_index < nb_words)
 	{
 		len = 0;
-		while (str[cursor] == splitter)
+		while (str[cursor] == c)
 			cursor++;
-		while (str[cursor + len] && str[cursor + len] != splitter)
+		while (str[cursor + len] && str[cursor + len] != c)
 			len++;
 		out[out_index] = (char *)malloc(sizeof(char) * (len + 1));
 		if (!out[out_index])
@@ -76,7 +76,7 @@ char	**ft_split(char const *str, char splitter)
 
 	nb_words = ft_count_words(str, splitter);
 	if (!nb_words)
-		return(NULL);
+		return (NULL);
 	out = (char **)malloc(sizeof(char *) * (nb_words + 2));
 	if (!out)
 		return (NULL);
