@@ -6,7 +6,7 @@
 #    By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/08/18 13:19:05 by as-rakot          #+#    #+#              #
-#    Updated: 2024/08/23 12:41:18 by as-rakot         ###   ########.fr        #
+#    Updated: 2024/08/24 15:18:06 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -41,7 +41,6 @@ SRC_FILES = $(SRC_DIR)/main/push_swap.c\
 			$(SRC_DIR)/stack/ft_free_stack.c\
 			$(SRC_DIR)/stack/ft_append_node_into_stack.c\
 			$(SRC_DIR)/stack/ft_is_value_in_stack.c\
-			$(SRC_DIR)/stack/ft_print_stack.c\
 			$(SRC_DIR)/stack/ft_get_last_stack_index.c\
 			$(SRC_DIR)/stack/ft_update_stack_positions.c\
 			$(SRC_DIR)/stack/ft_get_last_stack_node.c\
