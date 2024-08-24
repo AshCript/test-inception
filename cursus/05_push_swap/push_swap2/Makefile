@@ -6,7 +6,7 @@
 #    By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/08/18 13:19:05 by as-rakot          #+#    #+#              #
-#    Updated: 2024/08/22 21:03:40 by as-rakot         ###   ########.fr        #
+#    Updated: 2024/08/23 12:41:18 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -51,6 +51,8 @@ SRC_FILES = $(SRC_DIR)/main/push_swap.c\
 			$(SRC_DIR)/util/ft_free_str_tab.c\
 			$(SRC_DIR)/util/ft_isblank.c\
 			$(SRC_DIR)/util/ft_issign.c\
+			$(SRC_DIR)/util/ft_abs.c\
+			$(SRC_DIR)/util/ft_max.c\
 			\
 			$(SRC_DIR)/operations/ft_push.c\
 			$(SRC_DIR)/operations/ft_swap.c\
@@ -62,8 +64,8 @@ SRC_FILES = $(SRC_DIR)/main/push_swap.c\
 			\
 			$(SRC_DIR)/algorithm/ft_sort_three.c\
 			$(SRC_DIR)/algorithm/ft_turk_algorithm.c\
-			# $(SRC_DIR)/algorithm/ft_find_best_move.c\
-			# $(SRC_DIR)/algorithm/ft_execute_move.c\
+			$(SRC_DIR)/algorithm/ft_find_best_move.c\
+			$(SRC_DIR)/algorithm/ft_execute_move.c\
 
 			
 			

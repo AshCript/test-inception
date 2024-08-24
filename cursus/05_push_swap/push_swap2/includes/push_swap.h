@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/15 17:54:02 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/22 21:03:09 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/23 15:29:42 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,8 @@ int		ft_get_last_stack_index(t_node *node);
 void	ft_update_stack_positions(t_node *stack);
 t_node  *ft_get_last_stack_node(t_node *node);
 int		ft_is_stack_sorted(t_node *node);
+int		ft_abs(int n);
+int		ft_max(int a, int b);
 
 // Commands
 void	ft_push(t_node **stack_src, t_node **stack_dest, int stack_id);
@@ -71,4 +73,6 @@ void	ft_reverse_rotate_all(t_node **stack_a, t_node **stack_b);
 // Algorithm
 void	ft_sort_three(t_node **stack, int stack_id);
 void	ft_turk_algorithm(t_node **stack_a, t_node **stack_b);
+void	ft_find_best_move(t_node *stack_src, t_node *stack_dest);
+void	ft_execute_move(t_node **stack_src, t_node **stack_dest);
 #endif
