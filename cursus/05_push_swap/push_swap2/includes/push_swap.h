@@ -6,15 +6,15 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/15 17:54:02 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/24 15:18:28 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/24 15:55:53 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include <stddef.h> // NULL
-# include <stdlib.h> // exit(..)
+# include <stddef.h>
+# include <stdlib.h>
 # include <unistd.h>
 # include "../lib/libft/libft.h"
 
