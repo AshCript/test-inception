@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/15 17:54:02 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/23 15:29:42 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/24 10:19:15 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ int		ft_is_value_in_stack(t_node *node, int i);
 void	ft_print_stack(t_node *node);
 int		ft_get_last_stack_index(t_node *node);
 void	ft_update_stack_positions(t_node *stack);
-t_node  *ft_get_last_stack_node(t_node *node);
+t_node	*ft_get_last_stack_node(t_node *node);
 int		ft_is_stack_sorted(t_node *node);
 int		ft_abs(int n);
 int		ft_max(int a, int b);
