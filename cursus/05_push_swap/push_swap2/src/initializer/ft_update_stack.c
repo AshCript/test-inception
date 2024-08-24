@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/21 07:50:38 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/22 13:34:17 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/24 10:34:18 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ int	ft_update_stack(t_node **stack, int value)
 	new_node = (t_node *)malloc(sizeof(t_node));
 	if (!new_node)
 		return (0);
-
 	ft_init_node(new_node, value);
 	if (!*stack)
 	{
