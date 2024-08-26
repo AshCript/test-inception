@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/25 12:33:28 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/25 17:02:03 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/25 22:30:19 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,10 @@
 # define SERVER_H
 
 # include <unistd.h>
-# include <stdio.h>
+# include <stdlib.h>
+# include <signal.h>
+# include "../lib/libft/libft.h"
+# include "../lib/ft_printf/ft_printf.h"
 
-int server_handler(void);
+void signal_handler(int signum);
 #endif
