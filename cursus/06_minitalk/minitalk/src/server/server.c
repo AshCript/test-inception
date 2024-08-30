@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/25 13:50:25 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/25 22:40:24 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/26 23:57:58 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,24 +14,17 @@
 
 int	main(void)
 {
-    int pid;
+    struct sigaction    sa;
 
-    pid = getpid();
-    ft_printf("Server PID : %d\n", pid);
-    if (signal(SIGUSR1, signal_handler) == SIG_ERR)
-    {
-        ft_printf("Failed to set up SIGUSR1 handler");
-        exit(1);
-    }
-    if (signal(SIGUSR2, signal_handler) == SIG_ERR)
-    {
-        ft_printf("Failed to set up SIGUSR2 handler");
-        exit(1);
-    }
-    signal(SIGUSR2, signal_handler);
+    ft_printf("Server PID : %d\n", getpid());
+    sa.sa_sigaction = ft_signal_handler;
+    sa.sa_flags = SA_SIGINFO;
+    sigemptyset(&sa.sa_mask);
+    if(sigaction(SIGUSR1, &sa, NULL) == -1 || sigaction(SIGUSR2, &sa, NULL) == -1)
+        return (1);
     while (1)
     {
-        sleep(42);
+        pause();
     }
-	return (0);
+    return (0);
 }

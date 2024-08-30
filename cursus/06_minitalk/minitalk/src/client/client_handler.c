@@ -6,24 +6,51 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/25 16:36:00 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/26 21:02:54 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/27 00:04:47 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/client.h"
 
-void char_sender_handler(int server_pid, unsigned char c)
-{
-    int             bit;
+static int	is_signal_received;
 
-    bit = 8;
-    while (bit--)
-    {
-        if ((c >> bit) & 1)
-            kill(server_pid, SIGUSR1);
-        else
-            kill(server_pid, SIGUSR2);
-        usleep(42);
-    }
-    // ft_printf("DEBUG : %c\n", );
+int	ft_binary_converter(int server_pid, char c)
+{
+	int	i;
+	int	bit_index;
+
+	bit_index = 8;
+	while (bit_index--)
+	{
+		i = 0;
+		is_signal_received = 0;
+		if (c >> bit_index & 1)
+			kill(server_pid, SIGUSR1);
+		else
+			kill(server_pid, SIGUSR2);
+		while (is_signal_received == 0)
+		{
+			if (i == 42)
+			{
+				ft_printf("No response from SERVER!");
+				exit(1);
+			}
+			i++;
+			usleep(42);
+		}
+	}
+	return (0);
+}
+
+void    ft_signal_sender_handler(int signum, siginfo_t *info, void *context)
+{
+    static int	i;
+
+	(void)context;
+	(void)info;
+	is_signal_received = 1;
+	if (signum == SIGUSR2)
+		i++;
+	else if (signum == SIGUSR1)
+		ft_printf("Number of bits received : %d\n", (i / 8));
 }
