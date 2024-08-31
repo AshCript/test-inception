@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/27 22:05:48 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/30 06:31:19 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/31 00:04:57 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,15 +35,15 @@ int	main(int argc, char **argv)
 	// ft_printf("%d\n", ft_strncmp("abcd", "abce", 4));
 	t_fractal	fractal;
 	
-	if (argc == 2 && (!ft_strncmp(argv[1], "mandelbrot", 10) || !ft_strncmp(argv[1], "julia", 5)))
+	if ((argc == 2 && (!ft_strncmp(argv[1], "mandelbrot", 10) && ft_strlen(argv[1]) == 10) || (argc == 4 && !ft_strncmp(argv[1], "julia", 5) && ft_strlen(argv[1]) == 5)))
 	{
+		fractal.name = argv[1];
 		ft_initialize_fractal(&fractal);
 		ft_render_fractal(&fractal);
 		mlx_loop(fractal.mlx_connection);
 	}
 	else
 	{
-		ft_printf("Error!\n");
 		exit(EXIT_FAILURE);
 	}
 	return (0);

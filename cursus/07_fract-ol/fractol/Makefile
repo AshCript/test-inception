@@ -6,13 +6,13 @@
 #    By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/08/28 08:58:59 by as-rakot          #+#    #+#              #
-#    Updated: 2024/08/30 06:26:46 by as-rakot         ###   ########.fr        #
+#    Updated: 2024/08/31 00:35:45 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = fractol
 CC = gcc
-CFLAGS = -Wall -Wextra -Werror -I$(INCLUDES_DIR)
+CFLAGS = -I$(INCLUDES_DIR)
 LDFLAGS = -L$(LIBFT_DIR) -L$(FT_PRINTF_DIR) -L$(MINILIBX_DIR) -lftprintf -lft -lmlx -lX11 -lXext -lXrandr -lXinerama -lXcursor -lm
 
 INCLUDES_DIR = includes
@@ -33,6 +33,7 @@ SRC_FILES = $(SRC_DIR)/main/fractol.c\
 			\
 			$(SRC_DIR)/fractal_utils/initializer.c\
 			$(SRC_DIR)/fractal_utils/renderer.c\
+			$(SRC_DIR)/fractal_utils/events_handler.c\
 			\
 			$(SRC_DIR)/utils/complex_initializer.c\
 			$(SRC_DIR)/utils/complex_operations.c\

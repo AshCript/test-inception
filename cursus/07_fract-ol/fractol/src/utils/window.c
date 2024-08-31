@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/29 06:23:36 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/30 07:01:24 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/31 02:37:09 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 static void	ft_render_pixel(t_image *img, int x, int y, int color)
 {
 	int	idx;
-
 	idx = (y * img->line_length) + (x * (img->bits_per_px / 8));
 	*(unsigned int *)(img->p_px + idx) = color;
 }
@@ -28,17 +27,17 @@ void	ft_handle_pixel(t_fractal *fractal, int x, int y)
 	int			color;
 
 	ft_complex_init(&z);
-	ft_complex_update(&c, ft_scale(x, -2, 2, 0, WIDTH), ft_scale(y, 2, -2, 0, HEIGHT));
+	ft_complex_update(&c, (ft_scale(x, -2, 2, 0, WIDTH) * fractal->zoom) + fractal->shift_x, (ft_scale(y, 2, -2, 0, HEIGHT) * fractal->zoom)+ fractal->shift_y);
 	i = -1;
 	while (++i < fractal->n_iter)
 	{
 		z = ft_complex_sum(ft_complex_square(z), c);
-		printf("%d : %f %f\n", i, z.real_part, z.img_part);
-		if ((ft_pow(z.real_part, 2) + ft_pow(z.img_part, 2)) > fractal->hypotenuse)
+		if (ft_pow(z.real_part, 2) + ft_pow(z.img_part, 2) > fractal->hypotenuse)
 		{
-			color = ft_scale(i, BLACK, WHITE, 0, fractal->n_iter);
+			color = ft_scale(i, LAVA_RED, AQUA_DREAM, 0, fractal->n_iter);
 			ft_render_pixel(&fractal->img, x, y, color);
 			return ;
 		}
 	}
+	ft_render_pixel(&fractal->img, x, y, BLACK);
 }

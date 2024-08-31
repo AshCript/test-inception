@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/29 06:19:57 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/30 07:01:47 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/30 23:51:33 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,7 @@ void	ft_render_fractal(t_fractal *fractal)
 	{
 		x = -1;
 		while (++x < WIDTH)
-		{
 			ft_handle_pixel(fractal, x, y);
-		}
 	}
 	mlx_put_image_to_window(fractal->mlx_connection, fractal->mlx_window, fractal->img.p_img, 0, 0);
 }

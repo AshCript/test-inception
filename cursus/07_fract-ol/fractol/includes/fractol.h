@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/27 22:02:50 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/30 06:21:46 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/31 02:33:10 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,15 @@
 # define FRACTOL_H
 
 # include <stdio.h> // DELETE LATER............
-# include <stdlib.h>
+# include <stdlib.h> // malloc free
+# include <unistd.h> // write
+# include <math.h>
 # include "../lib/libft/libft.h"
 # include "../lib/ft_printf/ft_printf.h"
 # include "../lib/minilibx-linux/mlx.h"
-# define HEIGHT 642
-# define WIDTH 842
+# include "X11/X.h"
+# define HEIGHT 742
+# define WIDTH 742
 # define BLACK 0x000000
 # define WHITE 0xFFFFFF
 # define RED 0xFF0000
@@ -51,11 +54,17 @@ typedef struct	s_fractal
 {
 	void	*mlx_connection;
 	void	*mlx_window;
+	char	*name;
 	t_image	img;
 	int		n_iter;
 	double	hypotenuse;
+	double	shift_x;
+	double	shift_y;
+	double	zoom;
 }				t_fractal;
 void		ft_initialize_fractal(t_fractal *fractal);
+void		ft_initialize_fractaldata(t_fractal *fractal);
+void	ft_initialize_fractal_events(t_fractal *fractal);
 void		ft_render_fractal(t_fractal *fractal);
 void		ft_complex_init(t_complex *z);
 void		ft_complex_update(t_complex *z, double real_part, double img_part);
@@ -64,4 +73,7 @@ t_complex	ft_complex_sum(t_complex za, t_complex zb);
 void		ft_handle_pixel(t_fractal *fractal, int x, int y);
 double		ft_pow(double x, int n);
 double		ft_scale(double n, double nmin, double nmax, double omin, double omax);
+int			ft_handle_key(int keysym, t_fractal *fractal);
+int			ft_handle_mouse(int button, int x, int y, t_fractal *fractal);
+int			ft_handle_close(t_fractal *fractal);
 #endif
