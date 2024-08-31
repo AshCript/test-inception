@@ -6,7 +6,7 @@
 #    By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/08/28 08:58:59 by as-rakot          #+#    #+#              #
-#    Updated: 2024/08/31 00:35:45 by as-rakot         ###   ########.fr        #
+#    Updated: 2024/08/31 17:54:44 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -38,6 +38,7 @@ SRC_FILES = $(SRC_DIR)/main/fractol.c\
 			$(SRC_DIR)/utils/complex_initializer.c\
 			$(SRC_DIR)/utils/complex_operations.c\
 			$(SRC_DIR)/utils/math.c\
+			$(SRC_DIR)/utils/str.c\
 			$(SRC_DIR)/utils/window.c\
 
 OBJ_FILES = $(SRC_FILES:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)

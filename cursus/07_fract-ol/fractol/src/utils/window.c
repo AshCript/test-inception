@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/29 06:23:36 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/31 02:37:09 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/31 17:45:45 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,14 +27,17 @@ void	ft_handle_pixel(t_fractal *fractal, int x, int y)
 	int			color;
 
 	ft_complex_init(&z);
-	ft_complex_update(&c, (ft_scale(x, -2, 2, 0, WIDTH) * fractal->zoom) + fractal->shift_x, (ft_scale(y, 2, -2, 0, HEIGHT) * fractal->zoom)+ fractal->shift_y);
+	if (ft_strcmp(fractal->name, "mandelbrot"))
+		ft_complex_update(&c, ft_scale(ft_map(x, -2, 2, 0, WIDTH), fractal->zoom) + fractal->shift_x, ft_scale(ft_map(y, 2, -2, 0, HEIGHT), fractal->zoom) + fractal->shift_y);
+	else
+		ft_complex_update(&c, fractal->const_real, fractal->const_img);
 	i = -1;
 	while (++i < fractal->n_iter)
 	{
 		z = ft_complex_sum(ft_complex_square(z), c);
 		if (ft_pow(z.real_part, 2) + ft_pow(z.img_part, 2) > fractal->hypotenuse)
 		{
-			color = ft_scale(i, LAVA_RED, AQUA_DREAM, 0, fractal->n_iter);
+			color = ft_map(i, LAVA_RED, AQUA_DREAM, 0, fractal->n_iter);
 			ft_render_pixel(&fractal->img, x, y, color);
 			return ;
 		}

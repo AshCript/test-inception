@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/31 00:27:17 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/31 02:52:02 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/08/31 17:03:23 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,18 +18,19 @@ int ft_handle_key(int nkey, t_fractal *fractal)
     if (nkey == 65307 || nkey == 120) // ESC
         ft_handle_close(fractal);
     else if (nkey == 65361) // LEFT
-        fractal->shift_x += 0.01;
+        fractal->shift_x += (0.05 * fractal->zoom);
     else if (nkey == 65362) // UP
-        fractal->shift_y -= 0.01;
+        fractal->shift_y -= (0.05 * fractal->zoom);
     else if (nkey == 65363) // RIGHT
-        fractal->shift_x -= 0.01;
+        fractal->shift_x -= (0.05 * fractal->zoom);
     else if (nkey == 65364) // DOWN
-        fractal->shift_y += 0.01;
+        fractal->shift_y += (0.05 * fractal->zoom);
     else if (nkey == 65451) // PLUS
         fractal->n_iter += 1;
     else if (nkey == 65453) // MINUS
         fractal->n_iter -= 1;
     ft_render_fractal(fractal);
+    return (0);
 }
 
 int ft_handle_mouse(int button, int x, int y, t_fractal *fractal)
@@ -40,6 +41,7 @@ int ft_handle_mouse(int button, int x, int y, t_fractal *fractal)
     else if (button == 4) // ZOOM OUT
         fractal->zoom *= 1.05;
     ft_render_fractal(fractal);
+    return (0);
 }
 
 int ft_handle_close(t_fractal *fractal)
