@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/27 22:02:50 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/31 17:53:49 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/09/01 10:21:11 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,17 +25,7 @@
 # define WIDTH 742
 # define BLACK 0x000000
 # define WHITE 0xFFFFFF
-# define RED 0xFF0000
-# define GREEN 0x00FF00
-# define BLUE 0x0000FF
-# define MAGENTA_BURST 0xFF00FF
-# define LIME_SHOCK 0xCCFF00
-# define NEON_ORANGE 0xFF6600
-# define PSYCHEDELIC_PURPLE 0x660066
-# define AQUA_DREAM 0x33CCCC
-# define HOT_PINK 0xFF66B2
 # define ELECTRIC_BLUE 0x0066FF
-# define LAVA_RED 0xFF3300
 
 typedef struct	s_complex
 {
@@ -80,4 +70,6 @@ int			ft_handle_key(int keysym, t_fractal *fractal);
 int			ft_handle_mouse(int button, int x, int y, t_fractal *fractal);
 int			ft_handle_close(t_fractal *fractal);
 double		ft_atod(char *s);
+int			ft_isblank(char c);
+int			ft_strcmp(char *s1, char *s2);
 #endif
