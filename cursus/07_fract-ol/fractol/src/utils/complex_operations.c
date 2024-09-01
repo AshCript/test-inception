@@ -6,11 +6,11 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/29 06:45:06 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/31 02:52:06 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/09/01 16:24:05 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/fractol.h"
+#include "fractol.h"
 
 t_complex	ft_complex_square(t_complex z)
 {

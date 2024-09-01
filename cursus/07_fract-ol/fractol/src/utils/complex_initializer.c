@@ -6,11 +6,11 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/27 22:10:38 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/27 22:50:41 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/09/01 16:24:11 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/fractol.h"
+#include "fractol.h"
 
 void	ft_complex_update(t_complex *z, double real_part, double img_part)
 {

@@ -6,14 +6,13 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/27 22:02:50 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/09/01 10:21:11 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/09/01 16:08:47 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FRACTOL_H
 # define FRACTOL_H
 
-# include <stdio.h> // DELETE LATER............
 # include <stdlib.h> // malloc free
 # include <unistd.h> // write
 # include <math.h>
@@ -25,9 +24,19 @@
 # define WIDTH 742
 # define BLACK 0x000000
 # define WHITE 0xFFFFFF
-# define ELECTRIC_BLUE 0x0066FF
+# define CYAN 0x42FFFF
+# define KEY_ESC 65307
+# define KEY_X 120
+# define KEY_ARROW_LEFT 65361
+# define KEY_ARROW_RIGHT 65363
+# define KEY_ARROW_UP 65362
+# define KEY_ARROW_DOWN 65364
+# define KEY_PLUS 65451
+# define KEY_MINUS 65453
+# define MOUSE_WHEEL_UP 4
+# define MOUSE_WHEEL_DOWN 5
 
-typedef struct	s_complex
+typedef struct s_complex
 {
 	double	real_part;
 	double	img_part;
@@ -40,7 +49,7 @@ typedef struct s_image
 	int		endian;
 	int		line_length;
 }				t_image;
-typedef struct	s_fractal
+typedef struct s_fractal
 {
 	void	*mlx_connection;
 	void	*mlx_window;
@@ -64,7 +73,7 @@ t_complex	ft_complex_square(t_complex z);
 t_complex	ft_complex_sum(t_complex za, t_complex zb);
 void		ft_handle_pixel(t_fractal *fractal, int x, int y);
 double		ft_pow(double x, int n);
-double		ft_map(double n, double nmin, double nmax, double omin, double omax);
+double		ft_map(double n, double min, double max, double omax);
 double		ft_scale(double x, double scaler);
 int			ft_handle_key(int keysym, t_fractal *fractal);
 int			ft_handle_mouse(int button, int x, int y, t_fractal *fractal);

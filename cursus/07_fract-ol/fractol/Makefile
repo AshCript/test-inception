@@ -6,14 +6,15 @@
 #    By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/08/28 08:58:59 by as-rakot          #+#    #+#              #
-#    Updated: 2024/09/01 10:46:44 by as-rakot         ###   ########.fr        #
+#    Updated: 2024/09/01 16:58:04 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = fractol
 CC = gcc
 CFLAGS = -I$(INCLUDES_DIR)
-LDFLAGS = -L$(LIBFT_DIR) -L$(FT_PRINTF_DIR) -L$(MINILIBX_DIR) -lftprintf -lft -lmlx -lX11 -lXext -lXrandr -lXinerama -lXcursor -lm
+LDFLAGS = -L$(LIBFT_DIR) -L$(FT_PRINTF_DIR) -L$(MINILIBX_DIR) -lftprintf -lft\
+		  -lmlx -lX11 -lXext -lXrandr -lXinerama -lXcursor -lm
 
 INCLUDES_DIR = includes
 
@@ -52,7 +53,8 @@ all: $(OBJ_DIRS) $(NAME)
 $(OBJ_DIRS):
 	mkdir -p $@
 
-$(NAME): $(OBJ_FILES) $(LIBFT) $(FT_PRINTF) $(MINILIBX)
+$(NAME): $(LIBFT) $(FT_PRINTF) $(MINILIBX) $(OBJ_FILES)
+	make -C $(MINILIBX_DIR)
 	$(CC) $(CFLAGS) $(OBJ_FILES) $(LDFLAGS) -o $(NAME)
 
 $(LIBFT):
@@ -62,7 +64,7 @@ $(FT_PRINTF):
 	make -C $(FT_PRINTF_DIR)
 
 $(MINILIBX):
-	$(CC) $(OBJ) -Lmlx_linux -lmlx_Linux -L/usr/lib -Imlx_linux -lXext -lX11 -lm -lz -o $(NAME)
+	make -C $(MINILIBX_DIR)
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	$(CC) $(CFLAGS) -o $@ -c $<

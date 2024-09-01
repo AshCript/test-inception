@@ -6,13 +6,13 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/29 06:19:57 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/09/01 07:29:36 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/09/01 16:16:24 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/fractol.h"
+#include "fractol.h"
 
-void	ft_render_fractal(t_fractal *fractal)
+void	ft_render_fractal(t_fractal *f)
 {
 	int	x;
 	int	y;
@@ -22,7 +22,13 @@ void	ft_render_fractal(t_fractal *fractal)
 	{
 		x = -1;
 		while (++x < WIDTH)
-			ft_handle_pixel(fractal, x, y);
+			ft_handle_pixel(f, x, y);
 	}
-	mlx_put_image_to_window(fractal->mlx_connection, fractal->mlx_window, fractal->img.p_img, 0, 0);
+	mlx_put_image_to_window(
+		f->mlx_connection,
+		f->mlx_window,
+		f->img.p_img,
+		0,
+		0
+		);
 }
