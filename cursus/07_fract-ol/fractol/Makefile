@@ -6,7 +6,7 @@
 #    By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/08/28 08:58:59 by as-rakot          #+#    #+#              #
-#    Updated: 2024/08/31 17:54:44 by as-rakot         ###   ########.fr        #
+#    Updated: 2024/09/01 10:46:44 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -62,7 +62,7 @@ $(FT_PRINTF):
 	make -C $(FT_PRINTF_DIR)
 
 $(MINILIBX):
-	make -C $(MINILIBX_DIR)
+	$(CC) $(OBJ) -Lmlx_linux -lmlx_Linux -L/usr/lib -Imlx_linux -lXext -lX11 -lm -lz -o $(NAME)
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	$(CC) $(CFLAGS) -o $@ -c $<
@@ -71,13 +71,11 @@ clean:
 	rm -rf $(OBJ_DIR)
 	make clean -C $(LIBFT_DIR)
 	make clean -C $(FT_PRINTF_DIR)
-	make clean -C $(MINILIBX_DIR)
 
 fclean: clean
 	rm -rf $(NAME)
 	make fclean -C $(LIBFT_DIR)
 	make fclean -C $(FT_PRINTF_DIR)
-	make fclean -C $(MINILIBX_DIR)
 
 re: fclean all
 
