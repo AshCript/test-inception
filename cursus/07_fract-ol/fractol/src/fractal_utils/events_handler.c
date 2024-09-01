@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/31 00:27:17 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/31 17:03:23 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/09/01 08:53:23 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,9 +25,9 @@ int ft_handle_key(int nkey, t_fractal *fractal)
         fractal->shift_x -= (0.05 * fractal->zoom);
     else if (nkey == 65364) // DOWN
         fractal->shift_y += (0.05 * fractal->zoom);
-    else if (nkey == 65451) // PLUS
+    else if (nkey == 65451 || nkey == 112) // PLUS
         fractal->n_iter += 1;
-    else if (nkey == 65453) // MINUS
+    else if (nkey == 65453 || nkey == 109) // MINUS
         fractal->n_iter -= 1;
     ft_render_fractal(fractal);
     return (0);
