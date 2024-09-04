@@ -6,9 +6,11 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/31 17:46:16 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/09/01 17:30:39 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/09/04 18:52:28 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "fractol.h"
 
 int	ft_isblank(char c)
 {

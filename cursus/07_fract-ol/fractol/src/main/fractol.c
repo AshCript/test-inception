@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/27 22:05:48 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/09/01 18:10:15 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/09/04 19:28:06 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,14 +20,25 @@ static void	ft_print_usage(void)
 	ft_printf("|\tFor mandelbrot :\t\t\t\t\t\t|\n");
 	ft_printf("|\t\t./fractol mandelbrot\t\t\t\t\t|\n");
 	ft_printf("|\tFor julia :\t\t\t\t\t\t\t|\n");
-	ft_printf("|\t\t./fractol julia <real_value> <imaginary_value>");
+	ft_printf("|\t\t./fractol julia \033[1;36m<real_value>\033[0m");
+	ft_printf(" \033[1;36m<imaginary_value>\033[0m");
 	ft_printf("\t\t|\n");
-	ft_printf("| <real_value> : The real value part of the complex number.");
-	ft_printf("\t\t|\n");
-	ft_printf("| <imaginary_value> : The imaginary value part");
+	ft_printf("|\t\t\t\t\t\t\t\t\t|\n");
+	ft_printf("| \033[1;36m<real_value>\033[0m\t    :\t");
+	ft_printf("The \033[1;4;37mreal value part\033[0m of the complex number.");
+	ft_printf("\t|\n");
+	ft_printf("|\t\t\t\t\t\t\t\t\t|\n");
+	ft_printf("| \033[1;36m<imaginary_value>\033[0m :\t");
+	ft_printf("The \033[1;4;37mimaginary value part\033[0m");
 	ft_printf(" of the complex number.\t|");
 	ft_printf("\n+-------------------------------------------------------");
 	ft_printf("----------------+\n\n\n");
+}
+
+static void	ft_print_usage_and_exit(void)
+{
+	ft_print_usage();
+	exit(1);
 }
 
 static void	ft_is_arg_double(char *s)
@@ -35,27 +46,23 @@ static void	ft_is_arg_double(char *s)
 	int	has_dot;
 
 	has_dot = 0;
+	if (ft_strlen(s) == 1 && (*s == '-' || *s == '+'))
+		ft_print_usage_and_exit();
 	while (ft_isblank(*s))
 		s++;
 	if (*s == '-' || *s == '+')
 		s++;
 	while (*s)
 	{
-		if (*s == '.')
+		if (*s == '.' && ft_isdigit(*(s - 1)))
 		{
 			if (!has_dot)
 				has_dot = 1;
 			else
-			{
-				ft_print_usage();
-				exit(1);
-			}
+				ft_print_usage_and_exit();
 		}
 		else if (!ft_isdigit(*s) && *s != '.')
-		{
-			ft_print_usage();
-			exit(1);
-		}
+			ft_print_usage_and_exit();
 		s++;
 	}
 }
