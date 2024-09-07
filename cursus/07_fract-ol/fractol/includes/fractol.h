@@ -6,15 +6,15 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/27 22:02:50 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/09/01 16:08:47 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/09/07 22:42:27 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FRACTOL_H
 # define FRACTOL_H
 
-# include <stdlib.h> // malloc free
-# include <unistd.h> // write
+# include <stdlib.h>
+# include <unistd.h>
 # include <math.h>
 # include "../lib/libft/libft.h"
 # include "../lib/ft_printf/ft_printf.h"
