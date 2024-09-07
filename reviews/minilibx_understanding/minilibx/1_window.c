@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/05 19:19:17 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/09/05 19:43:20 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/09/07 15:08:14 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ int	main(void)
 	 * Si on fait CLEAN UP après l'event loop, on n'atteindra jamais le bout de
 	 * code juste en dessous, si par exemple on clique sur ctrl+C.
 	 * 
-	 * *** On a besoin d'un événement pour faire cela. ***
+	 * *** On a besoin d'un événement pour faire CLEAN UP. ***
 	*/
 	mlx_destroy_window(mlx_connection, mlx_window);
 	mlx_destroy_display(mlx_connection);
