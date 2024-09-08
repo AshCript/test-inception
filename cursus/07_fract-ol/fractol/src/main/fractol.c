@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/27 22:05:48 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/09/04 19:28:06 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/09/08 14:08:20 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,8 @@ static void	ft_is_arg_double(char *s)
 	int	has_dot;
 
 	has_dot = 0;
+	if (s[ft_strlen(s) - 1] == '.' || s[0] == '.')
+		ft_print_usage_and_exit();
 	if (ft_strlen(s) == 1 && (*s == '-' || *s == '+'))
 		ft_print_usage_and_exit();
 	while (ft_isblank(*s))
@@ -61,7 +63,8 @@ static void	ft_is_arg_double(char *s)
 			else
 				ft_print_usage_and_exit();
 		}
-		else if (!ft_isdigit(*s) && *s != '.')
+		else if ((!ft_isdigit(*s) && *s != '.')
+			|| (*s == '.' && (*(s - 1) == '-' || *(s - 1) == '+')))
 			ft_print_usage_and_exit();
 		s++;
 	}
@@ -75,8 +78,6 @@ int	main(int argc, char **argv)
 	if (argc == 2 && (!ft_strcmp(argv[1], "mandelbrot")))
 	{
 		ft_initialize_fractal(&fractal);
-		ft_render_fractal(&fractal);
-		mlx_loop(fractal.mlx_connection);
 	}
 	else if (argc == 4 && !ft_strcmp(argv[1], "julia"))
 	{
@@ -85,13 +86,13 @@ int	main(int argc, char **argv)
 		fractal.const_real = ft_atod(argv[2]);
 		fractal.const_img = ft_atod(argv[3]);
 		ft_initialize_fractal(&fractal);
-		ft_render_fractal(&fractal);
-		mlx_loop(fractal.mlx_connection);
 	}
 	else
 	{
 		ft_print_usage();
 		exit(1);
 	}
+	ft_render_fractal(&fractal);
+	mlx_loop(fractal.mlx_connection);
 	return (0);
 }
