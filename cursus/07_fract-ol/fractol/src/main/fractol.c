@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/27 22:05:48 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/09/08 14:08:20 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/09/08 16:14:29 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,14 +56,14 @@ static void	ft_is_arg_double(char *s)
 		s++;
 	while (*s)
 	{
-		if (*s == '.' && ft_isdigit(*(s - 1)))
+		if (*s == '.')
 		{
 			if (!has_dot)
 				has_dot = 1;
 			else
 				ft_print_usage_and_exit();
 		}
-		else if ((!ft_isdigit(*s) && *s != '.')
+		else if ((!ft_isdigit(*s))
 			|| (*s == '.' && (*(s - 1) == '-' || *(s - 1) == '+')))
 			ft_print_usage_and_exit();
 		s++;
