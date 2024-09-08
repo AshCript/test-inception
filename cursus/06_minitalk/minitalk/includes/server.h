@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/25 12:33:28 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/26 23:51:57 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/09/08 17:17:37 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,6 @@
 # include "../lib/libft/libft.h"
 # include "../lib/ft_printf/ft_printf.h"
 
-typedef struct sigaction t_sigaction;
-void ft_signal_handler(int signum, siginfo_t *info, void *context);
+typedef struct sigaction	t_sigaction;
+void	ft_signal_handler(int signum, siginfo_t *info, void *context);
 #endif

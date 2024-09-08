@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/25 13:55:34 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/26 23:53:00 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/09/08 17:18:07 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 
 int	main(int argc, char **argv)
 {
-	int	server_pid;
-	int	bit_index;
-	struct sigaction sa;
+	int					server_pid;
+	int					bit_index;
+	struct sigaction	sa;
 
 	if (argc != 3)
 	{

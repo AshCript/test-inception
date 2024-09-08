@@ -6,13 +6,13 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/25 16:36:00 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/27 00:04:47 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/09/08 17:20:10 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/client.h"
 
-static int	is_signal_received;
+static int	g_is_signal_received;
 
 int	ft_binary_converter(int server_pid, char c)
 {
@@ -23,12 +23,12 @@ int	ft_binary_converter(int server_pid, char c)
 	while (bit_index--)
 	{
 		i = 0;
-		is_signal_received = 0;
+		g_is_signal_received = 0;
 		if (c >> bit_index & 1)
 			kill(server_pid, SIGUSR1);
 		else
 			kill(server_pid, SIGUSR2);
-		while (is_signal_received == 0)
+		while (g_is_signal_received == 0)
 		{
 			if (i == 42)
 			{
@@ -42,13 +42,13 @@ int	ft_binary_converter(int server_pid, char c)
 	return (0);
 }
 
-void    ft_signal_sender_handler(int signum, siginfo_t *info, void *context)
+void	ft_signal_sender_handler(int signum, siginfo_t *info, void *context)
 {
-    static int	i;
+	static int	i;
 
 	(void)context;
 	(void)info;
-	is_signal_received = 1;
+	g_is_signal_received = 1;
 	if (signum == SIGUSR2)
 		i++;
 	else if (signum == SIGUSR1)

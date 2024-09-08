@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/25 16:36:27 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/27 00:06:29 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/09/08 17:22:35 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,9 @@ static void	ft_char_converter(int signum, char *c)
 		*c = *c << 1;
 }
 
-void ft_signal_handler(int signum, siginfo_t *info, void *context)
+void	ft_signal_handler(int signum, siginfo_t *info, void *context)
 {
-	static int  client_pid;
+	static int	client_pid;
 	static int	bit_count;
 	static char	c;
 
@@ -31,7 +31,7 @@ void ft_signal_handler(int signum, siginfo_t *info, void *context)
 		client_pid = info->si_pid;
 	ft_char_converter(signum, &c);
 	bit_count++;
-	if(bit_count == 8)
+	if (bit_count == 8)
 	{
 		bit_count = 0;
 		if (c == '\0')
