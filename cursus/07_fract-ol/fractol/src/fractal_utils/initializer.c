@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/28 20:42:00 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/09/01 18:05:19 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/09/08 12:05:10 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,10 +49,10 @@ void	ft_initialize_fractal(t_fractal *fractal)
 		exit(1);
 	}
 	ft_initialize_fractal_events(fractal);
-	ft_initialize_fractaldata(fractal);
+	ft_initialize_fractal_data(fractal);
 }
 
-void	ft_initialize_fractaldata(t_fractal *fractal)
+void	ft_initialize_fractal_data(t_fractal *fractal)
 {
 	fractal->hypotenuse = 4;
 	fractal->n_iter = 100;
