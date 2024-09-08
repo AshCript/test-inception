@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/27 22:02:50 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/09/07 22:42:27 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/09/08 11:50:19 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ typedef struct s_fractal
 	double	zoom;
 }				t_fractal;
 void		ft_initialize_fractal(t_fractal *fractal);
-void		ft_initialize_fractaldata(t_fractal *fractal);
+void		ft_initialize_fractal_data(t_fractal *fractal);
 void		ft_initialize_fractal_events(t_fractal *fractal);
 void		ft_render_fractal(t_fractal *fractal);
 void		ft_complex_init(t_complex *z);
@@ -77,7 +77,7 @@ double		ft_map(double n, double min, double max, double omax);
 double		ft_scale(double x, double scaler);
 int			ft_handle_key(int keysym, t_fractal *fractal);
 int			ft_handle_mouse(int button, int x, int y, t_fractal *fractal);
-int			ft_handle_close(t_fractal *fractal);
+void		ft_handle_close(t_fractal *fractal);
 double		ft_atod(char *s);
 int			ft_isblank(char c);
 int			ft_strcmp(char *s1, char *s2);
