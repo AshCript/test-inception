@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/29 06:23:36 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/09/07 17:35:06 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/09/08 13:18:51 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,8 +43,7 @@ void	ft_handle_pixel(t_fractal *f, int x, int y)
 	ft_complex_update(&z, ft_handle_shifter(x, WIDTH, f->zoom, f->shift_x),
 		ft_handle_shifter(y, HEIGHT, f->zoom, f->shift_y));
 	if (!ft_strcmp(f->name, "mandelbrot"))
-		ft_complex_update(&c, ft_handle_shifter(x, WIDTH, f->zoom, f->shift_x),
-			ft_handle_shifter(y, HEIGHT, f->zoom, f->shift_y));
+		ft_complex_update(&c, z.real_part, z.img_part);
 	else
 		ft_complex_update(&c, f->const_real, f->const_img);
 	i = -1;
