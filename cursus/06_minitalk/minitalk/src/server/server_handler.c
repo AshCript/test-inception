@@ -6,11 +6,21 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/25 16:36:27 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/09/10 23:17:42 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/09/11 00:26:41 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/server.h"
+
+static void	ft_print_free_feedback(char *s, int *client_pid)
+{
+	ft_printf("%s\n", s);
+	free(s);
+	s = NULL;
+	kill(*client_pid, SIGUSR1);
+	*client_pid = 0;
+	return ;
+}
 
 static void	ft_char_converter(int signum, char *c)
 {
@@ -43,14 +53,7 @@ void	ft_signal_handler(int signum, siginfo_t *info, void *context)
 		free(s);
 		s = tmp;
 		if (sc[0] == '\0')
-		{
-			ft_printf("%s\n", s);
-			free(s);
-			s = NULL;
-			kill(client_pid, SIGUSR1);
-			client_pid = 0;
-			return ;
-		}
+			return (ft_print_free_feedback(s, &client_pid));
 		sc[0] = '\0';
 	}
 	kill(client_pid, SIGUSR2);
