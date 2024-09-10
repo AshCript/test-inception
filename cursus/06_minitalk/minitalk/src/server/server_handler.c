@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/25 16:36:27 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/09/08 17:22:35 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/09/10 19:58:21 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,29 +20,38 @@ static void	ft_char_converter(int signum, char *c)
 		*c = *c << 1;
 }
 
-void	ft_signal_handler(int signum, siginfo_t *info, void *context)
+void ft_signal_handler(int signum, siginfo_t *info, void *context)
 {
-	static int	client_pid;
+	static int  client_pid;
 	static int	bit_count;
-	static char	c;
+	static char *s;
+	static char	sc[2];
+	char		*tmp;
 
 	(void)context;
+	sc[1] = '\0';
 	if (client_pid == 0)
 		client_pid = info->si_pid;
-	ft_char_converter(signum, &c);
+	ft_char_converter(signum, &sc[0]);
+	if (!s)
+		s = ft_strdup("");
 	bit_count++;
-	if (bit_count == 8)
+	if(bit_count == 8)
 	{
 		bit_count = 0;
-		if (c == '\0')
+		tmp = ft_strjoin(s, sc);
+		free(s);
+		s = tmp;
+		if (sc[0] == '\0')
 		{
+			ft_printf("%s\n", s);
+			free(s);
+			s = NULL;
 			kill(client_pid, SIGUSR1);
 			client_pid = 0;
-			ft_printf("\n");
 			return ;
 		}
-		ft_printf("%c", c);
-		c = 0;
+		sc[0] = '\0';
 	}
 	kill(client_pid, SIGUSR2);
 }
