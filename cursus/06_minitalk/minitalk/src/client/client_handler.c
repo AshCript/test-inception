@@ -6,11 +6,11 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/25 16:36:00 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/09/10 23:44:16 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/09/11 19:24:13 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/client.h"
+#include "client.h"
 
 static int	g_is_signal_received;
 

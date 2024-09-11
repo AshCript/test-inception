@@ -6,11 +6,11 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/25 13:55:34 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/09/08 17:18:07 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/09/11 19:24:06 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/client.h"
+#include "client.h"
 
 int	main(int argc, char **argv)
 {

@@ -6,16 +6,17 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/25 16:36:27 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/09/11 19:12:41 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/09/11 19:23:58 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/server.h"
+#include "server.h"
 
-static void	ft_print_free_feedback(char *s, int *client_pid)
+static void	ft_print_free_feedback(char **s, int *client_pid)
 {
-	ft_printf("%s\n", s);
-	free(s);
+	ft_printf("%s\n", *s);
+	free(*s);
+	*s = NULL;
 	kill(*client_pid, SIGUSR1);
 	*client_pid = 0;
 	return ;
@@ -50,8 +51,7 @@ void	ft_signal_handler(int signum, siginfo_t *info, void *context)
 		s = ft_strjoin(s, sc);
 		if (sc[0] == '\0')
 		{
-			ft_print_free_feedback(s, &client_pid);
-			s = NULL;
+			ft_print_free_feedback(&s, &client_pid);
 			return ;
 		}
 	}

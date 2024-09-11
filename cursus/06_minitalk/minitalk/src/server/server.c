@@ -6,11 +6,11 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/25 13:50:25 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/09/11 17:04:23 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/09/11 19:24:02 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/server.h"
+#include "server.h"
 
 int	main(void)
 {
