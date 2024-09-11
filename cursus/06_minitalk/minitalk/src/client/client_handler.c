@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/25 16:36:00 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/09/11 19:24:13 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/09/11 19:27:42 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,13 +30,13 @@ int	ft_binary_converter(int server_pid, char c)
 			kill(server_pid, SIGUSR2);
 		while (g_is_signal_received == 0)
 		{
-			if (i == 1000)
+			if (i == 10000)
 			{
 				ft_printf("No response from SERVER!");
 				exit(1);
 			}
 			i++;
-			usleep(10);
+			usleep(1);
 		}
 	}
 	return (0);
