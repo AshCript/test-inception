@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strjoin.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
+/*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/08 12:20:50 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/18 13:01:20 by as-rakot         ###   ########.fr       */
+/*   Updated: 2024/09/11 19:10:25 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@
 /*     concatenation of s1 and s2.                                            */
 /*                                                                            */
 /* ************************************************************************** */
-char	*ft_strjoin(char const *s1, char const *s2)
+char	*ft_strjoin(char *s1, char const *s2)
 {
 	char	*out;
 	int		i;
@@ -45,7 +45,7 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	s1_len = ft_strlen(s1);
 	i = -1;
 	j = -1;
-	out = malloc(sizeof(char) * (s1_len + ft_strlen(s2)) + 1);
+	out = malloc(sizeof(char) * (s1_len + ft_strlen(s2) + 1));
 	if (out == (char *) NULL)
 		return (out);
 	out[0] = '\0';
@@ -56,5 +56,6 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	while (s2[++j] != '\0' && ++i >= 0)
 		out[i] = s2[j];
 	out[++i] = '\0';
+	free(s1);
 	return (out);
 }
