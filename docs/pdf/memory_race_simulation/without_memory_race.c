@@ -12,22 +12,21 @@
 void inc_static(int *shared_var, int semid)
 {
 	(void)semid;
-    //struct sembuf sem_op;
-    
-    // Lock the semaphore
-    //sem_op.sem_num = 0;
-    //sem_op.sem_op = -1;  // Wait operation (decrement)
-    //sem_op.sem_flg = 0;
-    //semop(semid, &sem_op, 1);
+	struct sembuf sem_op;
+	// Lock the semaphore
+    	sem_op.sem_num = 0;
+    	sem_op.sem_op = -1;  // Wait operation (decrement)
+    	sem_op.sem_flg = 0;
+	semop(semid, &sem_op, 1);
 
-    int temp = *shared_var;
-    temp += 1;
-    usleep(100);  // Introduce some delay to simulate a race condition
-    *shared_var = temp;
+	int temp = *shared_var;
+	temp += 1;
+	usleep(100);  // Introduce some delay to simulate a race condition
+	*shared_var = temp;
 
-    // Unlock the semaphore
-    //sem_op.sem_op = 1;  // Signal operation (increment)
-    //semop(semid, &sem_op, 1);
+	// Unlock the semaphore
+	sem_op.sem_op = 1;  // Signal operation (increment)
+	semop(semid, &sem_op, 1);
 }
 
 int main(void)
