@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 15:33:33 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/01/18 18:31:41 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/01/19 11:32:50 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ int	ft_strlen(char *s)
 	return (i);
 }
 
-static int	ft_isdigit(char c)
+int	ft_isdigit(char c)
 {
 	if (c >= '0' && c <= '9')
 		return (1);

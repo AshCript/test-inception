@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 15:26:43 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/01/18 18:27:59 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/01/19 11:38:36 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ typedef struct	s_philosophers
 	t_philosopher	*philo_list;
 }				t_philosophers;
 
+int	ft_isdigit(char c);
 int	ft_strlen(char *s);
 int ft_atoi(const char *nptr);
 #endif
