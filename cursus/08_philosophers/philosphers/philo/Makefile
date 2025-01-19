@@ -6,7 +6,7 @@
 #    By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/01/18 15:37:05 by as-rakot          #+#    #+#              #
-#    Updated: 2025/01/18 15:57:15 by as-rakot         ###   ########.fr        #
+#    Updated: 2025/01/19 14:25:37 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -24,7 +24,10 @@ OBJ_DIRS = $(OBJ_DIR)/main\
 
 SRC_FILES = $(SRC_DIR)/main/philo.c\
 			\
-			$(SRC_DIR)/utils/utils_one.c
+			$(SRC_DIR)/utils/utils.c\
+			$(SRC_DIR)/utils/philo_init.c\
+			$(SRC_DIR)/utils/philo_routine.c\
+			$(SRC_DIR)/utils/philo_destroy.c\
 
 OBJ_FILES = $(SRC_FILES:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils_one.c                                        :+:      :+:    :+:   */
+/*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 15:33:33 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/01/19 11:32:50 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/01/19 17:25:43 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,4 +75,22 @@ int	ft_atoi(const char *nptr)
 	while (++i < len)
 		out += (sign) * (nptr[i] - '0') * ft_pow(10, len - 1 - i);
 	return (out);
+}
+
+void	ft_usleep(long time_in_ms)
+{
+	long	start_time;
+
+	start_time = ft_get_time_in_ms();
+	while (ft_get_time_in_ms() - start_time < time_in_ms)
+		usleep(100);
+}
+
+long	ft_get_time_in_ms(void)
+{
+	struct timeval	time;
+	long			output;
+	gettimeofday(&time, NULL);
+	output = (time.tv_sec * 1000) + (time.tv_usec / 1000);
+	return (output);
 }
