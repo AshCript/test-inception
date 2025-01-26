@@ -6,41 +6,69 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 15:26:43 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/01/19 15:48:35 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/01/26 22:18:34 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PHILO_H
 # define PHILO_H
+# include <stdio.h> // printf
+# include <stdlib.h> // malloc free
+# include <sys/time.h> // gettimeofday
+# include <pthread.h> // mutex : init destroy lock unlock, threads : create join detach
+# include <unistd.h> // write, usleep
+typedef pthread_mutex_t t_mtx;
+
+typedef struct	s_fork
+{
+	int		fork_id;
+	t_mtx	fork;
+}				t_fork;
 
 typedef struct	s_philosopher
 {
-	int				id;
-	int				meals_eaten;
-	long			last_meal_time;
-	pthread_t		thread;
-	t_philosophers	*data;
-	pthread_mutex_t	*left_fork;
-	pthread_mutex_t	*right_fork;
+	int					id;
+	long				meals_eaten_count; // meals_counter
+	int					has_eaten_enough; // full
+	long				last_meal_time; // time passed from last meal.
+	pthread_t			thread;
+	struct s_table		*table;
+	struct s_fork		*first_fork;
+	struct s_fork		*second_fork;
+	t_mtx				philo_mutex;
 }				t_philosopher;
 
-typedef struct	s_philosophers
+typedef struct	s_table
 {
-	int						nb_philos;
-	int						time_to_die;
-	int						time_to_eat;
-	int						time_to_sleep;
-	int						nb_min_eat;
-	int						is_dead;
-	long					start_time;
-	pthread_mutex_t			*forks;
-	pthread_mutex_t			write_lock;
-	pthread_mutex_t			death_lock;	
-	struct s_philosopher	*philo_list;
-}				t_philosophers;
+	int						nb_philos; // philo_nbr
+	long					time_to_die;
+	long					time_to_eat;
+	long					time_to_sleep;
+	long					nb_min_eat; // nbr_limit_meals | FLAG if -1
+	//int						is_dead;
+	long					start_time; // start_simulation
+	int						is_finished; // end_simulation when a philo dies or all philos reache nb_min_eat.
+	int						is_all_philosophers_ready; // all_threads_ready.
+	struct s_fork			*forks;
+	struct s_philosopher	*philosophers;
+	t_mtx					table_mutex;
+	t_mtx					write_mutex;
+}				t_table;
 
-int	ft_isdigit(char c);
-int	ft_strlen(char *s);
-int ft_atoi(const char *nptr);
-int	init_philosophers(t_philosophers *philo_data);
+int		ft_check_params(int argc, char **argv);
+int		ft_isdigit(char c);
+long	ft_atol(const char *str);
+long	ft_get_time_in_ms(void);
+void	ft_usleep(long time_in_ms, t_table *table);
+void	ft_philo_routine(t_table *table);
+int		ft_init_table(t_table *table, char **argv);
+int		ft_init_philosophers(t_table *table);
+
+void	ft_set_binary(t_mtx *mutex, int *dest, int value);
+int		ft_get_binary(t_mtx *mutex, int *value);
+void	ft_set_long(t_mtx *mutex, long *dest, long value);
+long	ft_get_long(t_mtx *mutex, long *value);
+void	*ft_start_simulation(void *data);
+int		ft_is_simulation_finished(t_table *table);
+void	ft_wait_all_philosophers(t_table *table);
 #endif

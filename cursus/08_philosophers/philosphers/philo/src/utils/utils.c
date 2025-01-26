@@ -6,19 +6,11 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 15:33:33 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/01/19 17:25:43 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/01/26 22:07:16 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_strlen(char *s)
-{
-	int	i;
-
-	i = 0;
-	while (*s++)
-		i++;
-	return (i);
-}
+#include "../../includes/philo.h"
 
 int	ft_isdigit(char c)
 {
@@ -27,70 +19,61 @@ int	ft_isdigit(char c)
 	return (0);
 }
 
-static int	ft_strintlen(const char *s)
+static const char	*ft_is_valid_input(const char *str)
 {
-	int	c;
-
-	c = 0;
-	while (s[c] && ft_isdigit(s[c]))
-		c++;
-	return (c);
+	while ((*str >= 9 && *str <= 13) || *str == 32)
+		str++;
+	if (*str == '+')
+		str++;
+	else if (*str == '-' || !ft_isdigit(*str))
+		return (NULL);
+	return (str);
 }
 
-static int	ft_pow(int n, int p)
+long	ft_atol(const char *str)
 {
-	int	i;
-	int	out;
-
-	if (p == 0)
-		return (1);
-	out = n;
-	i = 0;
-	while (++i < p)
-		out *= n;
-	return (out);
-}
-
-int	ft_atoi(const char *nptr)
-{
-	int	sign;
-	int	len;
-	int	out;
-	int	i;
+	long	out;
 
 	out = 0;
-	len = 0;
-	i = -1;
-	sign = 1;
-	while ((int)*nptr == 32 || ((int)*nptr > 8 && (int)*nptr <= 13))
-		nptr++;
-	if (*nptr == '-')
-	{
-		nptr++;
-		sign = -1;
-	}
-	else if (*nptr == '+')
-		nptr++;
-	len = ft_strintlen(nptr);
-	while (++i < len)
-		out += (sign) * (nptr[i] - '0') * ft_pow(10, len - 1 - i);
+	str = ft_is_valid_input(str);
+	if (str == NULL)
+		return (-1);
+	while (ft_isdigit(*str))
+		out = (out * 10) + (*str++ - '0');
+	if (out > 2147483647)
+		return (-1);
 	return (out);
-}
-
-void	ft_usleep(long time_in_ms)
-{
-	long	start_time;
-
-	start_time = ft_get_time_in_ms();
-	while (ft_get_time_in_ms() - start_time < time_in_ms)
-		usleep(100);
 }
 
 long	ft_get_time_in_ms(void)
 {
 	struct timeval	time;
 	long			output;
+
 	gettimeofday(&time, NULL);
 	output = (time.tv_sec * 1000) + (time.tv_usec / 1000);
 	return (output);
+}
+
+void	ft_usleep(long time_in_ms, t_table *table)
+{
+	long	start_time;
+	long	elapsed_time;
+	long	remaining_time;
+
+	start_time = ft_get_time_in_ms();
+	while (ft_get_time_in_ms() - start_time < time_in_ms)
+	{
+		if (ft_is_simulation_finished(table))
+			break ;
+		elapsed_time = ft_get_time_in_ms() - start_time;
+		remaining_time = time_in_ms - elapsed_time;
+		if (remaining_time > 1000)
+			usleep(time_in_ms / 2);
+		else
+		{
+			while (ft_get_time_in_ms() - start_time < time_in_ms)
+				;
+		}
+	}
 }
