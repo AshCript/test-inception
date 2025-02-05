@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 15:33:33 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/01/26 22:07:16 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/05 20:45:49 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,23 +57,10 @@ long	ft_get_time_in_ms(void)
 
 void	ft_usleep(long time_in_ms, t_table *table)
 {
-	long	start_time;
 	long	elapsed_time;
-	long	remaining_time;
 
-	start_time = ft_get_time_in_ms();
-	while (ft_get_time_in_ms() - start_time < time_in_ms)
-	{
-		if (ft_is_simulation_finished(table))
-			break ;
-		elapsed_time = ft_get_time_in_ms() - start_time;
-		remaining_time = time_in_ms - elapsed_time;
-		if (remaining_time > 1000)
-			usleep(time_in_ms / 2);
-		else
-		{
-			while (ft_get_time_in_ms() - start_time < time_in_ms)
-				;
-		}
-	}
+	table = table;
+	elapsed_time = ft_get_time_in_ms();
+	while (ft_get_time_in_ms() - elapsed_time < time_in_ms)
+		;
 }

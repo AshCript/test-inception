@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 15:27:33 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/01/26 22:47:39 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/02 16:19:02 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,23 +46,22 @@ int	main(int argc, char **argv)
 		ft_print_usage();
 		return (1);
 	}
-	if (ft_init_table(&table, argv) != 0) // parse_input(&table, argv);
-	{
-		printf("Error: Failed to initialize philosophers' data.\n");
-		return (1);
-	}
-	if (ft_init_philosophers(&table) != 0) // data_init(&table);
+	ft_init_table(&table, argv);
+	if (!ft_init_philosophers(&table))
 	{
 		printf("Error: Failed to initialize philosophers.\n");
 		//ft_destroy_philo_data(&philo_data);
 		return (1);
 	}
+	//int	i;
+	//i = -1;
+	//while (++i < table.nb_philos)
+	//{
+	//	printf("PHILO ID : %d, FORK ID : %d\n", table.philosophers[i].id, table.philosophers[i].fork->id);
+	//}
 	//free(table.philosophers);
 	//free(table.forks);
-	if (ft_start_simulation(&table) != 0) // dinner_start(&table)
-	{
-		printf("Simulation failed.\n");
-	}
+	ft_start_simulation(&table);
 //	ft_cleanup(&table); // no leaks => philos full || 1 philo died.
 //	//ft_destroy_philosophers(&philo_data);
 //	//ft_destroy_philo_data(&philo_data);

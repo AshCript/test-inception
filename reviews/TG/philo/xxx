@@ -1,0 +1,473 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   xxx                                                :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/01/18 15:27:33 by as-rakot          #+#    #+#             */
+/*   Updated: 2025/02/02 17:07:02 by as-rakot         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/philo.h"
+
+static void     ft_print_usage(void)
+{
+        printf("\n\n+------------------------------------------------------");
+        printf("-----------------+\n");
+        printf("| USAGE :\t\t\t\t\t\t\t\t|\n");
+        printf("|\t./philo  \033[1;36m<n>\033[0m  \033[1;36m<t_die>\033[0m  \033[1;36m<t_eat>\033[0m  \033[1;36m<t_sleep>\033[0m  \033[1;37m[<eating_count>]\033[0m\t|\n");
+        printf("|\t\t\t\t\t\t\t\t\t|\n");
+        printf("| \033[1;36m<n>\033[0m       :\t");
+        printf("The \033[1;4;37mnumber of philosophers\033[0m.");
+        printf("\t\t\t\t|\n|\t\t\t\t\t\t\t\t\t|\n");
+        printf("| \033[1;36m<t_die>\033[0m   :\t");
+        printf("The time after which a philosopher \033[1;4;37mshould die\033[0m if he doesn't eat.\n");
+        printf("\t|\n|\t\t\t\t\t\t\t\t\t|\n");
+        printf("| \033[1;36m<t_eat>\033[0m   :\t");
+        printf("The time a philosopher \033[1;4;37meats\033[0m after taking the two forks.\n");
+        printf("\t|\n|\t\t\t\t\t\t\t\t\t|\n");
+        printf("| \033[1;36m<t_sleep>\033[0m :\t");
+        printf("The time a philosopher \033[1;4;37msleeps\033[0m before waiting for two forks again.\n");
+        printf("\t|\n|\t\t\t\t\t\t\t\t\t|\n");
+        printf("| \033[1;36m[<eating_count>]\033[0m :\t");
+        printf("The program \033[1;4;37mstops\033[0m when all philosophers reach the eating_count number.\n");
+        printf("\n+-------------------------------------------------------");
+        printf("----------------+\n\n\n");
+}
+
+int     main(int argc, char **argv)
+{
+        t_table table;
+
+        if (!ft_check_params(argc, argv))
+        {
+                ft_print_usage();
+                return (1);
+        }
+        ft_init_table(&table, argv);
+        if (!ft_init_philosophers(&table))
+        {
+                printf("Error: Failed to initialize philosophers.\n");
+                //ft_destroy_philo_data(&philo_data);
+                return (1);
+        }
+        //int   i;
+        //i = -1;
+        //while (++i < table.nb_philos)
+        //{
+        //      printf("PHILO ID : %d, FORK ID : %d\n", table.philosophers[i].id, table.philosophers[i].fork->id);
+        //}
+        //free(table.philosophers);
+        //free(table.forks);
+        ft_start_simulation(&table);
+//      ft_cleanup(&table); // no leaks => philos full || 1 philo died.
+//      //ft_destroy_philosophers(&philo_data);
+//      //ft_destroy_philo_data(&philo_data);
+        return (0);
+}
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   getset.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/01/26 18:00:59 by as-rakot          #+#    #+#             */
+/*   Updated: 2025/02/02 12:51:56 by as-rakot         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/philo.h"
+
+//void  ft_set_binary(t_mtx *mutex, int *dest, int value)
+//{
+//      pthread_mutex_lock(mutex);
+//      *dest = value;
+//      pthread_mutex_unlock(mutex);
+//}
+
+//int   ft_get_binary(t_mtx *mutex, int *value)
+//{
+//      int     output;
+
+//      pthread_mutex_lock(mutex);
+//      output = *value;
+//      pthread_mutex_unlock(mutex);
+//      return (output);
+//}
+
+//void  ft_set_long(t_mtx *mutex, long *dest, long value)
+//{
+//      pthread_mutex_lock(mutex);
+//      *dest = value;
+//      pthread_mutex_unlock(mutex);
+
+//}
+
+//long  ft_get_long(t_mtx *mutex, long *value)
+//{
+//      long    output;
+
+//      pthread_mutex_lock(mutex);
+//      output = *value;
+//      pthread_mutex_unlock(mutex);
+//      return (output);
+//}
+
+//int   ft_is_simulation_finished(t_table *table)
+//{
+//      return (ft_get_binary(&table->table_mutex, &table->is_finished));
+//}
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   philo_checker.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/02/02 16:11:48 by as-rakot          #+#    #+#             */
+/*   Updated: 2025/02/02 16:14:44 by as-rakot         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/philo.h"
+
+//void  ft_wait_all_philosophers(t_table *table)
+//{
+//      while (!ft_get_binary(&table->table_mutex,
+//                              &table->is_all_philosophers_ready))
+//              ;
+//}
+
+int     ft_is_dead(t_philosopher *philosopher)
+{
+        pthread_mutex_lock(&philo->table->table_mtx);
+        pthread_mutex_lock(&philo->table->write_mtx);
+        if (philosopher->is_dead)
+        {
+                pthread_mutex_unlock(&philo->table->table_mtx);
+                return (1);
+        }
+        pthread_mutex_unlock(&philo->table->write_mtx);
+        pthread_mutex_unlock(&philo->table->table_mtx);
+        return (0);
+}
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   philo_destroy.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/01/19 14:18:41 by as-rakot          #+#    #+#             */
+/*   Updated: 2025/01/26 16:48:01 by as-rakot         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/philo.h"
+
+
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   philo_init.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/01/19 14:18:41 by as-rakot          #+#    #+#             */
+/*   Updated: 2025/02/02 17:00:12 by as-rakot         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/philo.h"
+
+static int      ft_is_valid_numeric(char *s)
+{
+        while ((*s >= 9 && *s <= 13) || *s == 32)
+                s++;
+        if (*s == '+')
+                s++;
+        else if (*s == '-')
+                return (0);
+        if (!ft_isdigit(*s))
+                return (0);
+        while (*s)
+        {
+                if (ft_isdigit(*s))
+                        s++;
+                else
+                        break ;
+        }
+        return (!0);
+}
+
+int     ft_check_params(int argc, char **argv)
+{
+        int     i;
+
+        i = 0;
+        if (argc < 5 || argc > 6)
+                return (0);
+        while (argv[++i])
+                if (!ft_is_valid_numeric(argv[i]) || ft_atol(argv[i]) <= 0)
+                        return (0);
+        return (!0);
+}
+
+void    ft_init_table(t_table *table, char **argv)
+{
+        table->nb_philos = ft_atol(argv[1]);
+        table->time_die = ft_atol(argv[2]);
+        table->time_eat = ft_atol(argv[3]);
+        table->time_sleep = ft_atol(argv[4]);
+        if (argv[5])
+                table->nb_eat = ft_atol(argv[5]);
+        else
+                table->nb_eat = -1;
+        table->is_finished = 0;
+        table->is_all_philosophers_ready = 0;
+        table->philosophers = malloc(sizeof(t_philosopher) * table->nb_philos);
+        if (!table->philosophers)
+                return ;
+        table->forks = malloc(sizeof(t_fork) * table->nb_philos);
+        if (!table->forks)
+        {
+                free(table->philosophers);
+                return ;
+        }
+        pthread_mutex_init(&table->table_mtx, NULL);
+        pthread_mutex_init(&table->write_mtx, NULL);
+}
+
+//static void   ft_link_forks(t_philosopher *philosopher, t_fork *forks, int pos)
+//{
+//      int     nb_philos;
+
+//      nb_philos = philosopher->table->nb_philos;
+//      philosopher->first_fork = &forks[(pos + 1) % nb_philos];
+//      philosopher->second_fork = &forks[pos];
+//      if (philosopher->id % 2 == 0)
+//      {
+//              philosopher->first_fork = &forks[pos];
+//              philosopher->second_fork = &forks[(pos + 1) % nb_philos];
+//      }
+//}
+
+int     ft_init_philosophers(t_table *table)
+{
+        int                             i;
+        t_philosopher   *philosopher;
+        int                             n;
+
+        i = -1;
+        n = table->nb_philos;
+        while (++i < n)
+        {
+                philosopher = table->philosophers + i;
+                philosopher->id = i + 1;
+                philosopher->is_dead = 0;
+                philosopher->eat_count = 0;
+                //philosopher->time_last_eat = 0;
+                philosopher->table = table;
+                philosopher->fork = &table->forks[i];
+                philosopher->first_fork = &table->forks[i];
+                philosopher->second_fork = &table->forks[(i % n) + 1];
+                if (philosopher->id % 2 == 0)
+                {
+                        philosopher->first_fork = &table->forks[(i % n) + 1];
+                        philosopher->second_fork = &table->forks[i];
+                }
+                pthread_mutex_init(&philosopher->fork->fork_mtx, NULL);
+                philosopher->fork->id = i;
+                pthread_mutex_init(&philosopher->philo_mtx, NULL);
+        }
+        return (1);
+}
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   philo_routine.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/01/19 14:32:55 by as-rakot          #+#    #+#             */
+/*   Updated: 2025/02/02 17:02:28 by as-rakot         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/philo.h"
+
+
+
+static void     ft_philosopher_eat(t_philosopher *philosopher)
+{
+        long    elapsed_time;
+
+        pthread_mutex_lock(&philosopher->philo_mtx);
+        pthread_mutex_lock(&philosopher->table->table_mtx);
+
+        pthread_mutex_lock(&philosopher->table->write_mtx);
+        pthread_mutex_lock(&philosopher->first_fork->fork_mtx);
+        elapsed_time = ft_get_time_in_ms() - philosopher->table->start_time;
+        printf("%ld %d has taken a fork\n", elapsed_time, philosopher->id);
+        pthread_mutex_lock(&philosopher->second_fork->fork_mtx);
+        elapsed_time = ft_get_time_in_ms() - philosopher->table->start_time;
+        printf("%ld %d has taken a fork\n", elapsed_time, philosopher->id);
+        elapsed_time = ft_get_time_in_ms() - philosopher->table->start_time;
+        printf("%ld %d is eating\n", elapsed_time, philosopher->id);
+        philosopher->time_last_eat = ft_get_time_in_ms();
+        philosopher->eat_count++;
+        pthread_mutex_unlock(&philosopher->first_fork->fork_mtx);
+        pthread_mutex_unlock(&philosopher->second_fork->fork_mtx);
+        pthread_mutex_unlock(&philosopher->table->write_mtx);
+        pthread_mutex_unlock(&philosopher->table->table_mtx);
+        pthread_mutex_unlock(&philosopher->philo_mtx);
+}
+
+//static void   ft_philosopher_sleep(t_philosopher *philosopher)
+//{
+//      long    elapsed_time;
+
+//      pthread_mutex_lock(&philosopher->table->write_mutex);
+//      elapsed_time = ft_get_time_in_ms() - philosopher->table->start_time;
+//      printf("%ld %d is sleeping\n", elapsed_time, philosopher->id);
+//      ft_usleep(philosopher->table->time_to_sleep, philosopher->table);
+//      pthread_mutex_unlock(&philosopher->table->write_mutex);
+//}
+
+//void  ft_philo_think(t_philosopher *philo)
+//{
+//      long    elapsed_time;
+
+//      if (ft_should_stop(philo->data))
+//              return ;
+//      elapsed_time = ft_get_time_in_ms() - philo->data->start_time;
+//      printf("%ld %d is thinking\n", elapsed_time, philo->id);
+//}
+
+void    *ft_run_routine(void *data)
+{
+        t_philosopher   *philosopher;
+        int                             finished;
+        int                             nb_eat;
+
+        philosopher = (t_philosopher *)data;
+        while (!philosopher->table->is_all_philosophers_ready)
+                ;
+        pthread_mutex_lock(&philosopher->table->table_mtx);
+        finished = philosopher->table->is_finished;
+        pthread_mutex_unlock(&philosopher->table->table_mtx);
+        while (!finished)
+        {
+                nb_eat = philosopher->table->nb_eat;
+                if (nb_eat > 0 && philosopher->eat_count == nb_eat)
+                        break ;
+                ft_philosopher_eat(philosopher);
+                exit(0);
+                //ft_philosopher_sleep(philosopher);
+                //ft_philosopher_think(philosopher);
+                pthread_mutex_lock(&philosopher->table->table_mtx);
+                finished = philosopher->table->is_finished;
+                pthread_mutex_unlock(&philosopher->table->table_mtx);
+        }
+        return (NULL);
+}
+
+void    ft_start_simulation(t_table *table)
+{
+        int     i;
+
+        i = -1;
+        while (++i < table->nb_philos)
+                pthread_create(&table->philosophers[i].thread, NULL,
+                        ft_run_routine, &table->philosophers[i]);
+        table->start_time = ft_get_time_in_ms();
+        pthread_mutex_lock(&table->table_mtx);
+        table->is_all_philosophers_ready = 1;
+        pthread_mutex_unlock(&table->table_mtx);
+        i = -1;
+        while (++i < table->nb_philos)
+                pthread_join(table->philosophers[i].thread, NULL);
+}
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   utils.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/01/18 15:33:33 by as-rakot          #+#    #+#             */
+/*   Updated: 2025/02/02 12:49:20 by as-rakot         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/philo.h"
+
+int     ft_isdigit(char c)
+{
+        if (c >= '0' && c <= '9')
+                return (1);
+        return (0);
+}
+
+static const char       *ft_is_valid_input(const char *str)
+{
+        while ((*str >= 9 && *str <= 13) || *str == 32)
+                str++;
+        if (*str == '+')
+                str++;
+        else if (*str == '-' || !ft_isdigit(*str))
+                return (NULL);
+        return (str);
+}
+
+long    ft_atol(const char *str)
+{
+        long    out;
+
+        out = 0;
+        str = ft_is_valid_input(str);
+        if (str == NULL)
+                return (-1);
+        while (ft_isdigit(*str))
+                out = (out * 10) + (*str++ - '0');
+        if (out > 2147483647)
+                return (-1);
+        return (out);
+}
+
+long    ft_get_time_in_ms(void)
+{
+        struct timeval  time;
+        long                    output;
+
+        gettimeofday(&time, NULL);
+        output = (time.tv_sec * 1000) + (time.tv_usec / 1000);
+        return (output);
+}
+
+void    ft_usleep(long time_in_ms, t_table *table)
+{
+        long    start_time;
+        long    elapsed_time;
+        long    remaining_time;
+
+        table = table;
+        start_time = ft_get_time_in_ms();
+        while (ft_get_time_in_ms() - start_time < time_in_ms)
+        {
+//              if (ft_is_simulation_finished(table))
+//                      break ;
+                elapsed_time = ft_get_time_in_ms() - start_time;
+                remaining_time = time_in_ms - elapsed_time;
+                if (remaining_time > 1000)
+                        usleep(time_in_ms / 2);
+                else
+                {
+                        while (ft_get_time_in_ms() - start_time < time_in_ms)
+                                ;
+                }
+        }
+}
