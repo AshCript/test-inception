@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 14:32:55 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/09 00:24:31 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/09 00:45:32 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -151,11 +151,11 @@ void ft_start_simulation(t_table *table)
     int i;
     pthread_t philo_checker_thread;
 
-    if (pthread_create(&philo_checker_thread, NULL, ft_philo_checker_routine, table) != 0)
-    {
-        printf("Error: Failed to create checker thread.\n");
-        return;
-    }
+    //if (pthread_create(&philo_checker_thread, NULL, ft_philo_checker_routine, table) != 0)
+    //{
+    //    printf("Error: Failed to create checker thread.\n");
+    //    return;
+    //}
 
     for (i = 0; i < table->nb_philos; i++)
     {
@@ -165,6 +165,11 @@ void ft_start_simulation(t_table *table)
             return;
         }
     }
+	if (pthread_create(&philo_checker_thread, NULL, ft_philo_checker_routine, table) != 0)
+	{
+		printf("Error!\n");
+		return ;
+	}
 
 	pthread_mutex_lock(&table->table_mtx);
     table->start_time = ft_get_time_in_ms();
