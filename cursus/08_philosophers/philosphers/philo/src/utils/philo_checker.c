@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/02 16:11:48 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/08 18:42:46 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/08 18:45:30 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,6 @@ void *ft_philo_checker_routine(void *data)
 				pthread_mutex_lock(&table->write_mtx);
 				printf("%ld %d died\n", ft_get_time_in_ms() - table->start_time, table->philosophers[i].id);
 				pthread_mutex_unlock(&table->write_mtx);
-				//ft_free_mtx(table);
 				return (NULL);
 			}
 		}
