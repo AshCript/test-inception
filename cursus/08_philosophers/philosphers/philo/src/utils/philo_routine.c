@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 14:32:55 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/08 18:46:17 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/08 19:22:51 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,30 +16,34 @@ static void	ft_philosopher_eat(t_philosopher *philosopher)
 {
 	long	elapsed_time;
 
+	//pthread_mutex_lock(&philosopher->table->table_mtx);
+	//if (philosopher->table->is_finished)
+	//	return ;
+	//pthread_mutex_unlock(&philosopher->table->table_mtx);
 	if (philosopher->id % 2 == 0)
 	{
 		pthread_mutex_lock(&philosopher->first_fork->fork_mtx);
-		pthread_mutex_lock(&philosopher->table->table_mtx);
+		//pthread_mutex_lock(&philosopher->table->table_mtx);
 		if (philosopher->table->is_finished)
 			return ;
-		pthread_mutex_unlock(&philosopher->table->table_mtx);
+		//pthread_mutex_unlock(&philosopher->table->table_mtx);
 		pthread_mutex_lock(&philosopher->table->write_mtx);
 		elapsed_time = ft_get_time_in_ms() - philosopher->table->start_time;
 		printf("%ld %d has taken a fork\n", elapsed_time, philosopher->id);
 		pthread_mutex_unlock(&philosopher->table->write_mtx);
 		pthread_mutex_lock(&philosopher->second_fork->fork_mtx);
-		pthread_mutex_lock(&philosopher->table->table_mtx);
+		//pthread_mutex_lock(&philosopher->table->table_mtx);
 		if (philosopher->table->is_finished)
 			return ;
-		pthread_mutex_unlock(&philosopher->table->table_mtx);
+		//pthread_mutex_unlock(&philosopher->table->table_mtx);
 		pthread_mutex_lock(&philosopher->table->write_mtx);
 		elapsed_time = ft_get_time_in_ms() - philosopher->table->start_time;
 		printf("%ld %d has taken a fork\n", elapsed_time, philosopher->id);
 		pthread_mutex_unlock(&philosopher->table->write_mtx);
-		pthread_mutex_lock(&philosopher->table->table_mtx);
+		//pthread_mutex_lock(&philosopher->table->table_mtx);
 		if (philosopher->table->is_finished)
 			return ;
-		pthread_mutex_unlock(&philosopher->table->table_mtx);
+		//pthread_mutex_unlock(&philosopher->table->table_mtx);
 		elapsed_time = ft_get_time_in_ms() - philosopher->table->start_time;
 		printf("%ld %d is eating\n", elapsed_time, philosopher->id);
 		pthread_mutex_unlock(&philosopher->table->write_mtx);
@@ -108,7 +112,10 @@ void	ft_free_mtx(t_table *table)
 
 	i = -1;
 	while (++i < table->nb_philos)
+	{
 		pthread_mutex_unlock(&table->forks[i].fork_mtx);
+		pthread_mutex_unlock(&table->philosophers[i + 1].philo_mtx);
+	}
 	pthread_mutex_unlock(&table->table_mtx);
 }
 
@@ -130,7 +137,7 @@ void	*ft_run_routine(void *data)
 		pthread_mutex_lock(&philosopher->philo_mtx);
 		if (philosopher->table->is_finished)
 		{
-			//printf("1 - PHILO ID : %d\n", philosopher->id);
+			printf("1 - PHILO ID : %d\n", philosopher->id);
 			ft_free_mtx(philosopher->table);
 			break ;
 		}
@@ -139,18 +146,18 @@ void	*ft_run_routine(void *data)
 		elapsed_time = ft_get_time_in_ms() - philosopher->table->start_time;
 		printf("%ld %d is thinking\n", elapsed_time, philosopher->id);
 		pthread_mutex_unlock(&philosopher->table->write_mtx);
-		pthread_mutex_lock(&philosopher->table->table_mtx);
+		//pthread_mutex_lock(&philosopher->table->table_mtx);
 		//finished = philosopher->table->is_finished;
-		pthread_mutex_unlock(&philosopher->table->table_mtx);
+		//pthread_mutex_unlock(&philosopher->table->table_mtx);
 		if (philosopher->id % 2 == 0 && philosopher->eat_count == 0)
-			ft_usleep(42, philosopher->table);
+			ft_usleep(2, philosopher->table);
 		if ((nb_eat > 0 && philosopher->eat_count == nb_eat))
 			break ;
 		ft_philosopher_eat(philosopher);
 		pthread_mutex_lock(&philosopher->table->table_mtx);
 		if (philosopher->table->is_finished)
 		{
-			//printf("2 - PHILO ID : %d\n", philosopher->id);
+			printf("2 - PHILO ID : %d\n", philosopher->id);
 			ft_free_mtx(philosopher->table);
 			break ;
 		}
@@ -159,7 +166,7 @@ void	*ft_run_routine(void *data)
 		pthread_mutex_lock(&philosopher->table->table_mtx);
 		if (philosopher->table->is_finished)
 		{
-			//printf("3 - PHILO ID : %d\n", philosopher->id);
+			printf("3 - PHILO ID : %d\n", philosopher->id);
 			ft_free_mtx(philosopher->table);
 			break ;
 		}
