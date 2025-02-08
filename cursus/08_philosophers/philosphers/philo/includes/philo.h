@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 15:26:43 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/06 08:55:53 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/08 18:08:35 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,7 @@ int		ft_init_philosophers(t_table *table);
 void	ft_start_simulation(t_table *table);
 int		ft_is_dead(t_philosopher *philosopher);
 void	*ft_philo_checker_routine(void *data);
+void    ft_free_mtx(t_table *table);
 //void	ft_set_binary(t_mtx *mutex, int *dest, int value);
 //int		ft_get_binary(t_mtx *mutex, int *value);
 //void	ft_set_long(t_mtx *mutex, long *dest, long value);

@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 14:18:41 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/07 00:06:07 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/08 16:46:31 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,20 +69,6 @@ void	ft_init_table(t_table *table, char **argv)
 	pthread_mutex_init(&table->table_mtx, NULL);
 	pthread_mutex_init(&table->write_mtx, NULL);
 }
-
-//static void	ft_link_forks(t_philosopher *philosopher, t_fork *forks, int pos)
-//{
-//	int	nb_philos;
-
-//	nb_philos = philosopher->table->nb_philos;
-//	philosopher->first_fork = &forks[(pos + 1) % nb_philos];
-//	philosopher->second_fork = &forks[pos];
-//	if (philosopher->id % 2 == 0)
-//	{
-//		philosopher->first_fork = &forks[pos];
-//		philosopher->second_fork = &forks[(pos + 1) % nb_philos];
-//	}
-//}
 
 int	ft_init_philosophers(t_table *table)
 {
