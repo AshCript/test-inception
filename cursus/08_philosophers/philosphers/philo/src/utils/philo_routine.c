@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 14:32:55 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/08 19:22:51 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/08 22:07:56 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,7 +114,7 @@ void	ft_free_mtx(t_table *table)
 	while (++i < table->nb_philos)
 	{
 		pthread_mutex_unlock(&table->forks[i].fork_mtx);
-		pthread_mutex_unlock(&table->philosophers[i + 1].philo_mtx);
+		pthread_mutex_unlock(&table->philosophers[i].philo_mtx);
 	}
 	pthread_mutex_unlock(&table->table_mtx);
 }

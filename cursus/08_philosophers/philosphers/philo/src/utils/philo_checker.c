@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/02 16:11:48 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/08 19:09:41 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/08 22:08:56 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ void *ft_philo_checker_routine(void *data)
 	table = (t_table *)data;
     while (1)
     {
-		ft_usleep(2, table);
+		ft_usleep(3, table);
 		pthread_mutex_lock(&table->table_mtx);
 		i = -1;
 		while (++i < table->nb_philos)
