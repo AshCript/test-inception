@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 14:18:41 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/05 23:19:11 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/07 00:06:07 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,11 +99,12 @@ int	ft_init_philosophers(t_table *table)
 		philosopher->is_dead = 0;
 		philosopher->eat_count = 0;
 		philosopher->time_last_eat = 0;
+		philosopher->is_eating = 0;
 		philosopher->table = table;
 		philosopher->fork = &table->forks[i];
 		philosopher->first_fork = &table->forks[i];
 		philosopher->second_fork = &table->forks[(i + 1) % n];
-		if (philosopher->id % 2 == 0)
+		if (philosopher->id % 2 == 1)
 		{
 			philosopher->first_fork = &table->forks[(i + 1) % n];
 			philosopher->second_fork = &table->forks[i];
