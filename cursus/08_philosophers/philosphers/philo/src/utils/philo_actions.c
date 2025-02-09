@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 15:37:16 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/09 17:08:43 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/09 18:01:15 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,12 +48,6 @@ static void	ft_take_forks(t_philosopher *philosopher)
 	}
 }
 
-static void	ft_release_forks(t_philosopher *philosopher)
-{
-	pthread_mutex_unlock(&philosopher->first_fork->fork_mtx);
-	pthread_mutex_unlock(&philosopher->second_fork->fork_mtx);
-}
-
 void	ft_philosopher_eat(t_philosopher *philosopher)
 {
 	if (philosopher->table->is_finished)
@@ -62,7 +56,8 @@ void	ft_philosopher_eat(t_philosopher *philosopher)
 	pthread_mutex_lock(&philosopher->table->table_mtx);
 	if (philosopher->table->is_finished)
 	{
-		ft_release_forks(philosopher);
+		pthread_mutex_unlock(&philosopher->first_fork->fork_mtx);
+		pthread_mutex_unlock(&philosopher->second_fork->fork_mtx);
 		pthread_mutex_unlock(&philosopher->table->table_mtx);
 		return ;
 	}
@@ -77,7 +72,8 @@ void	ft_philosopher_eat(t_philosopher *philosopher)
 	pthread_mutex_lock(&philosopher->philo_mtx);
 	philosopher->is_eating = 0;
 	pthread_mutex_unlock(&philosopher->philo_mtx);
-	ft_release_forks(philosopher);
+	pthread_mutex_unlock(&philosopher->first_fork->fork_mtx);
+	pthread_mutex_unlock(&philosopher->second_fork->fork_mtx);
 }
 
 void	ft_philosopher_sleep(t_philosopher *philosopher)

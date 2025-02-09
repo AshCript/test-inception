@@ -6,25 +6,11 @@
 /*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/02 16:11:48 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/09 17:43:40 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/09 18:09:24 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/philo.h"
-
-//int	ft_is_dead(t_philosopher *philosopher)
-//{
-//	pthread_mutex_lock(&philosopher->table->table_mtx);
-//	pthread_mutex_lock(&philosopher->table->write_mtx);
-//	if (philosopher->table->is_finished)
-//	{
-//		pthread_mutex_unlock(&philosopher->table->table_mtx);
-//		return (1);
-//	}
-//	pthread_mutex_unlock(&philosopher->table->write_mtx);
-//	pthread_mutex_unlock(&philosopher->table->table_mtx);
-//	return (0);
-//}
 
 static void	ft_release_others_forks(t_table *table)
 {
@@ -97,18 +83,18 @@ static int	ft_all_philos_have_eaten(t_table *table)
 	return (0);
 }
 
-void *ft_philo_checker_routine(void *data)
+void	*ft_philo_checker_routine(void *data)
 {
-    t_table *table;
+	t_table	*table;
 
 	table = (t_table *)data;
-    while (1)
-    {
+	while (1)
+	{
 		ft_usleep(2, table);
 		pthread_mutex_lock(&table->table_mtx);
 		if (ft_is_philosopher_dead(table) || ft_all_philos_have_eaten(table))
 			return (NULL);
-        pthread_mutex_unlock(&table->table_mtx);
-    }
-    return (NULL);
+		pthread_mutex_unlock(&table->table_mtx);
+	}
+	return (NULL);
 }

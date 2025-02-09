@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 14:18:41 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/09 13:36:04 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/09 17:55:28 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static int	ft_is_valid_numeric(char *s)
 		if (ft_isdigit(*s))
 			s++;
 		else
-			return (0) ;
+			return (0);
 	}
 	return (!0);
 }

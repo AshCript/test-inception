@@ -6,33 +6,33 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 14:32:55 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/09 16:48:33 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/09 18:06:42 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/philo.h"
 
-void *ft_run_routine(void *data)
+void	*ft_run_routine(void *data)
 {
-    t_philosopher *philosopher;
+	t_philosopher	*philosopher;
 
 	philosopher = (t_philosopher *)data;
-    while (!philosopher->table->is_all_philosophers_ready)
-        ;
-    while (1)
-    {
-        if (philosopher->table->is_finished)
-            break;
-        ft_philosopher_think(philosopher);
-        if (philosopher->id % 2 == 0 && philosopher->eat_count == 0)
-            ft_usleep(42, philosopher->table);
-        if (philosopher->table->nb_eat > 0 &&
-				philosopher->eat_count >= philosopher->table->nb_eat)
-            break;
-        ft_philosopher_eat(philosopher);
-        ft_philosopher_sleep(philosopher);
-    }
-    return NULL;
+	while (!philosopher->table->is_all_philosophers_ready)
+		;
+	while (1)
+	{
+		if (philosopher->table->is_finished)
+			break ;
+		ft_philosopher_think(philosopher);
+		if (philosopher->id % 2 == 0 && philosopher->eat_count == 0)
+			ft_usleep(42, philosopher->table);
+		if (philosopher->table->nb_eat > 0
+			&& philosopher->eat_count >= philosopher->table->nb_eat)
+			break ;
+		ft_philosopher_eat(philosopher);
+		ft_philosopher_sleep(philosopher);
+	}
+	return (NULL);
 }
 
 static int	ft_thread_create(pthread_t *thread, void *(*f)(void *), void *arg)
@@ -58,26 +58,26 @@ static void	ft_init_start_time(t_table *table)
 	pthread_mutex_unlock(&table->table_mtx);
 }
 
-void ft_start_simulation(t_table *table)
+void	ft_start_simulation(t_table *table)
 {
-    int				i;
-    pthread_t		checker_thread;
+	int				i;
+	pthread_t		checker_thread;
 	t_philosopher	*philo;
 	pthread_t		*philo_thread;
 
 	i = -1;
-    while (++i < table->nb_philos)
+	while (++i < table->nb_philos)
 	{
 		philo = &table->philosophers[i];
 		philo_thread = &table->philosophers[i].thread;
-        if (ft_thread_create(philo_thread, ft_run_routine, philo) != 0)
-            return;
+		if (ft_thread_create(philo_thread, ft_run_routine, philo) != 0)
+			return ;
 	}
 	if (ft_thread_create(&checker_thread, ft_philo_checker_routine, table) != 0)
 		return ;
 	ft_init_start_time(table);
 	i = -1;
-    while (++i < table->nb_philos)
-        pthread_join(table->philosophers[i].thread, NULL);
-    pthread_join(checker_thread, NULL);
+	while (++i < table->nb_philos)
+		pthread_join(table->philosophers[i].thread, NULL);
+	pthread_join(checker_thread, NULL);
 }
