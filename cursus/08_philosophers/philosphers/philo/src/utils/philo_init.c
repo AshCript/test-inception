@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 14:18:41 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/08 16:46:31 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/09 13:36:04 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static int	ft_is_valid_numeric(char *s)
 		if (ft_isdigit(*s))
 			s++;
 		else
-			break ;
+			return (0) ;
 	}
 	return (!0);
 }
@@ -70,6 +70,15 @@ void	ft_init_table(t_table *table, char **argv)
 	pthread_mutex_init(&table->write_mtx, NULL);
 }
 
+static void	ft_init_philosopher_properties(t_philosopher *philosopher)
+{
+	philosopher->is_dead = 0;
+	philosopher->eat_count = 0;
+	philosopher->time_last_eat = 0;
+	philosopher->is_eating = 0;
+	philosopher->fork->id = philosopher->id - 1;
+}
+
 int	ft_init_philosophers(t_table *table)
 {
 	int				i;
@@ -82,12 +91,9 @@ int	ft_init_philosophers(t_table *table)
 	{
 		philosopher = table->philosophers + i;
 		philosopher->id = i + 1;
-		philosopher->is_dead = 0;
-		philosopher->eat_count = 0;
-		philosopher->time_last_eat = 0;
-		philosopher->is_eating = 0;
 		philosopher->table = table;
 		philosopher->fork = &table->forks[i];
+		ft_init_philosopher_properties(philosopher);
 		philosopher->first_fork = &table->forks[i];
 		philosopher->second_fork = &table->forks[(i + 1) % n];
 		if (philosopher->id % 2 == 1)
@@ -96,7 +102,6 @@ int	ft_init_philosophers(t_table *table)
 			philosopher->second_fork = &table->forks[i];
 		}
 		pthread_mutex_init(&philosopher->fork->fork_mtx, NULL);
-		philosopher->fork->id = i;
 		pthread_mutex_init(&philosopher->philo_mtx, NULL);
 	}
 	return (1);
