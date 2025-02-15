@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/02 16:11:48 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/09 19:10:06 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/15 17:21:47 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,16 @@ static void	ft_release_others_forks(t_table *table)
 	}
 }
 
+static void	ft_print_finish(t_philosopher *philosopher, const char *status)
+{
+	long	elapsed;
+
+	pthread_mutex_lock(&philosopher->table->write_mtx);
+	elapsed = ft_get_time_in_ms() - philosopher->table->start_time;
+	printf("%ld %d %s\n", elapsed, philosopher->id, status);
+	pthread_mutex_unlock(&philosopher->table->write_mtx);
+}
+
 static int	ft_is_philosopher_dead(t_table *table)
 {
 	int				i;
@@ -45,7 +55,7 @@ static int	ft_is_philosopher_dead(t_table *table)
 			philosopher->is_dead = 1;
 			table->is_finished = 1;
 			pthread_mutex_unlock(&table->table_mtx);
-			ft_print_action(philosopher, "died");
+			ft_print_finish(philosopher, "died");
 			pthread_mutex_unlock(&philosopher->first_fork->fork_mtx);
 			pthread_mutex_unlock(&philosopher->second_fork->fork_mtx);
 			ft_release_others_forks(table);

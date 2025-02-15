@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 15:37:16 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/09 18:01:15 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/15 17:28:38 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,11 @@ void	ft_print_action(t_philosopher *philosopher, const char *status)
 	long	elapsed;
 
 	pthread_mutex_lock(&philosopher->table->write_mtx);
+	if (philosopher->table->is_finished)
+	{
+		pthread_mutex_unlock(&philosopher->table->write_mtx);
+		return ;
+	}
 	elapsed = ft_get_time_in_ms() - philosopher->table->start_time;
 	printf("%ld %d %s\n", elapsed, philosopher->id, status);
 	pthread_mutex_unlock(&philosopher->table->write_mtx);
