@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 15:33:33 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/09 15:32:37 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/15 19:27:29 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,9 @@ void	ft_usleep(long time_in_ms, t_table *table)
 	table = table;
 	elapsed_time = ft_get_time_in_ms();
 	while (ft_get_time_in_ms() - elapsed_time < time_in_ms)
+	{
 		if (table->is_finished)
 			break ;
+		usleep(100);
+	}
 }
