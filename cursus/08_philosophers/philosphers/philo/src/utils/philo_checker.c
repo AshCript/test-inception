@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/02 16:11:48 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/16 13:22:27 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/16 13:48:03 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,6 @@ static int	ft_is_philosopher_dead(t_table *table)
 			pthread_mutex_unlock(&philosopher->first_fork->fork_mtx);
 			pthread_mutex_unlock(&philosopher->second_fork->fork_mtx);
 			ft_release_others_forks(table);
-			pthread_mutex_unlock(&philosopher->philo_mtx);
 			return (1);
 		}
 	}

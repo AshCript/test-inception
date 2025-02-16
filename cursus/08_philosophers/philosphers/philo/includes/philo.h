@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 15:26:43 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/09 18:08:41 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/16 13:48:59 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,6 @@ typedef struct s_philosopher
 	struct s_fork		*fork;
 	struct s_fork		*first_fork;
 	struct s_fork		*second_fork;
-	t_mtx				philo_mtx;
 	pthread_t			thread;
 }				t_philosopher;
 
