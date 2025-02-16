@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/02 16:11:48 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/16 00:19:56 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/16 13:22:27 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,9 +46,7 @@ static int	ft_is_philosopher_dead(t_table *table)
 	i = -1;
 	while (++i < table->nb_philos)
 	{
-		pthread_mutex_lock(&table->philosophers[i].philo_mtx);
 		elapsed = ft_get_time_in_ms() - table->philosophers[i].time_last_eat;
-		pthread_mutex_unlock(&table->philosophers[i].philo_mtx);
 		if (elapsed > table->time_die)
 		{
 			philosopher = &table->philosophers[i];
@@ -99,7 +97,7 @@ void	*ft_philo_checker_routine(void *data)
 
 	table = (t_table *)data;
 	while (!table->is_all_philosophers_ready)
-		; 
+		;
 	while (1)
 	{
 		pthread_mutex_lock(&table->table_mtx);
