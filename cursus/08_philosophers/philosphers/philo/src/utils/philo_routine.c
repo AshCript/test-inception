@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 14:32:55 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/16 13:16:57 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/16 14:44:01 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ void	ft_start_simulation(t_table *table)
 		return ;
 	ft_init_start_time(table);
 	i = -1;
-	while (++i <= table->nb_philos)
+	while (++i < table->nb_philos)
 	{
 		table->philosophers[i].time_last_eat = ft_get_time_in_ms();
 		pthread_join(table->philosophers[i].thread, NULL);
