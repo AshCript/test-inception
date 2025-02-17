@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   philo_init.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
+/*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 14:18:41 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/16 14:43:56 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/16 23:39:23 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,6 @@ void	ft_init_table(t_table *table, char **argv)
 		return ;
 	}
 	pthread_mutex_init(&table->table_mtx, NULL);
-	pthread_mutex_init(&table->write_mtx, NULL);
 }
 
 static void	ft_init_philosopher_properties(t_philosopher *philosopher)

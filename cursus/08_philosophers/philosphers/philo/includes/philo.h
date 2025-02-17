@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 15:26:43 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/16 14:43:50 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/16 22:34:33 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,6 @@ typedef struct s_table
 	struct s_philosopher	*philosophers;
 	struct s_fork			*forks;
 	t_mtx					table_mtx;
-	t_mtx					write_mtx;
 }				t_table;
 
 int		ft_check_params(int argc, char **argv);

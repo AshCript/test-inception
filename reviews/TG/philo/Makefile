@@ -6,7 +6,7 @@
 #    By: tgiraudo <tgiraudo@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/01/27 15:42:44 by tgiraudo          #+#    #+#              #
-#    Updated: 2023/08/23 18:12:42 by tgiraudo         ###   ########.fr        #
+#    Updated: 2025/02/16 22:31:22 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -35,8 +35,8 @@ D_UTILS = utils/
 
 # VARIABLES
 NAME	= philo
-CC			  = cc
-CFLAGS  = -Wall -Wextra -Werror -g3 -O2
+CC			  = gcc -g
+CFLAGS  = -fsanitize=thread -Wall -Wextra -Werror -g3 -O2
 RM			  = rm -rf
 MAKEFLAGS += --no-print-directory
 

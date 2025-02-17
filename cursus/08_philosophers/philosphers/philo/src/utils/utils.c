@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
+/*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 15:33:33 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/16 00:02:12 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/17 01:30:13 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,8 +63,13 @@ void	ft_usleep(long time_in_ms, t_table *table)
 	elapsed_time = ft_get_time_in_ms();
 	while (ft_get_time_in_ms() - elapsed_time < time_in_ms)
 	{
+		pthread_mutex_lock(&table->table_mtx);
 		if (table->is_finished)
+		{
+			pthread_mutex_unlock(&table->table_mtx);
 			break ;
-		usleep(10);
+		}
+		pthread_mutex_unlock(&table->table_mtx);
+		usleep(100);
 	}
 }

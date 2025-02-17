@@ -3,16 +3,16 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+         #
+#    By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/01/18 15:37:05 by as-rakot          #+#    #+#              #
-#    Updated: 2025/02/09 16:24:55 by as-rakot         ###   ########.fr        #
+#    Updated: 2025/02/17 03:15:22 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = philo
-CC = gcc
-CFLAGS = -Wextra -Wall -Werror -I$(INCLUDES_DIR)
+CC = gcc -g
+CFLAGS = -fsanitize=thread -Wextra -Wall -Werror -I$(INCLUDES_DIR)
 
 INCLUDES_DIR = includes
 
