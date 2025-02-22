@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 14:18:41 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/16 23:39:23 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/22 16:51:26 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,7 +95,7 @@ int	ft_init_philosophers(t_table *table)
 		ft_init_philosopher_properties(philosopher);
 		philosopher->first_fork = &table->forks[i];
 		philosopher->second_fork = &table->forks[(i + 1) % n];
-		if (philosopher->id % 2 == 1)
+		if (philosopher->id % 2 == 0)
 		{
 			philosopher->first_fork = &table->forks[(i + 1) % n];
 			philosopher->second_fork = &table->forks[i];

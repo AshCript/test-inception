@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 15:33:33 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/17 01:30:13 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/22 15:41:24 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,6 @@ void	ft_usleep(long time_in_ms, t_table *table)
 			break ;
 		}
 		pthread_mutex_unlock(&table->table_mtx);
-		usleep(100);
+		usleep(10);
 	}
 }

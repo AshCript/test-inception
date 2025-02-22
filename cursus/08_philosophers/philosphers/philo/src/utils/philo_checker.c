@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/02 16:11:48 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/17 03:21:01 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/22 17:10:31 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ static int	ft_is_philosopher_dead(t_table *table)
 	{
 		pthread_mutex_lock(&table->table_mtx);
 		elapsed = ft_get_time_in_ms() - table->philosophers[i].time_last_eat;
-		if (elapsed > table->time_die)
+		if (elapsed >= table->time_die)
 		{
 			table->is_finished = 1;
 			pthread_mutex_unlock(&table->table_mtx);
@@ -47,24 +47,26 @@ static int	ft_is_philosopher_dead(t_table *table)
 	return (0);
 }
 
-static int	ft_all_philos_have_eaten(t_table *table)
+static int	ft_do_all_philosophers_have_eaten(t_table *table)
 {
 	int	i;
+
+	i = -1;
+	while (++i < table->nb_philos)
+		if (table->philosophers[i].eat_count < table->nb_eat)
+			return (0);
+	return (1);
+}
+
+static int	ft_all_philos_have_eaten(t_table *table)
+{
 	int	all_philosophers_have_eaten;
 
 	all_philosophers_have_eaten = 1;
-	i = -1;
 	if (table->nb_eat > 0)
 	{
 		pthread_mutex_lock(&table->table_mtx);
-		while (++i < table->nb_philos)
-		{
-			if (table->philosophers[i].eat_count < table->nb_eat)
-			{
-				all_philosophers_have_eaten = 0;
-				break ;
-			}
-		}
+		all_philosophers_have_eaten = ft_do_all_philosophers_have_eaten(table);
 		pthread_mutex_unlock(&table->table_mtx);
 		if (all_philosophers_have_eaten)
 		{
@@ -96,7 +98,7 @@ void	*ft_philo_checker_routine(void *data)
 	{
 		if (ft_is_philosopher_dead(table) || ft_all_philos_have_eaten(table))
 			return (NULL);
-		usleep(100);
+		usleep(10);
 	}
 	return (NULL);
 }
