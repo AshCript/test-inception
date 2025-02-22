@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 14:32:55 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/22 18:25:25 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/22 23:08:36 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,9 +42,10 @@ void	*ft_run_routine(void *data)
 		}
 		pthread_mutex_unlock(&philosopher->table->table_mtx);
 		ft_philosopher_think(philosopher);
-		if (philosopher->id % 2 == 1 && (philosopher->eat_count == 0
+		if (philosopher->table->nb_philos != 1)
+			if (philosopher->id % 2 == 0 && (philosopher->eat_count == 0
 				|| philosopher->table->nb_philos % 2 == 1))
-			ft_usleep(100, philosopher->table);
+				ft_usleep(1, philosopher->table);
 		ft_philosopher_eat(philosopher);
 		ft_philosopher_sleep(philosopher);
 	}
