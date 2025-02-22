@@ -6,13 +6,13 @@
 #    By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/01/18 15:37:05 by as-rakot          #+#    #+#              #
-#    Updated: 2025/02/22 18:08:39 by as-rakot         ###   ########.fr        #
+#    Updated: 2025/02/22 18:32:34 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = philo
-CC = gcc -g
-CFLAGS = -fsanitize=thread -Wextra -Wall -Werror -I$(INCLUDES_DIR)
+CC = gcc
+CFLAGS = -Wextra -Wall -Werror -I$(INCLUDES_DIR)
 
 INCLUDES_DIR = includes
 
