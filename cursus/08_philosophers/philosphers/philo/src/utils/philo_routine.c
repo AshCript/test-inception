@@ -6,26 +6,32 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 14:32:55 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/22 17:17:35 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/22 18:25:25 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/philo.h"
 
-void	*ft_run_routine(void *data)
+void	ft_wait_all_philosophers_ready(t_philosopher *philosopher)
 {
-	t_philosopher	*philosopher;
-	philosopher = (t_philosopher *)data;
 	while (1)
 	{
 		pthread_mutex_lock(&philosopher->table->table_mtx);
 		if (philosopher->table->is_all_philosophers_ready)
 		{
 			pthread_mutex_unlock(&philosopher->table->table_mtx);
-			break ;
+			return ;
 		}
 		pthread_mutex_unlock(&philosopher->table->table_mtx);
 	}
+}
+
+void	*ft_run_routine(void *data)
+{
+	t_philosopher	*philosopher;
+
+	philosopher = (t_philosopher *)data;
+	ft_wait_all_philosophers_ready(philosopher);
 	while (1)
 	{
 		pthread_mutex_lock(&philosopher->table->table_mtx);
@@ -37,13 +43,8 @@ void	*ft_run_routine(void *data)
 		pthread_mutex_unlock(&philosopher->table->table_mtx);
 		ft_philosopher_think(philosopher);
 		if (philosopher->id % 2 == 1 && (philosopher->eat_count == 0
-			|| philosopher->table->nb_philos % 2 == 1))
-		{
+				|| philosopher->table->nb_philos % 2 == 1))
 			ft_usleep(100, philosopher->table);
-			//pthread_mutex_lock(&philosopher->table->table_mtx);
-			//philosopher->time_last_eat = ft_get_time_in_ms();
-			//pthread_mutex_unlock(&philosopher->table->table_mtx);
-		}
 		ft_philosopher_eat(philosopher);
 		ft_philosopher_sleep(philosopher);
 	}
@@ -100,5 +101,4 @@ void	ft_start_simulation(t_table *table)
 		pthread_mutex_unlock(&table->table_mtx);
 		pthread_join(table->philosophers[i].thread, NULL);
 	}
-	
 }

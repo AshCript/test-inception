@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 15:26:43 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/16 22:34:33 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/22 18:09:27 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,7 @@ typedef struct s_table
 int		ft_check_params(int argc, char **argv);
 int		ft_isdigit(char c);
 long	ft_atol(const char *str);
+void	ft_print_action(t_philosopher *philosopher, const char *status);
 long	ft_get_time_in_ms(void);
 void	ft_usleep(long time_in_ms, t_table *table);
 void	ft_init_table(t_table *table, char **argv);
