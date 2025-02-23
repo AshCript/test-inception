@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 14:32:55 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/23 12:19:53 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/23 12:53:12 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,10 +43,9 @@ void	*ft_run_routine(void *data)
 		pthread_mutex_unlock(&philosopher->table->table_mtx);
 		ft_philosopher_think(philosopher);
 		if (philosopher->table->nb_philos != 1)
-			if ((!(philosopher->id % 2) && !philosopher->eat_count)
-				|| (philosopher->id % 2 && philosopher->eat_count
-					&& philosopher->table->nb_philos % 2))
-				ft_usleep(2, philosopher->table);
+			if ((!(philosopher->id % 2) && !(philosopher->eat_count % 2))
+				|| (philosopher->id % 2 && philosopher->eat_count % 2))
+				usleep(philosopher->table->nb_philos * 10);
 		ft_philosopher_eat(philosopher);
 		ft_philosopher_sleep(philosopher);
 	}
