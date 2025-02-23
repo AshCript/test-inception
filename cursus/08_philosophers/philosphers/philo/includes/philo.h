@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 15:26:43 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/22 18:09:27 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/23 16:00:01 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ void	ft_start_simulation(t_table *table);
 void	*ft_philo_checker_routine(void *data);
 void	ft_free(t_table *table);
 void	ft_print_action(t_philosopher *philosopher, const char *status);
-void	ft_philosopher_eat(t_philosopher *philosopher);
-void	ft_philosopher_sleep(t_philosopher *philosopher);
-void	ft_philosopher_think(t_philosopher *philosopher);
+int		ft_philosopher_eat(t_philosopher *philosopher);
+int		ft_philosopher_sleep(t_philosopher *philosopher);
+int		ft_philosopher_think(t_philosopher *philosopher);
 #endif

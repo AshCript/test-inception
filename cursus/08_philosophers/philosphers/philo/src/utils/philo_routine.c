@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 14:32:55 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/02/23 12:53:12 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/02/23 16:00:35 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ void	ft_wait_all_philosophers_ready(t_philosopher *philosopher)
 			return ;
 		}
 		pthread_mutex_unlock(&philosopher->table->table_mtx);
+		usleep(100);
 	}
 }
 
@@ -34,20 +35,12 @@ void	*ft_run_routine(void *data)
 	ft_wait_all_philosophers_ready(philosopher);
 	while (1)
 	{
-		pthread_mutex_lock(&philosopher->table->table_mtx);
-		if (philosopher->table->is_finished)
-		{
-			pthread_mutex_unlock(&philosopher->table->table_mtx);
+		if (!ft_philosopher_think(philosopher))
 			break ;
-		}
-		pthread_mutex_unlock(&philosopher->table->table_mtx);
-		ft_philosopher_think(philosopher);
-		if (philosopher->table->nb_philos != 1)
-			if ((!(philosopher->id % 2) && !(philosopher->eat_count % 2))
-				|| (philosopher->id % 2 && philosopher->eat_count % 2))
-				usleep(philosopher->table->nb_philos * 10);
-		ft_philosopher_eat(philosopher);
-		ft_philosopher_sleep(philosopher);
+		if (!ft_philosopher_eat(philosopher))
+			break ;
+		if (!ft_philosopher_sleep(philosopher))
+			break ;
 	}
 	return (NULL);
 }
