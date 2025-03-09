@@ -1,0 +1,133 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   practice2.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/03/09 09:32:01 by as-rakot          #+#    #+#             */
+/*   Updated: 2025/03/09 10:55:05 by as-rakot         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include <stdio.h>
+#include <unistd.h>
+
+int	main(void)
+{
+	int	fid1;
+	int	fid2;
+	int	fid3;
+	int	fid4;
+
+	fid1 = fork();
+	fid2 = fork();
+	fid3 = fork();
+	fid4 = fork();
+	if (fid1 != 0)
+	{
+		if (fid2 != 0)
+		{
+			if (fid3 != 0)
+			{
+				if (fid4 != 0)
+				{
+					printf("P00        :\t%d\t%d\t%d\t%d\n", fid1, fid2, fid3, fid4);
+				}
+				else
+				{
+					printf("P00 -> P08 :\t%d\t%d\t%d\t%d\n", fid1, fid2, fid3, fid4);
+				}
+			}
+			else
+			{
+				if (fid4 != 0)
+				{
+					printf("P00 -> P04 :\t%d\t%d\t%d\t%d\n", fid1, fid2, fid3, fid4);
+				}
+				else
+				{
+					printf("P04 -> P09 :\t%d\t%d\t%d\t%d\n", fid1, fid2, fid3, fid4);
+				}
+			}	
+		}
+		else
+		{
+			if (fid3 != 0)
+			{
+				if (fid4 != 0)
+				{
+					printf("P00 -> P02 :\t%d\t%d\t%d\t%d\n", fid1, fid2, fid3, fid4);
+				}
+				else
+				{
+					printf("P02 -> P10 :\t%d\t%d\t%d\t%d\n", fid1, fid2, fid3, fid4);
+				}
+			}
+			else
+			{
+				if (fid4 != 0)
+				{
+					printf("P02 -> P05 :\t%d\t%d\t%d\t%d\n", fid1, fid2, fid3, fid4);
+				}
+				else
+				{
+					printf("P05 -> P11 :\t%d\t%d\t%d\t%d\n", fid1, fid2, fid3, fid4);
+				}
+			}
+		}
+	}
+	else
+	{
+		if (fid2 != 0)
+		{
+			if (fid3 != 0)
+			{
+				if (fid4 != 0)
+				{
+					printf("P00 -> P01 :\t%d\t%d\t%d\t%d\n", fid1, fid2, fid3, fid4);
+				}
+				else
+				{
+					printf("P01 -> P12 :\t%d\t%d\t%d\t%d\n", fid1, fid2, fid3, fid4);
+				}
+			}
+			else
+			{
+				if (fid4 != 0)
+				{
+					printf("P01 -> P06 :\t%d\t%d\t%d\t%d\n", fid1, fid2, fid3, fid4);
+				}
+				else
+				{
+					printf("P06 -> P13 :\t%d\t%d\t%d\t%d\n", fid1, fid2, fid3, fid4);
+				}
+			}
+		}
+		else
+		{
+			if (fid3 != 0)
+			{
+				if (fid4 != 0)	
+				{
+					printf("P01 -> P03 :\t%d\t%d\t%d\t%d\n", fid1, fid2, fid3, fid4);
+				}
+				else
+				{
+					printf("P03 -> P14 :\t%d\t%d\t%d\t%d\n", fid1, fid2, fid3, fid4);
+				}
+			}
+			else
+			{
+				if (fid4 != 0)
+				{
+					printf("P03 -> P07 :\t%d\t%d\t%d\t%d\n", fid1, fid2, fid3, fid4);
+				}
+				else
+				{
+					printf("P07 -> P15 :\t%d\t%d\t%d\t%d\n", fid1, fid2, fid3, fid4);
+				}
+			}
+		}
+	}
+}
