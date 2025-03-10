@@ -12,6 +12,8 @@
 
 #include <stdio.h>
 #include <unistd.h>
+#include <sys/wait.h>
+#include <errno.h>
 
 int	main(void)
 {
@@ -24,6 +26,14 @@ int	main(void)
 	fid2 = fork();
 	fid3 = fork();
 	fid4 = fork();
+
+	// While there is one or more child processes, the current parent running process is going to wait
+	// until all its child process terminates.
+	// If the process doesn't have a child process, it just skips this while and continue executing.
+	while (wait(NULL) != -1 || errno != ECHILD)
+	{
+		printf("%d\tWaited for a child process to finish!\n", getpid());
+	}
 	if (fid1 != 0)
 	{
 		if (fid2 != 0)
@@ -130,4 +140,5 @@ int	main(void)
 			}
 		}
 	}
+	return (0);
 }
