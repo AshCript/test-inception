@@ -5,24 +5,23 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/03/12 20:24:07 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/03/12 21:19:20 by as-rakot         ###   ########.fr       */
+/*   Created: 2025/03/13 23:22:32 by as-rakot          #+#    #+#             */
+/*   Updated: 2025/03/13 23:57:14 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
-#include <unistd.h>
-#include <sys/stat.h>
-#include <sys/types.h>
-#include <errno.h>
-#include <fcntl.h>
+#include <stdio.h>		// printf(..)
+#include <unistd.h>		// write(..), read(..), close(..)
+#include <sys/stat.h>	// mkfifo(..)
+#include <errno.h>		// EEXIST
+#include <fcntl.h>		// open(..), O_WRONLY, O_RDONLY, O_RDWR
 
 int	main(void)
 {
 	int	fd;
-	int	x;
+	int	value;
 
-	if(mkfifo("myfifo1",0777) == -1)
+	if (mkfifo("myfifo1", 0777) == -1) // All permissions for all users
 	{
 		if (errno != EEXIST)
 		{
@@ -31,20 +30,17 @@ int	main(void)
 		}
 	}
 	printf("Opening...\n");
-	fd = open("myfifo1", O_WRONLY); // Block until another process
-									// open the FIFO with O_RDONLY.
-	//fd = open("myfifo1", O_RDONLY); // Block untill another process
-									// open the FIFO with O_WRONLY.
+	fd = open("myfifo1", O_WRONLY);
 	if (fd == -1)
 	{
-		printf("An error occurred when opening FIFO.\n");
+		printf("Could not open FIFO.\n");
 		return (3);
 	}
 	printf("Opened\n");
-	x = 97;
-	if (write(fd, &x, sizeof(x)) == -1)
+	value = 42;
+	if (read(fd, &value, sizeof(int)) == -1)
 	{
-		printf("An error occurred when calling write()\n");
+		printf("Could not write something into the FIFO.\n");
 		return (2);
 	}
 	printf("Written\n");
