@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 02:37:15 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/03/11 04:00:31 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/03/13 19:26:13 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,17 +16,17 @@
 #include <sys/wait.h>
 #include <errno.h>
 
-static int	compute_sum(int *arr, int s, int e)
-{
-	int	i;
-	int	out;
+//static int	compute_sum(int *arr, int s, int e)
+//{
+//	int	i;
+//	int	out;
 
-	out = 0;
-	i = s - 1;
-	while (++i <= e)
-		out += arr[i];
-	return (out);
-}
+//	out = 0;
+//	i = s - 1;
+//	while (++i <= e)
+//		out += arr[i];
+//	return (out);
+//}
 
 static long	compute_sum2(long s, long e)
 {
@@ -46,8 +46,8 @@ int	main(void)
 	int		size;
 	int		fd[2];
 	int		fork_value;
-	long	start;
-	long	end;
+	//long	start;
+	//long	end;
 	long	res;
 	long	buffer;
 
@@ -79,8 +79,8 @@ int	main(void)
 	if (fork_value == 0)
 	{
 		close(fd[0]);
-		start = 0;
-		end = size / 2;
+		//start = 0;
+		//end = size / 2;
 		//res = compute_sum(arr, start, end);
 		res = compute_sum2(1, 4500000000);
 		if (write(fd[1], &res, sizeof(long)) == -1)
@@ -93,8 +93,8 @@ int	main(void)
 	else
 	{
 		close(fd[1]);
-		start = size / 2 + 1;
-		end = size - 1;
+		//start = size / 2 + 1;
+		//end = size - 1;
 		//res = compute_sum(arr, start, end);
 		res = compute_sum2(4500000001, 9000000000);
 		if (read(fd[0], &buffer, sizeof(long)) == -1)
