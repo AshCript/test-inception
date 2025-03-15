@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/14 22:52:22 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/03/14 23:32:56 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/03/15 05:19:19 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,9 +28,9 @@ int	main(void)
 	}
 	if (fork_value == 0)
 	{
-		err = execlp("ping", "ping", "-c", "1", "google.com", NULL); // SUCCESS
-		err = execlp("pingt", "ping", "-c", "1", "google.com", NULL); // ERROR : pingt is not a known commande.
-		err = execlp("ping", "ping", "-c", "1", "google.con", NULL); // ERROR returned by ping command itself.
+		//err = execlp("ping", "ping", "-c", "1", "google.com", NULL); // SUCCESS
+		//err = execlp("pingt", "ping", "-c", "1", "google.com", NULL); // ERROR : pingt is not a known commande. CHILD PROCESS continue its execution and check err variable.
+		err = execlp("ping", "ping", "-c", "1", "google.con", NULL); // ERROR returned by ping command itself. CHILD PROCESS is replaced by the newly executed program.
 		if (err == -1)
 		{
 			printf("Could not find program to execute!\n");
@@ -44,6 +44,7 @@ int	main(void)
 		{
 			// WEXITSTATUS This macro should be employed only if WIFEXIED returned TRUE.
 			statusCode = WEXITSTATUS(wstatus); // statusCode = wstatus / 256 = n (here, n = 2).
+			// statusCode is the RETURN VALUE INSIDE THE MAIN or the VALUE THAT IT EXITED WITH, within the exit call.
 			if (statusCode == 0)
 			{
 				printf("Success!\n");
