@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/16 08:08:57 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/03/16 08:48:36 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/03/16 08:53:17 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,13 @@ int	main(void)
 	int	x;
 	struct sigaction sa; // Inside this, we can tell it how to handle the signal.
 
-	// setup
+	/*
+	 * SETUP :
+	 *	1. Creating a function handler to handle a specific signal differently.
+	 *	2. Assigning SA_RESTART to sa.sa_flags to make the program work normally.
+	 *	3. Calling sigaction(..) and bind the signal number to the sigaction function handler
+	 *		by just passing the sa struct as a second argument to sigaction(..) function.
+	*/
 	sa.sa_handler = &handle_sigtstp;
 	sa.sa_flags = SA_RESTART; // Just necessary to make the program work fine.
 	// sigaction(..) is going to redirect the signal to handle_sigtstp(..) and change its behavior.
