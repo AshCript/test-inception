@@ -1,0 +1,58 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2025/03/18 00:20:03 by as-rakot          #+#    #+#              #
+#    Updated: 2025/03/18 00:20:18 by as-rakot         ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
+NAME = minishell
+CC = gcc
+CFLAGS = -I$(INCLUDES_DIR) -Wextra -Wall -Werror
+LDFLAGS = -L$(LIBFT_DIR) -lft
+
+INCLUDES_DIR = includes
+
+LIB_DIR = lib
+LIBFT_DIR  = $(LIB_DIR)/libft
+
+SRC_DIR = src
+OBJ_DIR = obj
+
+OBJ_DIRS = $(OBJ_DIR)/main\
+
+SRC_FILES = $(SRC_DIR)/main/minishell.c
+
+OBJ_FILES = $(SRC_FILES:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
+
+LIBFT = $(LIBFT_DIR)/libft.a
+
+all: $(OBJ_DIRS) $(NAME)
+
+$(OBJ_DIRS):
+	mkdir -p $@
+
+$(NAME): $(LIBFT) $(OBJ_FILES)
+	$(CC) $(CFLAGS) $(OBJ_FILES) $(LDFLAGS) -o $(NAME)
+
+$(LIBFT):
+	make -C $(LIBFT_DIR)
+
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
+	$(CC) $(CFLAGS) -o $@ -c $<
+
+clean:
+	rm -rf $(OBJ_DIR)
+	make clean -C $(LIBFT_DIR)
+
+fclean: clean
+	rm -rf $(NAME)
+	make fclean -C $(LIBFT_DIR)
+
+re: fclean all
+
+.PHONY: all clean fclean re
