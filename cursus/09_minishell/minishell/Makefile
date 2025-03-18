@@ -6,14 +6,14 @@
 #    By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/18 00:20:03 by as-rakot          #+#    #+#              #
-#    Updated: 2025/03/18 00:20:18 by as-rakot         ###   ########.fr        #
+#    Updated: 2025/03/18 19:41:05 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = minishell
 CC = gcc
 CFLAGS = -I$(INCLUDES_DIR) -Wextra -Wall -Werror
-LDFLAGS = -L$(LIBFT_DIR) -lft
+LDFLAGS = -L$(LIBFT_DIR) -lft -lreadline
 
 INCLUDES_DIR = includes
 

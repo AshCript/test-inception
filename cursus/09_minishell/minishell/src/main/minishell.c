@@ -6,22 +6,30 @@
 /*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/18 00:19:35 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/03/18 00:56:28 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/03/18 20:21:04 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <unistd.h>
+#include <readline/readline.h>
+#include <readline/history.h>
 #include "minishell.h"
 
 int	main(void)
 {
-	char s[BUFFER_SIZE];
-	write(STDOUT_FILENO, "\033[H\033[J", 7);
+	char	*line;
+
 	while(1)
 	{
-		write(1, "mini@shell$ ", 12);
-		read(0, s, sizeof(s));
+		line = readline("mini@shell$ ");
+		if (!line)
+			break ;
+		if (*line)
+			add_history(line);
+		free(line);
 	}
+	rl_clear_history();
 	return (0);
 }
