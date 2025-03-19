@@ -6,12 +6,12 @@
 #    By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/18 00:20:03 by as-rakot          #+#    #+#              #
-#    Updated: 2025/03/19 14:14:57 by as-rakot         ###   ########.fr        #
+#    Updated: 2025/03/20 00:02:54 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = minishell
-CC = gcc
+CC = gcc -g
 CFLAGS = -I$(INCLUDES_DIR) -Wextra -Wall -Werror
 LDFLAGS = -L$(LIBFT_DIR) -lft -lreadline
 
@@ -25,10 +25,12 @@ OBJ_DIR = obj
 
 OBJ_DIRS = $(OBJ_DIR)/main \
 		   $(OBJ_DIR)/utils \
-		   $(OBJ_DIR)/parser
+		   $(OBJ_DIR)/parser \
+		   $(OBJ_DIR)/executor
 
 SRC_FILES = $(SRC_DIR)/main/minishell.c \
 			$(SRC_DIR)/parser/ft_parse_input.c \
+			$(SRC_DIR)/executor/ft_execute_command.c \
 			\
 			$(SRC_DIR)/utils/ft_display_prompt.c \
 			$(SRC_DIR)/utils/ft_isblank.c
