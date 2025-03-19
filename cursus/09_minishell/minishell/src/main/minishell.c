@@ -6,29 +6,35 @@
 /*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/18 00:19:35 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/03/18 20:21:04 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/03/19 16:24:22 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <unistd.h>
-#include <readline/readline.h>
-#include <readline/history.h>
 #include "minishell.h"
+
+void	ft_free_args(char **args)
+{
+	int	i;
+
+	i = -1;
+	while (args[++i])
+		free(args[i]);
+}
 
 int	main(void)
 {
-	char	*line;
+	char	*input;
+	char	*args[MAX_ARGS];
+	int		i;
 
-	while(1)
+	i = -1;
+	while (++i < 10)
 	{
-		line = readline("mini@shell$ ");
-		if (!line)
+		input = ft_display_prompt();
+		if (!input)
 			break ;
-		if (*line)
-			add_history(line);
-		free(line);
+		ft_parse_input(input, args);
+		ft_free_args(args);
 	}
 	rl_clear_history();
 	return (0);

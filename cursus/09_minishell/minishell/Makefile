@@ -6,7 +6,7 @@
 #    By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/18 00:20:03 by as-rakot          #+#    #+#              #
-#    Updated: 2025/03/18 19:41:05 by as-rakot         ###   ########.fr        #
+#    Updated: 2025/03/19 14:14:57 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -23,9 +23,15 @@ LIBFT_DIR  = $(LIB_DIR)/libft
 SRC_DIR = src
 OBJ_DIR = obj
 
-OBJ_DIRS = $(OBJ_DIR)/main\
+OBJ_DIRS = $(OBJ_DIR)/main \
+		   $(OBJ_DIR)/utils \
+		   $(OBJ_DIR)/parser
 
-SRC_FILES = $(SRC_DIR)/main/minishell.c
+SRC_FILES = $(SRC_DIR)/main/minishell.c \
+			$(SRC_DIR)/parser/ft_parse_input.c \
+			\
+			$(SRC_DIR)/utils/ft_display_prompt.c \
+			$(SRC_DIR)/utils/ft_isblank.c
 
 OBJ_FILES = $(SRC_FILES:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 
