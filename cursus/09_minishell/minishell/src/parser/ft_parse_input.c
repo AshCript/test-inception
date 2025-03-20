@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 12:28:36 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/03/20 01:49:33 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/03/20 05:11:52 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,7 @@ static int	ft_add_input(char *input, char **args)
 		start_idx = i;
 		while (!ft_isblank(input[i]) && input[i] != '\0')
 			i++;
-		// AMBOARINA
-		args[count] = (char *)malloc((i - start_idx + 2) * sizeof(char));
+		args[count] = (char *)malloc((i - start_idx + 1) * sizeof(char));
 		if (!args[count])
 		{
 			perror("malloc");
@@ -39,7 +38,6 @@ static int	ft_add_input(char *input, char **args)
 		}
 		ft_strlcpy(args[count], &input[start_idx], i - start_idx + 1);
 		count++;
-		i++;
 	}
 	free(input);
 	return (0);

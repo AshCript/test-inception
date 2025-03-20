@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/19 21:25:57 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/03/20 00:57:21 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/03/20 05:11:10 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,9 @@ void	ft_execute_command(char **args)
 	int		status;
 	char	*cmd;
 
-	cmd = ft_strjoin("/bin/", args[0]);
-
 	if (!args[0])
 		return ;
+	cmd = ft_strjoin("/bin/", args[0]);
 	fid = fork();
 	if (fid == -1)
 	{
@@ -33,6 +32,7 @@ void	ft_execute_command(char **args)
 		if (execve(cmd, args, NULL) == -1)
 		{
 			free(cmd);
+			ft_free_args(args);
 			perror("execve");
 			exit(EXIT_FAILURE);
 		}

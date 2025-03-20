@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/18 00:19:35 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/03/20 01:14:30 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/03/20 05:09:54 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ void	ft_free_args(char **args)
 	int	i;
 
 	i = -1;
-	while (args[++i])
+	while (args[++i] != NULL)
 		free(args[i]);
 }
 
