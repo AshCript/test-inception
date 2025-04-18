@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strchr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
+/*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/02/29 05:40:41 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/18 13:00:32 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/04/05 15:38:07 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,17 +35,15 @@
 /*     NULL if nothing found.                                                 */
 /*                                                                            */
 /* ************************************************************************** */
-char	*ft_strchr(const char *s, int c)
+char	*ft_strchr(const char *string, int searchedChar)
 {
-	int		i;
-	int		str_len;
-	char	c_char;
+	int	i;
 
 	i = -1;
-	c_char = c;
-	str_len = ft_strlen(s);
-	while (++i <= str_len)
-		if (*(s + i) == c_char)
-			return ((char *)(s + i));
+	while (string[++i])
+		if (string[i] == (unsigned char)searchedChar)
+			return ((char *)&string[i]);
+	if (string[i] == (unsigned char)searchedChar)
+		return ((char *)&string[i]);
 	return (NULL);
 }

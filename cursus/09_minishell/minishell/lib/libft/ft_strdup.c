@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strdup.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
+/*   By: mfidimal <mfidimal@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/07 21:49:27 by as-rakot          #+#    #+#             */
-/*   Updated: 2024/08/18 13:00:50 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/04/12 13:51:23 by mfidimal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,17 +30,21 @@
 /*     duplicated.                                                            */
 /*                                                                            */
 /* ************************************************************************** */
-char	*ft_strdup(const char *s)
+
+char	*ft_strdup(const char *src)
 {
 	char	*str;
 	int		i;
 
+	i = 0;
+	while (src[i])
+		i++;
+	str = malloc(sizeof(char) * (i + 1));
+	if (!str)
+		return (NULL);
 	i = -1;
-	str = (char *)malloc(sizeof(char) * ft_strlen(s) + 1);
-	if (str == NULL)
-		return (str);
-	while (s[++i] != '\0')
-		str[i] = s[i];
+	while (src[++i])
+		str[i] = src[i];
 	str[i] = '\0';
 	return (str);
 }
