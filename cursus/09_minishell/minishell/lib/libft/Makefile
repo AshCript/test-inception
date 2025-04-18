@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+         #
+#    By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/02/25 09:31:37 by as-rakot          #+#    #+#              #
-#    Updated: 2024/08/18 13:04:51 by as-rakot         ###   ########.fr        #
+#    Updated: 2025/04/17 07:04:17 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -107,7 +107,7 @@ BONUS_OBJ	=	ft_lstnew.o \
 
 all: $(NAME)
 
-$(NAME): $(OBJ_FILES)
+$(NAME): $(OBJ_FILES) bonus
 	ar rcs $(NAME) $(OBJ_FILES)
 
 ft_isalpha.o: ft_isalpha.c
@@ -239,11 +239,11 @@ ft_lstiter.o: ft_lstiter.c
 ft_lstmap.o: ft_lstmap.c
 	gcc $(CFLAGS) -c ft_lstmap.c -o ft_lstmap.o
 
-bonus: $(OBJ_FILES) $(BONUS_OBJ)
-	ar rcs $(NAME) $(OBJ_FILES) $(BONUS_OBJ)
+bonus: $(BONUS_OBJ)
+	ar rcs $(NAME) $(BONUS_OBJ)
 
 clean:
-	rm -rf *.o
+	rm -rf $(OBJ_FILES) $(BONUS_OBJ)
 
 # Suppression de l'executable
 fclean: clean
