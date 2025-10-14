@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 09:53:40 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/14 10:53:44 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/14 12:16:01 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,7 @@ std::string	to_upper(std::string s)
 	i = -1;
 	len = s.length();
 	while (++i < len)
-		if (s[i] >= 'a' && s[i] <= 'z')
-			s[i] = s[i] - 32;
+		s[i] = std::toupper(s[i]);
 	return (s);
 }
 
@@ -31,11 +30,7 @@ std::string	stringify(char *argv[])
 	std::string	s;
 
 	while (*(++argv))
-	{
 		s.append(*argv);
-		if (*(argv + 1))
-			s.append(" ");
-	}
 	return (to_upper(s));
 }
 
