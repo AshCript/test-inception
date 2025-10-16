@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 19:23:32 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/16 07:09:55 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/16 14:39:10 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,8 @@
 
 PhoneBook::PhoneBook(void) :
 	_max_index(0),
-	_contact_size(0)
+	_contact_size(0),
+	_max_contact_size(8);
 {
 	return ;
 }
@@ -23,6 +24,11 @@ PhoneBook::PhoneBook(void) :
 Contact	PhoneBook::getContact(int index) const
 {
 	return (_contacts[index]);
+}
+
+void	PhoneBook::setContact(Contact &contact, int index)
+{
+	_contacts[index] = contact;
 }
 
 unsigned int	PhoneBook::getMaxIndex(void) const
@@ -52,7 +58,7 @@ int	PhoneBook::getMaxContactSize(void) const
 
 void	PhoneBook::addContact(Contact &contact)
 {
-	setContacts(contact, getMaxIndex());
+	setContact(contact, getMaxIndex());
 	if (getContactSize() < getMaxContactSize())
 		setContactSize(getContactSize() + 1);
 	setMaxIndex(++(getMaxIndex()) % 8);
@@ -64,7 +70,7 @@ void	PhoneBook::showAllContacts(void) const
 
 	i = -1;
 	while (++i < getContactSize())
-		getContact(i).showContacts(i);
+		getContact(i).shortShow(i);
 }
 
 void	PhoneBook::searchContact(int index) const
@@ -84,7 +90,7 @@ void	PhoneBook::searchContact(int index) const
 	}
 	else
 	{
-		//showAllContacts();
+		showAllContacts();
 		std::cout << "Enter contact index : ";
 		if(!std::getline(std::cin, input))
 		{
@@ -111,6 +117,6 @@ void	PhoneBook::searchContact(int index) const
 				<< getContactSize();
 			return ;
 		}
-		//getContact(index).show();
+		getContact(index).show();
 	}
 }
