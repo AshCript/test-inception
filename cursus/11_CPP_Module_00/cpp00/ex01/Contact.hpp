@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 11:47:12 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/16 14:27:46 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/17 23:08:02 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,8 @@ class Contact
 		std::string		_phone_number;
 		std::string		_darkest_secret;
 
-		void			displayString(std::string &s1, std::string &s2);
-		std::string		alignRight(std::string &s);
+		void			displayString(std::string s1, std::string s2) const;
+		std::string		alignRight(const std::string &s) const;
 	public:
 		Contact();
 		//~Contact();

@@ -6,13 +6,12 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 12:14:42 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/16 07:32:14 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/16 19:39:13 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <iostream>
 #include <string>
-//#include <limits>
 #include <cctype>
 #include "PhoneBook.hpp"
 #include "Contact.hpp"
@@ -97,141 +96,20 @@ bool safeGetline(std::string& input) {
     return true; // Indique que la lecture est un succès
 }
 
-// int addContact(PhoneBook& phoneBook) {
-//     Contact contact;
-//     std::string firstName, lastName, nickname, phoneNumber, darkestSecret;
-
-//     while(true) {
-//         std::cout << "Enter first name: ";
-//         if (!safeGetline(firstName)) return -2;
-//         firstName = trim(firstName);
-//         firstName = reduceMultipleSpacesToOne(firstName);
-//         if (!containsDigit(firstName) && isNotEmptyOrWhitespace(firstName)) {
-//             break; // Sortie de la boucle si l'entrée est valide
-//         } else {
-//             std::cout << "Invalid input: first name should not contain digits and cannot be empty." << std::endl;
-//         }
-//     }
-
-//     while(true) {
-//         std::cout << "Enter last name: ";
-//         if (!safeGetline(lastName)) return -2;
-//         lastName = trim(lastName);
-//         lastName = reduceMultipleSpacesToOne(lastName);
-//         if (!containsDigit(lastName) && isNotEmptyOrWhitespace(lastName)) {
-//             break;
-//         } else {
-//             std::cout << "Invalid input: last name should not contain digits and cannot be empty." << std::endl;
-//         }
-//     }
-
-//     std::cout << "Enter nickname: ";
-//     if (!safeGetline(nickname)) return -2;
-//     nickname = trim(nickname);
-//     nickname = reduceMultipleSpacesToOne(nickname);
-
-//     while(true) {
-//         std::cout << "Enter phone number: ";
-//         if (!safeGetline(phoneNumber)) return -2;
-//         phoneNumber = trim(phoneNumber);
-//         if (isNumeric(phoneNumber)) {
-//             break;
-//         } else {
-//             std::cout << "Invalid input: phone number should only contain digits." << std::endl;
-//         }
-//     }
-
-//     std::cout << "Enter darkest secret: ";
-//     if (!safeGetline(darkestSecret)) return -2;
-//     darkestSecret = trim(darkestSecret);
-//     darkestSecret = reduceMultipleSpacesToOne(darkestSecret);
-
-//     contact.setContact(firstName, lastName, nickname, phoneNumber, darkestSecret);
-//     phoneBook.addContact(contact);
-
-//     return 0;
-// }
-
-
-
-// int addContact(PhoneBook& phoneBook) {
-//     if (std::cin.eof())
-//         return -2;
-
-//     Contact contact;
-//     std::string firstName, lastName, nickname, phoneNumber, darkestSecret;
-
-//     // Saisie du prénom
-//     while(true) {
-//         std::cout << "Enter first name: ";
-//         std::getline(std::cin, firstName);
-//         firstName = trim(firstName);
-//         firstName = reduceMultipleSpacesToOne(firstName);
-//         if (isNotEmptyOrWhitespace(firstName)) {
-//             break; // Sortie de la boucle si l'entrée est valide
-//         } else {
-//             std::cout << "Invalid input: first name cannot be empty or only spaces." << std::endl;
-//         }
-//     }
-
-//     // Saisie du nom de famille
-//     while(true) {
-//         std::cout << "Enter last name: ";
-//         std::getline(std::cin, lastName);
-//         lastName = trim(lastName);
-//         lastName = reduceMultipleSpacesToOne(lastName);
-//         if (!containsDigit(lastName) && isNotEmptyOrWhitespace(lastName)) {
-//             break;
-//         } else {
-//             std::cout << "Invalid input: last name should not contain digits and cannot be empty." << std::endl;
-//         }
-//     }			
-
-//     // Saisie du surnom
-//     std::cout << "Enter nickname: ";
-//     std::getline(std::cin, nickname);
-//     nickname = trim(nickname);
-//     nickname = reduceMultipleSpacesToOne(nickname);
-
-//     // Saisie du numéro de téléphone
-//     while(true) {
-//         std::cout << "Enter phone number: ";
-//         std::getline(std::cin, phoneNumber);
-//         phoneNumber = trim(phoneNumber);
-//         if (isNumeric(phoneNumber)) {
-//             break;
-//         } else {
-//             std::cout << "Invalid input: phone number should only contain digits." << std::endl;
-//         }
-//     }
-
-//     // Saisie du secret le plus sombre
-//     std::cout << "Enter darkest secret: ";
-//     std::getline(std::cin, darkestSecret);
-//     darkestSecret = trim(darkestSecret);
-//     darkestSecret = reduceMultipleSpacesToOne(darkestSecret);
-
-//     // Ajout du contact
-//     contact.setContact(firstName, lastName, nickname, phoneNumber, darkestSecret);
-//     phoneBook.addContact(contact);
-
-//     return 0; // Indique une opération réussie
-// }
-
-
 int addContact(PhoneBook& phoneBook) {
-    if (std::cin.eof())
-        return -2;
+	Contact contact;
+    if (!std::cin and std::cin.eof())
+        return (0);
 
     Contact contact;
     std::string firstName, lastName, nickname, phoneNumber, darkestSecret;
 
     std::cout << "Enter first name: ";
     std::getline(std::cin, firstName);
-    if (std::cin.eof())
+    if (!std::cin and std::cin.eof())
     {
         std::cout << "\nCTRL+D was pressed. Exiting addContact.\n";
-        return -2;
+        return (0);
     }
     firstName = trim(firstName);
     firstName = reduceMultipleSpacesToOne(firstName);
@@ -302,144 +180,69 @@ int addContact(PhoneBook& phoneBook) {
     return 0;
 }
 
-void displayMenu() {
-    std::cout << "Enter command (ADD, SEARCH, EXIT): ";
+void show_and_ask_command(std::string &command) {
+    std::cout << "Available commands : " << std::endl;
+	std::cout << "ADD    : Add a Contact into your PhoneBook." <<  std::endl;
+	std::cout << "SEARCH : Search for a specific Contact." << std::endl;
+	std::cout << "EXIT : Quit the program." << std::endl;
+	std::getline(std::cin, command);
 }
 
-bool handleInputError() {
-    if (!std::cin) {
-        if (std::cin.eof()) {
-            std::cin.clear();
-            std::cout << "\nCTRL+D was pressed. Exiting the program.\n";
-            return true; // Indique la fin du programme
-        } else {
-            std::cin.clear();
-            std::cout << "An error occurred while reading your input. Please try again.\n";
-        }
-    }
-    return false; // Indique que le programme doit continuer
+bool	has_exited(void)
+{
+	if (!std::cin and std::cin.eof())
+	{
+		std::cout << "CTRL+D was pressed. Exiting the program..." << std::endl
+		std::cin.clear();
+		return (true);
+	}
+	return (false);
 }
 
-int main() {
-    PhoneBook phoneBook;
-    std::string command;
-
-    while (true) {
-        displayMenu();
-        std::getline(std::cin, command);
-
-        if (handleInputError()) {
-            break; // Sortie du programme si nécessaire
-        }
-
-        if (command == "ADD")
-        {
-            int result = addContact(phoneBook);
-            if (result == -2)
-            {
-                // Si CTRL+D a été pressé dans addContact, on réinitialise std::cin et on continue
-                std::cin.clear();
-                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-                return (0); // Continue la boucle sans quitter le programme
-            }
-        }
-        else if (command == "SEARCH") {
-            bool continueRunning = phoneBook.searchContact();
-            if (!continueRunning) {
-                return (0); // Arrête le programme si searchContact retourne false
-            }
-        }
-        else if (command == "EXIT") {
-            break;
-        }
-    }
-    return 0;
+bool	has_input_error(void)
+{
+	if (!std::cin and !std::cin.eof())
+	{
+		std::cout << "An error occurred while reading your input. Please try again.\n";
+		std::cin.clear();
+		return (true);
+	}
+	return (false);
 }
 
-/**
- * Point d'entrée principal du programme.
- * Permet à l'utilisateur d'ajouter des contacts, de rechercher des contacts et de quitter l'application.
- *
- * @return EXIT_SUCCESS (0) pour indiquer une exécution réussie.
- */
-// int main()
-// {
-// 	PhoneBook phoneBook;
-// 	std::string command;
-// 	while (true)
-// 	{
-//         std::cout << "Enter command (ADD, SEARCH, EXIT): ";
-//         std::getline(std::cin, command);
+int	main(void)
+{
+	PhoneBook	phoneBook;
+	std::string	command;
 
-//         // Si std::getline échoue à cause de EOF ou d'autres erreurs, réinitialiser std::cin et continuer
-//         if (!std::cin) {
-//             if (std::cin.eof())//<---
-//             {
-//                 // Réinitialiser std::cin pour enlever l'état de fail/EOF
-//                 std::cin.clear();
-//                 std::cout << "\nCTRL+D was pressed. Exiting the program.\n";
-//                 break; // Ou continue selon le comportement souhaité
-//             } else {
-//                 std::cin.clear();
-//                 std::cout << "An error occurred while reading your input. Please try again.\n";
-//                 continue;
-//             }
-//         }
-// 		if (command == "ADD")
-// 		{
-// 			if (std::cin.eof())
-// 				return 0;
-// 			Contact contact;
-// 			std::string firstName, lastName, nickname, phoneNumber, darkestSecret;
-// 			std::cout << "Enter first name: ";
-// 			std::getline(std::cin, firstName);
-//             firstName = trim(firstName);
-//             firstName = reduceMultipleSpacesToOne(firstName);
-
-// 			std::cout << "Enter last name: ";
-// 			std::getline(std::cin, lastName);
-//             lastName = trim(lastName);
-//             lastName = reduceMultipleSpacesToOne(lastName);
-
-// 			if (containsDigit(lastName)) {
-//                 std::cout << "Invalid input: first name should not contain digits." << std::endl;
-//                 continue; // Revenir au début de la boucle
-//             }			
-// 			std::cout << "Enter nickname: ";
-// 			std::getline(std::cin, nickname);
-//             nickname = trim(nickname);
-
-// 			std::cout << "Enter phone number: ";
-// 			std::getline(std::cin, phoneNumber);
-//             phoneNumber = trim(phoneNumber);
-
-//             if (!isNumeric(phoneNumber)) {
-//                 std::cout << "Invalid input: phone number should only contain digits." << std::endl;
-//                 continue; // Revenir au début de la boucle
-//             }
-// 			std::cout << "Enter darkest secret: ";
-// 			std::getline(std::cin, darkestSecret);
-//             darkestSecret = trim(darkestSecret);
-
-// 			if (isNotEmptyOrWhitespace(firstName) && isNotEmptyOrWhitespace(lastName) && 
-//                 isNotEmptyOrWhitespace(nickname) && isNotEmptyOrWhitespace(phoneNumber) && 
-//                 isNotEmptyOrWhitespace(darkestSecret))
-//             {
-//                 contact.setContact(firstName, lastName, nickname, phoneNumber, darkestSecret);
-//                 phoneBook.addContact(contact);
-//             }
-//             else
-//             {
-//                 std::cout << "All fields must be filled and cannot contain only spaces." << std::endl;
-//                 continue; // Revenir au début de la boucle pour permettre à l'utilisateur de réessayer
-//             }
-// 		}
-// 		else if (command == "SEARCH")
-// 			phoneBook.searchContact();
-// 		else if (command == "EXIT")
-// 			break;
-// 	}
-// 	return 0;
-// }
-
-
+	while (true)
+	{
+		show_and_ask_command(command);
+		if (has_exited())
+			break ;
+		else if (has_input_error())
+			continue ;
+		//if (command == "ADD")
+		//{
+		//	if (!addContact(phoneBook))
+		//	{
+		//		std::cin.clear();
+		//		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+		//		continue ;
+		//	}
+		//}
+		//else if (command == "SEARCH")
+		//{
+		//	bool continueRunning = phoneBook.searchContact();
+		//	if (!continueRunning)
+		//	{
+		//		return (0); // Arrête le programme si searchContact retourne false
+		//	}
+		//}
+		//else if (command == "EXIT")
+		//{
+		//	break;
+		//}
+	}
+	return (0);
+}
