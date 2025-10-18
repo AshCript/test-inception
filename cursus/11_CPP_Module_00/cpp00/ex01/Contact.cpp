@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 07:20:21 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/17 23:09:48 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/18 17:11:41 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@ Contact::Contact(void) :
 	_nickname(""),
 	_darkest_secret("")
 {
+	return ;
 }
 
 std::string   Contact::getFirstName(void) const
