@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 11:43:12 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/16 14:39:41 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/18 17:15:16 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ class PhoneBook
 		void			setMaxIndex(int max_index);
 		unsigned int	getContactSize(void) const;
 		void			setContactSize(int contact_size);
-		int				getMaxContactSize(void) const;
+		unsigned int	getMaxContactSize(void) const;
 		void			addContact(Contact &contact);
 		void			showAllContacts(void) const;
 		void			searchContact(int index) const;
