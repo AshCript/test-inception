@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 07:20:21 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/18 17:11:41 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/18 19:39:49 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ void          Contact::setDarkestSecret(std::string &darkest_secret)
 
 void	Contact::displayString(std::string s1, std::string s2) const
 {
-	std::cout << s1 << s2 << '\n' << std::flush;
+	std::cout << s1 << s2;
 }
 
 std::string Contact::alignRight(const std::string &str) const
@@ -101,7 +101,7 @@ void	Contact::shortShow(int index) const
 	std::string			index_str;
 	std::stringstream	ss;
 
-	ss << index;
+	ss << index + 1;
 	index_str = ss.str();
 	Contact::displayString("|", alignRight(index_str));
 	Contact::displayString("|", alignRight(getFirstName()));
@@ -112,9 +112,10 @@ void	Contact::shortShow(int index) const
 
 void	Contact::show() const
 {
-	Contact::displayString("First Name     : ", getFirstName());
-	Contact::displayString("Last Name      : ", getLastName());
-	Contact::displayString("Nickname       : ", getNickname());
-	Contact::displayString("Phone Number   : ", getPhoneNumber());
-	Contact::displayString("Darkest Secret :", getDarkestSecret());
+	Contact::displayString("\nFirst Name     : ", getFirstName());
+	Contact::displayString("\nLast Name      : ", getLastName());
+	Contact::displayString("\nNickname       : ", getNickname());
+	Contact::displayString("\nPhone Number   : ", getPhoneNumber());
+	Contact::displayString("\nDarkest Secret : ", getDarkestSecret());
+	std::cout << "\n" << std::endl;
 }
