@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 11:47:12 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/17 23:08:02 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/19 11:26:02 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,6 @@ class Contact
 		std::string		alignRight(const std::string &s) const;
 	public:
 		Contact();
-		//~Contact();
 
 		std::string		getFirstName(void) const;
 		void			setFirstName(std::string &first_name);
