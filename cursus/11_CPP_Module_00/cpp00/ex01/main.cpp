@@ -6,183 +6,167 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 12:14:42 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/18 17:33:55 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/19 11:32:32 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <iostream>
 #include <string>
-#include <cctype>
+#include <limits>
 #include "PhoneBook.hpp"
 #include "Contact.hpp"
 
-// Fonction pour vérifier si une chaîne contient des chiffres
-//bool containsDigit(const std::string& s) {
-	//for (std::string::size_type i = 0; i < s.length(); i++) {
-		//if (std::isdigit(s[i])) {
-		//	return true;
-		//}
-	//}
-	//return false;
-//}
+bool containsDigit(const std::string& s)
+{
+	for (int i = 0; i < (int)s.length(); i++)
+		if (std::isdigit(s[i]))
+			return true;
+	return false;
+}
 
-// Fonction pour vérifier si une chaîne est numérique
-//bool isNumeric(const std::string& s) {
-//for (std::string::size_type i = 0; i < s.length(); i++) {
-//	if (!std::isdigit(s[i]) && s[i] != '-' && s[i] != ' ') {
-//	return false;
-//	}
-//	}
-//	return true;
-//	}
+bool isNumeric(const std::string &s)
+{
+	for (std::string::size_type i = 0; i < s.length(); i++)
+	{
+		if (!std::isdigit(s[i]) && s[i] != '-' && s[i] != ' ')
+		{
+			return false;
+		}
+	}
+	return true;
+}
 
-// Supprime les espaces au début et à la fin d'une chaîne
-// std::string trim(const std::string& str) {
-// size_t first = str.find_first_not_of(' ');
-// if (first == std::string::npos)
-// return ""; // La chaîne ne contient que des espaces
-// size_t last = str.find_last_not_of(' ');
-// return str.substr(first, (last - first + 1));
-// }
-//
-// bool isNotEmptyOrWhitespace(const std::string& str) {
-// if (str.empty()) return false;
-// size_t compteEspaces = 0;
-// for (size_t i = 0; i < str.length(); ++i) {
-// if (isspace(static_cast<unsigned char>(str[i]))) compteEspaces++;
-// }
-// return compteEspaces != str.length();
-// }
-//
-// std::string reduceMultipleSpacesToOne(const std::string& input) {
-// std::string output;
-// bool lastWasSpace = false;
-// for (size_t i = 0; i < input.length(); ++i) {
-// if (std::isspace(static_cast<unsigned char>(input[i]))) {
-// if (!lastWasSpace) {
-                // Si c'est le premier espace après des caractères non-espaces, l'ajouter
-				// output.push_back(' ');
-				// lastWasSpace = true;
-				// }
-            // Sinon, ignorer les espaces supplémentaires
-			// } else {
-            // Si ce n'est pas un espace, l'ajouter à la sortie
-			// output.push_back(input[i]);
-			// lastWasSpace = false;
-			// }
-			// }
-			// return output;
-			// }
+std::string trim(const std::string &str)
+{
+	size_t first = str.find_first_not_of(' ');
+	size_t last = str.find_last_not_of(' ');
+	return str.substr(first, (last - first + 1));
+}
 
-// Définition de la fonction pour lire une ligne de manière sécurisée
-// bool safeGetline(std::string& input) {
-// std::getline(std::cin, input);
-// if (!std::cin) {
-// if (std::cin.eof()) {
-            // Si CTRL+D est détecté, réinitialiser std::cin et sortir de addContact
-			// std::cin.clear();
-			// std::cout << "\nCTRL+D was pressed. Exiting addContact.\n";
-			// return false; // Indique l'échec de la lecture
-			// } else {
-			// std::cin.clear();
-			// std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-			// }
-			// }
-			// return true; // Indique que la lecture est un succès
-			// }
+bool	isNotEmptyOrWhitespace(const std::string& str)
+{
+	if (str.empty()) return false;
+	size_t compteEspaces = 0;
+	for (size_t i = 0; i < str.length(); ++i)
+	{
+		if (isspace(static_cast<unsigned char>(str[i])))
+			compteEspaces++;
+	}
+	return compteEspaces != str.length();
+}
 
-//int addContact(PhoneBook& phoneBook) {
-//Contact contact;
-//if (!std::cin and std::cin.eof())
-//return (0);
-//Contact contact;
-//std::string firstName, lastName, nickname, phoneNumber, darkestSecret;
-//std::cout << "Enter first name: ";
-//std::getline(std::cin, firstName);
-//if (!std::cin and std::cin.eof())
-//{
-//std::cout << "\nCTRL+D was pressed. Exiting addContact.\n";
-//return (0);
-//}
-//firstName = trim(firstName);
-//firstName = reduceMultipleSpacesToOne(firstName);
-//if (std::cin.eof())
-//{
-//std::cout << "\nCTRL+D was pressed. Exiting addContact.\n";
-//return -2;
-//}
-//std::cout << "Enter last name: ";
-//std::getline(std::cin, lastName);
-//if (std::cin.eof())
-//{
-//std::cout << "\nCTRL+D was pressed. Exiting addContact.\n";
-//return -2;
-//}
-//lastName = trim(lastName);
-//lastName = reduceMultipleSpacesToOne(lastName);
-//if (containsDigit(lastName)) {
-//std::cout << "Invalid input: first name should not contain digits." << std::endl;
-//return -1; // Revenir au début de la boucle
-//}
-//std::cout << "Enter nickname: ";
-//std::getline(std::cin, nickname);
-//if (std::cin.eof())
-//{
-//std::cout << "\nCTRL+D was pressed. Exiting addContact.\n";
-//return -2;
-//}
-//nickname = trim(nickname);
-//std::cout << "Enter phone number: ";
-//std::getline(std::cin, phoneNumber);
-//if (std::cin.eof())
-//{
-//std::cout << "\nCTRL+D was pressed. Exiting addContact.\n";
-//return -2;
-//}
-//phoneNumber = trim(phoneNumber);
-//if (!isNumeric(phoneNumber)) {
-//std::cout << "Invalid input: phone number should only contain digits." << std::endl;
-//return -1; // Revenir au début de la boucle
-//}
-//std::cout << "Enter darkest secret: ";
-//std::getline(std::cin, darkestSecret);
-//if (std::cin.eof())
-//{
-//std::cout << "\nCTRL+D was pressed. Exiting addContact.\n";
-//return -2;
-//}
-//darkestSecret = trim(darkestSecret);
-//if (isNotEmptyOrWhitespace(firstName) && isNotEmptyOrWhitespace(lastName) && 
-//isNotEmptyOrWhitespace(nickname) && isNotEmptyOrWhitespace(phoneNumber) && 
-//isNotEmptyOrWhitespace(darkestSecret))
-//{
-//contact.setContact(firstName, lastName, nickname, phoneNumber, darkestSecret);
-//phoneBook.addContact(contact);
-//}
-//else
-//{
-//std::cout << "All fields must be filled and cannot contain only spaces." << std::endl;
-//return -1; // Revenir au début de la boucle pour permettre à l'utilisateur de réessayer
-//}
-//return 0;
-//}
+std::string	reduceMultipleSpacesToOne(const std::string& input)
+{
+	std::string output;
+	bool lastWasSpace = false;
+	for (size_t i = 0; i < input.length(); ++i)
+	{
+		if (std::isspace(static_cast<unsigned char>(input[i])))
+		{
+			if (!lastWasSpace)
+			{
+				output.push_back(' ');
+				lastWasSpace = true;
+			}
+		}
+		else
+		{
+			output.push_back(input[i]);
+			lastWasSpace = false;
+		}
+	}
+	return output;
+}
+
+bool	insert_string(
+	std::string &variable,
+	std::string message,
+	bool check_digits = false,
+	bool reduce_multiple_spaces = true
+)
+{
+	std::cout << message;
+	std::getline(std::cin, variable);
+	if (std::cin.eof())
+		return (false);
+	variable = trim(variable);
+	if (reduce_multiple_spaces)
+		variable = reduceMultipleSpacesToOne(variable);
+	if (check_digits and containsDigit(variable))
+	{
+		std::cout << "\nERROR! This field should not contain digits.\n" << std::endl;
+		return (false);
+	}
+	return (true);
+}
+
+void add_contact(PhoneBook& phoneBook)
+{
+	Contact		contact;
+	std::string	names[2];
+	std::string	nickname;
+	std::string	phone_number;
+	std::string	darkest_secret;
+
+	if (!insert_string(names[0], "Enter first name : ", true))
+		return ;
+	if (!insert_string(names[1], "Enter last name : ", true))
+		return ;
+	if (!insert_string(nickname, "Enter nickname : "))
+		return ;
+	std::cout << "Enter phone number: ";
+	std::getline(std::cin, phone_number);
+	if (std::cin.eof())
+		return ;
+	phone_number = trim(phone_number);
+	if (!isNumeric(phone_number)) {
+		std::cout << "\nERROR! This field should only contain digits.\n" << std::endl;
+		return ;
+	}
+	if (!insert_string(darkest_secret, "Enter darkest secret : ", false, false))
+		return ;
+	if (
+			isNotEmptyOrWhitespace(names[0]) and
+			isNotEmptyOrWhitespace(names[1]) and
+			isNotEmptyOrWhitespace(nickname) and
+			isNotEmptyOrWhitespace(phone_number) and
+			isNotEmptyOrWhitespace(darkest_secret))
+	{
+		contact.setFirstName(names[0]);
+		contact.setLastName(names[1]);
+		contact.setNickname(nickname);
+		contact.setPhoneNumber(phone_number);
+		contact.setDarkestSecret(darkest_secret);
+		phoneBook.addContact(contact);
+	}
+	else
+		std::cout << "All fields must be filled and cannot contain only spaces." << std::endl;
+}
 
 void show_and_ask_command(std::string &command) {
+	std::cout << "\n-----------------------------------------" << std::endl;
     std::cout << "Available commands : " << std::endl;
 	std::cout << "ADD    : Add a Contact into your PhoneBook." <<  std::endl;
 	std::cout << "SEARCH : Search for a specific Contact." << std::endl;
-	std::cout << "EXIT : Quit the program." << std::endl;
-	std::getline(std::cin, command);
+	std::cout << "EXIT : Quit the program.\n" << std::endl;
+	std::cout << ">>> ";
+	if (!std::getline(std::cin, command))
+	{
+		std::cin.clear();
+		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+	}
 }
 
 bool	has_exited(void)
 {
-	if (!std::cin and std::cin.eof())
+	if (std::cin.eof())
 	{
-		std::cout << "CTRL+D was pressed. Exiting the program..." << std::endl;
+		std::cout << "\n\nCTRL+D was pressed. Exiting the program...\n" << std::endl;
 		std::cin.clear();
 		return (true);
 	}
+	if (!std::cin)
+		std::cin.clear();
 	return (false);
 }
 
@@ -199,37 +183,22 @@ bool	has_input_error(void)
 
 int	main(void)
 {
-	PhoneBook	phoneBook;
+	PhoneBook	phone_book;
 	std::string	command;
 
 	while (true)
 	{
-		show_and_ask_command(command);
 		if (has_exited())
 			break ;
-		else if (has_input_error())
+		show_and_ask_command(command);
+		if (has_input_error())
 			continue ;
-		//if (command == "ADD")
-		//{
-		//	if (!addContact(phoneBook))
-		//	{
-		//		std::cin.clear();
-		//		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-		//		continue ;
-		//	}
-		//}
-		//else if (command == "SEARCH")
-		//{
-		//	bool continueRunning = phoneBook.searchContact();
-		//	if (!continueRunning)
-		//	{
-		//		return (0); // Arrête le programme si searchContact retourne false
-		//	}
-		//}
-		//else if (command == "EXIT")
-		//{
-		//	break;
-		//}
+		if (command == "ADD")
+			add_contact(phone_book);
+		else if (command == "SEARCH")
+			phone_book.searchContact();
+		else if (command == "EXIT")
+			break ;
 	}
 	return (0);
 }
