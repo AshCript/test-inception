@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 12:14:42 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/19 11:32:32 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/20 15:55:27 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,71 +16,95 @@
 #include "PhoneBook.hpp"
 #include "Contact.hpp"
 
-bool containsDigit(const std::string& s)
+bool	has_digit(const std::string& s)
 {
-	for (int i = 0; i < (int)s.length(); i++)
+	int	i;
+
+	i = -1;
+	while (++i < (int)s.length())
 		if (std::isdigit(s[i]))
-			return true;
-	return false;
+			return (true);
+	return (false);
 }
 
-bool isNumeric(const std::string &s)
+bool is_phone_number_char(const std::string &s)
 {
-	for (std::string::size_type i = 0; i < s.length(); i++)
-	{
-		if (!std::isdigit(s[i]) && s[i] != '-' && s[i] != ' ')
-		{
-			return false;
-		}
-	}
-	return true;
+	int	i;
+
+	i = -1;
+	while (++i < (int)s.length())
+		if (!std::isdigit(s[i]) and s[i] != '-' and s[i] != ' ')
+			return (false);
+	return (true);
 }
 
 std::string trim(const std::string &str)
 {
-	size_t first = str.find_first_not_of(' ');
-	size_t last = str.find_last_not_of(' ');
-	return str.substr(first, (last - first + 1));
-}
+	size_t	first;
+	size_t	last;
+	int		i;
+	bool	is_spaces;
 
-bool	isNotEmptyOrWhitespace(const std::string& str)
-{
-	if (str.empty()) return false;
-	size_t compteEspaces = 0;
-	for (size_t i = 0; i < str.length(); ++i)
+	i = -1;
+	is_spaces = true;
+	while (++i < (int)str.length())
 	{
-		if (isspace(static_cast<unsigned char>(str[i])))
-			compteEspaces++;
-	}
-	return compteEspaces != str.length();
-}
-
-std::string	reduceMultipleSpacesToOne(const std::string& input)
-{
-	std::string output;
-	bool lastWasSpace = false;
-	for (size_t i = 0; i < input.length(); ++i)
-	{
-		if (std::isspace(static_cast<unsigned char>(input[i])))
+		if (str[i] != ' ')
 		{
-			if (!lastWasSpace)
+			is_spaces = false;
+			break ;
+		}
+	}
+	if (is_spaces)
+		return ("");
+	first = str.find_first_not_of(' ');
+	last = str.find_last_not_of(' ');
+	return (str.substr(first, (last - first + 1)));
+}
+
+bool	is_spaces(const std::string &str)
+{
+	int	nb_spaces;
+	int	i;
+
+	nb_spaces = 0;
+	i = -1;
+	while (++i < (int)str.length())
+		if (str[i] == ' ' or str[i] == '\t')
+			nb_spaces++;
+	return (nb_spaces == (int)str.length());
+}
+
+std::string	reduce_spaces(const std::string &input)
+{
+	std::string	output;
+	bool		is_prev_space;
+	int			i;
+
+	is_prev_space = false;
+	i = -1;
+	while (++i < (int)input.length())
+	{
+		if (input[i] == ' ' or input[i] == '\t')
+		{
+			if (!is_prev_space)
 			{
 				output.push_back(' ');
-				lastWasSpace = true;
+				is_prev_space = true;
 			}
 		}
 		else
 		{
 			output.push_back(input[i]);
-			lastWasSpace = false;
+			is_prev_space = false;
 		}
 	}
-	return output;
+	return (output);
 }
 
 bool	insert_string(
 	std::string &variable,
-	std::string message,
+	const std::string &message,
 	bool check_digits = false,
 	bool reduce_multiple_spaces = true
 )
@@ -91,56 +115,56 @@ bool	insert_string(
 		return (false);
 	variable = trim(variable);
 	if (reduce_multiple_spaces)
-		variable = reduceMultipleSpacesToOne(variable);
-	if (check_digits and containsDigit(variable))
+		variable = reduce_spaces(variable);
+	if (check_digits and has_digit(variable))
 	{
-		std::cout << "\nERROR! This field should not contain digits.\n" << std::endl;
+		std::cout << "\nERROR! This field can't have digits.\n" << std::endl;
+		return (false);
+	}
+	if (variable.empty() or is_spaces(variable))
+	{
+		std::cout << "\nERROR! All fields must be filled. "
+				<< "Spaces or Tabs only are not allowed." << std::endl;
 		return (false);
 	}
 	return (true);
 }
 
-void add_contact(PhoneBook& phoneBook)
+void	insert_contact_info(PhoneBook &phoneBook, std::string infos[])
 {
-	Contact		contact;
-	std::string	names[2];
-	std::string	nickname;
-	std::string	phone_number;
-	std::string	darkest_secret;
+	Contact contact;
 
-	if (!insert_string(names[0], "Enter first name : ", true))
+	contact.setFirstName(infos[0]);
+	contact.setLastName(infos[1]);
+	contact.setNickname(infos[2]);
+	contact.setPhoneNumber(infos[3]);
+	contact.setDarkestSecret(infos[4]);
+	phoneBook.addContact(contact);
+	std::cout << "\nCONTACT ADDED SUCCESSFULLY!" << std::endl;
+}	
+
+void add_contact(PhoneBook &phoneBook)
+{
+	std::string	infos[5];
+
+	if (!insert_string(infos[0], "Enter first name : ", true))
 		return ;
-	if (!insert_string(names[1], "Enter last name : ", true))
+	if (!insert_string(infos[1], "Enter last name : ", true))
 		return ;
-	if (!insert_string(nickname, "Enter nickname : "))
+	if (!insert_string(infos[2], "Enter nickname : "))
 		return ;
 	std::cout << "Enter phone number: ";
-	std::getline(std::cin, phone_number);
+	std::getline(std::cin, infos[3]);
 	if (std::cin.eof())
 		return ;
-	phone_number = trim(phone_number);
-	if (!isNumeric(phone_number)) {
-		std::cout << "\nERROR! This field should only contain digits.\n" << std::endl;
+	infos[3] = trim(infos[3]);
+	if (!is_phone_number_char(infos[3])) {
+		std::cout << "\nERROR! This field accept digits only.\n" << std::endl;
 		return ;
 	}
-	if (!insert_string(darkest_secret, "Enter darkest secret : ", false, false))
+	if (!insert_string(infos[4], "Enter darkest secret : ", false, false))
 		return ;
-	if (
-			isNotEmptyOrWhitespace(names[0]) and
-			isNotEmptyOrWhitespace(names[1]) and
-			isNotEmptyOrWhitespace(nickname) and
-			isNotEmptyOrWhitespace(phone_number) and
-			isNotEmptyOrWhitespace(darkest_secret))
-	{
-		contact.setFirstName(names[0]);
-		contact.setLastName(names[1]);
-		contact.setNickname(nickname);
-		contact.setPhoneNumber(phone_number);
-		contact.setDarkestSecret(darkest_secret);
-		phoneBook.addContact(contact);
-	}
-	else
-		std::cout << "All fields must be filled and cannot contain only spaces." << std::endl;
+	insert_contact_info(phoneBook, infos);
 }
 
 void show_and_ask_command(std::string &command) {
