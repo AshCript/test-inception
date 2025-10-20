@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 19:23:32 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/18 21:16:50 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/20 12:16:28 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,10 +59,10 @@ unsigned int	PhoneBook::getMaxContactSize(void) const
 
 void	PhoneBook::addContact(Contact &contact)
 {
-	setContact(contact, getMaxIndex());
-	if (getContactSize() < getMaxContactSize())
-		setContactSize(getContactSize() + 1);
-	setMaxIndex((getMaxIndex() + 1) % 8);
+	PhoneBook::setContact(contact, PhoneBook::getMaxIndex());
+	if (PhoneBook::getContactSize() < PhoneBook::getMaxContactSize())
+		PhoneBook::setContactSize(PhoneBook::getContactSize() + 1);
+	PhoneBook::setMaxIndex((PhoneBook::getMaxIndex() + 1) % 8);
 }
 
 void	PhoneBook::showAllContacts(void) const
@@ -70,8 +70,8 @@ void	PhoneBook::showAllContacts(void) const
 	int	i;
 
 	i = -1;
-	while (++i < (int)getContactSize())
-		getContact(i).shortShow(i);
+	while (++i < (int)PhoneBook::getContactSize())
+		PhoneBook::getContact(i).shortShow(i);
 }
 
 void	PhoneBook::searchContact(void) const
@@ -81,7 +81,7 @@ void	PhoneBook::searchContact(void) const
 	int				index;
 
 	i = -1;
-	if (!getContactSize())
+	if (!PhoneBook::getContactSize())
 	{
 		std::cout << "\nNo contact yet! Add some contacts first by using ADD command.\n"
 			<< std::endl;
@@ -89,7 +89,7 @@ void	PhoneBook::searchContact(void) const
 	}
 	else
 	{
-		showAllContacts();
+		PhoneBook::showAllContacts();
 		std::cout << "Enter contact index : ";
 		if(!std::getline(std::cin, input))
 			return ;
@@ -103,12 +103,12 @@ void	PhoneBook::searchContact(void) const
 		}
 		index = std::atoi(input.c_str()) - 1;
 		if (input.empty() or index < 0
-				or index > ((int)getContactSize() - 1))
+				or index > ((int)PhoneBook::getContactSize() - 1))
 		{
 			std::cout << "\nIndex value should be between 1 and "
-				<< getContactSize() << std::endl;
+				<< PhoneBook::getContactSize() << std::endl;
 			return ;
 		}
-		getContact(index).show();
+		PhoneBook::getContact(index).show();
 	}
 }
