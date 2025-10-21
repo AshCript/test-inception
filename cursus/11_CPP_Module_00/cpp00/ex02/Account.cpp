@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/19 13:48:03 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/19 18:44:50 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/21 10:55:51 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -131,5 +131,16 @@ void	Account::displayStatus(void) const
 
 void	Account::_displayTimestamp(void)
 {
-	// ...
+	std::time_t	current;
+	std::tm*	local;
+
+	current = std::time(0);
+	local = std::localtime(&current);
+	std::cout << "[" << local->tm_year + 1900;
+	if (local->tm_mon + 1 < 10)
+		std::cout << "0";
+	std::cout << local->tm_mon + 1;
+	if (local->tm_mday < 10)
+		std::cout << "0";
+	std::cout << "] ";
 }
