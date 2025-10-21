@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 12:14:42 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/20 15:55:27 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/21 15:26:12 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 #include <limits>
 #include "PhoneBook.hpp"
 #include "Contact.hpp"
+#include "utils.hpp"
 
 bool	has_digit(const std::string& s)
 {
@@ -38,7 +39,7 @@ bool is_phone_number_char(const std::string &s)
 	return (true);
 }
 
-std::string trim(const std::string &str)
+/*std::string trim(const std::string &str)
 {
 	size_t	first;
 	size_t	last;
@@ -60,7 +61,7 @@ std::string trim(const std::string &str)
 	first = str.find_first_not_of(' ');
 	last = str.find_last_not_of(' ');
 	return (str.substr(first, (last - first + 1)));
-}
+}*/
 
 bool	is_spaces(const std::string &str)
 {
@@ -75,7 +76,7 @@ bool	is_spaces(const std::string &str)
 	return (nb_spaces == (int)str.length());
 }
 
-std::string	reduce_spaces(const std::string &input)
+/*std::string	reduce_spaces(const std::string &input)
 {
 	std::string	output;
 	bool		is_prev_space;
@@ -100,7 +101,7 @@ std::string	reduce_spaces(const std::string &input)
 		}
 	}
 	return (output);
-}
+}*/
 
 bool	insert_string(
 	std::string &variable,
