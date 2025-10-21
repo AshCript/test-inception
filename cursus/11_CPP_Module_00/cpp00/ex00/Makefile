@@ -6,7 +6,7 @@
 #    By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/05/16 11:28:36 by as-rakot          #+#    #+#              #
-#    Updated: 2025/10/14 11:08:50 by as-rakot         ###   ########.fr        #
+#    Updated: 2025/10/21 14:36:36 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,14 +22,13 @@ all: $(NAME)
 $(NAME): $(OBJ)
 	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
 
-%.cpp.o: %.cpp
-	$(CC) $(CFLAGS) -c $< -o $@
+megaphone.cpp.o: megaphone.cpp
+	$(CC) $(CFLAGS) -c megaphone.cpp -o megaphone.cpp.o
 
 clean:
 	rm -rf $(OBJ)
 
-fclean:
-	rm -rf $(OBJ)
+fclean: clean
 	rm -rf $(NAME)
 
 re: fclean all
