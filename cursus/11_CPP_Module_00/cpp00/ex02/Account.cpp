@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/19 13:48:03 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/21 10:55:51 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/21 14:02:12 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,11 @@ Account::Account(int initial_deposit):
 {
 	_nbAccounts++;
 	_totalAmount += initial_deposit;
+	Account::_displayTimestamp();
+	std::cout
+		<< "index:" << _accountIndex
+		<< ";amount:" << _amount
+		<< ";created" << std::endl;
 }
 
 Account::~Account(void)
@@ -44,29 +49,34 @@ Account::~Account(void)
 	_totalAmount -= _amount;
 	_totalNbDeposits -= _nbDeposits;
 	_totalNbWithdrawals -= _nbWithdrawals;
+	Account::_displayTimestamp();
+	std::cout
+		<< "index:" << _accountIndex
+		<< ";amount:" << _amount
+		<< ";closed" << std::endl;
 }
 
-/*static*/ int	Account::getNbAccounts(void)
+int	Account::getNbAccounts(void)
 {
 	return (_nbAccounts);
 }
 
-/*static*/ int	Account::getTotalAmount(void)
+int	Account::getTotalAmount(void)
 {
 	return (_totalAmount);
 }
 
-/*static*/ int	Account::getNbDeposits(void)
+int	Account::getNbDeposits(void)
 {
 	return (_totalNbDeposits);
 }
 
-/*static*/ int	Account::getNbWithdrawals(void)
+int	Account::getNbWithdrawals(void)
 {
 	return (_totalNbWithdrawals);
 }
 
-/*static*/ void	Account::displayAccountsInfos(void)
+void	Account::displayAccountsInfos(void)
 {
 	Account::_displayTimestamp();
 	std::cout
@@ -85,6 +95,7 @@ void	Account::makeDeposit(int deposit)
 	prev_amount = _amount;
 	_amount += deposit;
 	_totalAmount += deposit;
+	Account::_displayTimestamp();
 	std::cout
 		<< "index:" << _accountIndex
 		<< ";p_amount:" << prev_amount
@@ -98,6 +109,7 @@ bool	Account::makeWithdrawal(int withdrawal)
 	int	prev_amount;
 
 	prev_amount = _amount;
+	Account::_displayTimestamp();
 	std::cout << "index:" << _accountIndex
 		<< ";p_amount:" << prev_amount;
 	if (_amount < withdrawal)
@@ -109,6 +121,7 @@ bool	Account::makeWithdrawal(int withdrawal)
 	_totalNbWithdrawals++;
 	_amount -= withdrawal;
 	_totalAmount -= withdrawal;
+	Account::_displayTimestamp();
 	std::cout
 		<< ";withdrawal:" << withdrawal
 		<< ";amount:" << _amount
@@ -123,6 +136,7 @@ int		Account::checkAmount(void) const
 
 void	Account::displayStatus(void) const
 {
+	Account::_displayTimestamp();
 	std::cout << "index:" << _accountIndex
 		<< ";amount:" << _amount
 		<< ";deposits:" << _nbDeposits
@@ -142,5 +156,15 @@ void	Account::_displayTimestamp(void)
 	std::cout << local->tm_mon + 1;
 	if (local->tm_mday < 10)
 		std::cout << "0";
+	std::cout << local->tm_mday << "_";
+	if (local->tm_hour < 10)
+		std::cout << "0";
+	std::cout << local->tm_hour;
+	if (local->tm_min < 10)
+		std::cout << "0";
+	std::cout << local->tm_min;
+	if (local->tm_sec < 10)
+		std::cout << "0";
+	std::cout << local->tm_sec;
 	std::cout << "] ";
 }
