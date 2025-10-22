@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 07:20:21 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/18 19:39:49 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/22 14:54:34 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,5 +117,5 @@ void	Contact::show() const
 	Contact::displayString("\nNickname       : ", getNickname());
 	Contact::displayString("\nPhone Number   : ", getPhoneNumber());
 	Contact::displayString("\nDarkest Secret : ", getDarkestSecret());
-	std::cout << "\n" << std::endl;
+	std::cout << std::endl;
 }
