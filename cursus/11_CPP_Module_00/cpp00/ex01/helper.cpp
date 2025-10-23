@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 14:52:06 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/22 15:53:05 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/23 11:11:54 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,8 +65,6 @@ std::string	trim(const std::string &str)
 	return (str.substr(first, (last - first + 1)));
 }
 
-// isprint(char); mcheck hoe printable ve ilay charactere.
-
 bool	insert_string(
 	std::string &variable,
 	const std::string &message,
@@ -90,6 +88,21 @@ bool	insert_string(
 	{
 		std::cout << "\nERROR! This fild must be filled. "
 				<< "Spaces or Tabs only are not allowed.\n" << std::endl;
+		return (false);
+	}
+	return (true);
+}
+
+bool	insert_num_phone(std::string &variable, const std::string &message)
+{
+	std::cout << message;
+	std::getline(std::cin, variable);
+	if (std::cin.eof())
+		return (false);
+	if (variable.empty() or !is_phone_number_char(variable))
+	{
+		if (std::cin)
+			std::cout << "\nERROR! This field accept digits only.\n" << std::endl;
 		return (false);
 	}
 	return (true);

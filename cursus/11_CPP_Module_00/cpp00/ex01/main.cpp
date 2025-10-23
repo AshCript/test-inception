@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 12:14:42 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/22 15:52:40 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/23 11:13:37 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,8 @@ void	insert_contact_info(PhoneBook &phoneBook, std::string infos[])
 {
 	Contact contact;
 
+	if (!std::cin)
+		return ;
 	contact.setFirstName(infos[0]);
 	contact.setLastName(infos[1]);
 	contact.setNickname(infos[2]);
@@ -40,23 +42,8 @@ void add_contact(PhoneBook &phoneBook)
 		continue ;
 	while (std::cin and !insert_string(infos[2], "Enter nickname : "))
 		continue ;
-	//while (std::cin and !insert_num_phone(infos[3], "Enter phone number : "));
-	//	continue ;
-	while (true)
-	{
-		if (!std::cin)
-			return ;
-		std::cout << "Enter phone number: ";
-		std::getline(std::cin, infos[3]);
-		infos[3] = trim(infos[3]);
-		if (infos[3].empty() or !is_phone_number_char(infos[3]))
-		{
-			if (std::cin)
-				std::cout << "\nERROR! This field accept digits only.\n" << std::endl;
-			continue ;
-		}
-		break ;
-	}
+	while (std::cin and !insert_num_phone(infos[3], "Enter phone number : "))
+		continue ;
 	while (std::cin and
 		!insert_string(infos[4], "Enter darkest secret : ", false, false))
 		continue ;
