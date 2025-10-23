@@ -1,14 +1,14 @@
-/* ************************************************************************** */
+/******************************************************************************/
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   Contact.hpp                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
+/*   By: as-rakot <as-rakot@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 11:47:12 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/19 11:26:02 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/23 16:13:27 by as-rakot         ###   ########.fr       */
 /*                                                                            */
-/* ************************************************************************** */
+/******************************************************************************/
 
 #ifndef CONTACT_HPP
 # define CONTACT_HPP
@@ -24,8 +24,8 @@ class Contact
 		std::string		_phone_number;
 		std::string		_darkest_secret;
 
-		void			displayString(std::string s1, std::string s2) const;
-		std::string		alignRight(const std::string &s) const;
+		void			_displayString(std::string s1, std::string s2) const;
+		std::string		_alignRight(const std::string &s) const;
 	public:
 		Contact();
 

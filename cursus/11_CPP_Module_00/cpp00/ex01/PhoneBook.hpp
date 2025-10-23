@@ -1,14 +1,14 @@
-/* ************************************************************************** */
+/******************************************************************************/
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   PhoneBook.hpp                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
+/*   By: as-rakot <as-rakot@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 11:43:12 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/19 11:26:13 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/23 16:48:44 by as-rakot         ###   ########.fr       */
 /*                                                                            */
-/* ************************************************************************** */
+/******************************************************************************/
 
 #ifndef PHONEBOOK_HPP
 # define PHONEBOOK_HPP
@@ -22,7 +22,7 @@ class PhoneBook
 		unsigned int	_contact_size;
 		const int		_max_contact_size;
 	public:
-		PhoneBook();
+		PhoneBook(void);
 
 		Contact			getContact(int index) const;
 		void			setContact(Contact &contact, int index);
