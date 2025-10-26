@@ -3,18 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
+/*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 12:14:42 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/23 11:13:37 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/26 20:04:52 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <iostream>
 #include <string>
 #include <limits>
-#include "PhoneBook.hpp"
-#include "Contact.hpp"
+#include "PhoneBook.class.hpp"
+#include "Contact.class.hpp"
 #include "utils.hpp"
 
 void	insert_contact_info(PhoneBook &phoneBook, std::string infos[])
