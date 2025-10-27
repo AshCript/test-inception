@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 12:14:42 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/27 15:31:04 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/27 17:04:17 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -24,10 +24,10 @@ void	insert_contact_info(PhoneBook &phoneBook, std::string infos[])
 	if (!std::cin)
 		return ;
 	contact.setFirstName(infos[0])
-			.setLastName(infos[1])
-			.setNickname(infos[2])
-			.setPhoneNumber(infos[3])
-			.setDarkestSecret(infos[4]);
+		.setLastName(infos[1])
+		.setNickname(infos[2])
+		.setPhoneNumber(infos[3])
+		.setDarkestSecret(infos[4]);
 	phoneBook.addContact(contact);
 	std::cout << "\nCONTACT ADDED SUCCESSFULLY!" << std::endl;
 }	
