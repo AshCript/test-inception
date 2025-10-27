@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 07:20:21 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/27 15:28:35 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/27 16:05:26 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -24,56 +24,56 @@ Contact::Contact(void) :
 
 std::string   Contact::getFirstName(void) const
 {
-	return (this->_first_name);
+	return ((*this)._first_name);
 }
 
 Contact          &Contact::setFirstName(std::string &first_name)
 {
-	this->_first_name = first_name;
+	(*this)._first_name = first_name;
 	return (*this);
 }
 
 std::string   Contact::getLastName(void) const
 {
-	return (this->_last_name);
+	return ((*this)._last_name);
 }
 
 Contact          &Contact::setLastName(std::string &last_name)
 {
-	this->_last_name = last_name;
+	(*this)._last_name = last_name;
 	return (*this);
 }
 
 std::string   Contact::getNickname(void) const
 {
-	return (this->_nickname);
+	return ((*this)._nickname);
 }
 
 Contact          &Contact::setNickname(std::string &nickname)
 {
-	this->_nickname = nickname;
+	(*this)._nickname = nickname;
 	return (*this);
 }
 
 std::string   Contact::getPhoneNumber(void) const
 {
-	return (this->_phone_number);
+	return ((*this)._phone_number);
 }
 
 Contact          &Contact::setPhoneNumber(std::string &phone_number)
 {
-	this->_phone_number = phone_number;
+	(*this)._phone_number = phone_number;
 	return (*this);
 }
 
 std::string   Contact::getDarkestSecret(void) const
 {
-	return (this->_darkest_secret);
+	return ((*this)._darkest_secret);
 }
 
 Contact          &Contact::setDarkestSecret(std::string &darkest_secret)
 {
-	this->_darkest_secret = darkest_secret;
+	(*this)._darkest_secret = darkest_secret;
 	return (*this);
 }
 
@@ -107,19 +107,19 @@ void	Contact::shortShow(int index) const
 
 	ss << index + 1;
 	index_str = ss.str();
-	this->_displayString("|", this->_alignRight(index_str));
-	this->_displayString("|", this->_alignRight(this->getFirstName()));
-	this->_displayString("|", this->_alignRight(this->getLastName()));
-	this->_displayString("|", this->_alignRight(this->getNickname()));
+	(*this)._displayString("|", (*this)._alignRight(index_str));
+	(*this)._displayString("|", (*this)._alignRight((*this).getFirstName()));
+	(*this)._displayString("|", (*this)._alignRight((*this).getLastName()));
+	(*this)._displayString("|", (*this)._alignRight((*this).getNickname()));
 	std::cout << "|\n" << std::flush;
 }
 
 void	Contact::show() const
 {
-	this->_displayString("\nFirst Name     : ", this->getFirstName());
-	this->_displayString("\nLast Name      : ", this->getLastName());
-	this->_displayString("\nNickname       : ", this->getNickname());
-	this->_displayString("\nPhone Number   : ", this->getPhoneNumber());
-	this->_displayString("\nDarkest Secret : ", this->getDarkestSecret());
+	(*this)._displayString("\nFirst Name     : ", (*this).getFirstName());
+	(*this)._displayString("\nLast Name      : ", (*this).getLastName());
+	(*this)._displayString("\nNickname       : ", (*this).getNickname());
+	(*this)._displayString("\nPhone Number   : ", (*this).getPhoneNumber());
+	(*this)._displayString("\nDarkest Secret : ", (*this).getDarkestSecret());
 	std::cout << std::endl;
 }
