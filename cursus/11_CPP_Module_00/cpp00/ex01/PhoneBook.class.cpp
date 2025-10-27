@@ -1,14 +1,14 @@
-/* ************************************************************************** */
+/******************************************************************************/
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   PhoneBook.class.cpp                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
+/*   By: as-rakot <as-rakot@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 19:23:32 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/26 20:18:42 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/27 15:49:01 by as-rakot         ###   ########.fr       */
 /*                                                                            */
-/* ************************************************************************** */
+/******************************************************************************/
 
 #include <iostream>
 #include <cstdlib>
@@ -26,9 +26,10 @@ Contact	PhoneBook::getContact(int index) const
 	return (this->_contacts[index]);
 }
 
-void	PhoneBook::setContact(Contact &contact, int index)
+PhoneBook	&PhoneBook::setContact(Contact &contact, int index)
 {
 	this->_contacts[index] = contact;
+	return (*this);
 }
 
 unsigned int	PhoneBook::getMaxIndex(void) const
@@ -36,9 +37,10 @@ unsigned int	PhoneBook::getMaxIndex(void) const
 	return (this->_max_index);
 }
 
-void	PhoneBook::setMaxIndex(int max_index)
+PhoneBook	&PhoneBook::setMaxIndex(int max_index)
 {
 	this->_max_index = max_index;
+	return (*this);
 }
 
 unsigned int	PhoneBook::getContactSize(void) const
@@ -46,9 +48,10 @@ unsigned int	PhoneBook::getContactSize(void) const
 	return (this->_contact_size);
 }
 
-void	PhoneBook::setContactSize(int contact_size)
+PhoneBook	&PhoneBook::setContactSize(int contact_size)
 {
 	this->_contact_size = contact_size;
+	return (*this);
 }
 
 unsigned int	PhoneBook::getMaxContactSize(void) const
@@ -58,10 +61,10 @@ unsigned int	PhoneBook::getMaxContactSize(void) const
 
 void	PhoneBook::addContact(Contact &contact)
 {
-	this->setContact(contact, this->getMaxIndex());
+	this->setContact(contact, this->getMaxIndex())
+		.setMaxIndex((this->getMaxIndex() + 1) % 8);
 	if (this->getContactSize() < this->getMaxContactSize())
 		this->setContactSize(this->getContactSize() + 1);
-	this->setMaxIndex((this->getMaxIndex() + 1) % 8);
 }
 
 void	PhoneBook::showAllContacts(void) const

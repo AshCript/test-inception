@@ -1,14 +1,14 @@
-/* ************************************************************************** */
+/******************************************************************************/
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   Contact.class.cpp                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
+/*   By: as-rakot <as-rakot@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 07:20:21 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/26 20:04:09 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/27 15:28:35 by as-rakot         ###   ########.fr       */
 /*                                                                            */
-/* ************************************************************************** */
+/******************************************************************************/
 
 #include <iostream>
 #include <sstream>
@@ -27,9 +27,10 @@ std::string   Contact::getFirstName(void) const
 	return (this->_first_name);
 }
 
-void          Contact::setFirstName(std::string &first_name)
+Contact          &Contact::setFirstName(std::string &first_name)
 {
 	this->_first_name = first_name;
+	return (*this);
 }
 
 std::string   Contact::getLastName(void) const
@@ -37,9 +38,10 @@ std::string   Contact::getLastName(void) const
 	return (this->_last_name);
 }
 
-void          Contact::setLastName(std::string &last_name)
+Contact          &Contact::setLastName(std::string &last_name)
 {
 	this->_last_name = last_name;
+	return (*this);
 }
 
 std::string   Contact::getNickname(void) const
@@ -47,9 +49,10 @@ std::string   Contact::getNickname(void) const
 	return (this->_nickname);
 }
 
-void          Contact::setNickname(std::string &nickname)
+Contact          &Contact::setNickname(std::string &nickname)
 {
 	this->_nickname = nickname;
+	return (*this);
 }
 
 std::string   Contact::getPhoneNumber(void) const
@@ -57,9 +60,10 @@ std::string   Contact::getPhoneNumber(void) const
 	return (this->_phone_number);
 }
 
-void          Contact::setPhoneNumber(std::string &phone_number)
+Contact          &Contact::setPhoneNumber(std::string &phone_number)
 {
 	this->_phone_number = phone_number;
+	return (*this);
 }
 
 std::string   Contact::getDarkestSecret(void) const
@@ -67,9 +71,10 @@ std::string   Contact::getDarkestSecret(void) const
 	return (this->_darkest_secret);
 }
 
-void          Contact::setDarkestSecret(std::string &darkest_secret)
+Contact          &Contact::setDarkestSecret(std::string &darkest_secret)
 {
 	this->_darkest_secret = darkest_secret;
+	return (*this);
 }
 
 void	Contact::_displayString(std::string s1, std::string s2) const

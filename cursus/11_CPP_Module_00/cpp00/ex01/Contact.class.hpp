@@ -1,12 +1,12 @@
 /******************************************************************************/
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   Contact.hpp                                        :+:      :+:    :+:   */
+/*   Contact.class.hpp                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: as-rakot <as-rakot@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 11:47:12 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/23 16:13:27 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/27 15:33:07 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -30,15 +30,16 @@ class Contact
 		Contact();
 
 		std::string		getFirstName(void) const;
-		void			setFirstName(std::string &first_name);
+		Contact			&setFirstName(std::string &first_name);
 		std::string		getLastName(void) const;
-		void			setLastName(std::string &last_name);
+		Contact			&setLastName(std::string &last_name);
 		std::string		getNickname(void) const;
-		void			setNickname(std::string &nickname);
+		Contact			&setNickname(std::string &nickname);
 		std::string		getPhoneNumber(void) const;
-		void			setPhoneNumber(std::string &phone_number);
+		Contact			&setPhoneNumber(std::string &phone_number);
 		std::string		getDarkestSecret(void) const;
-		void			setDarkestSecret(std::string &darkest_secret);
+		Contact			&setDarkestSecret(std::string &darkest_secret);
+
 		void			shortShow(int index) const;
 		void			show(void) const;
 };

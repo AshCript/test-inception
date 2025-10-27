@@ -1,14 +1,14 @@
-/* ************************************************************************** */
+/******************************************************************************/
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   PhoneBook.class.hpp                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
+/*   By: as-rakot <as-rakot@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 11:43:12 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/26 20:04:35 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/27 15:34:26 by as-rakot         ###   ########.fr       */
 /*                                                                            */
-/* ************************************************************************** */
+/******************************************************************************/
 
 #ifndef PHONEBOOK_HPP
 # define PHONEBOOK_HPP
@@ -25,12 +25,13 @@ class PhoneBook
 		PhoneBook(void);
 
 		Contact			getContact(int index) const;
-		void			setContact(Contact &contact, int index);
+		PhoneBook		&setContact(Contact &contact, int index);
 		unsigned int	getMaxIndex(void) const;
-		void			setMaxIndex(int max_index);
+		PhoneBook		&setMaxIndex(int max_index);
 		unsigned int	getContactSize(void) const;
-		void			setContactSize(int contact_size);
+		PhoneBook		&setContactSize(int contact_size);
 		unsigned int	getMaxContactSize(void) const;
+
 		void			addContact(Contact &contact);
 		void			showAllContacts(void) const;
 		void			searchContact(void) const;

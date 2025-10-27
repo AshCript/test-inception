@@ -1,14 +1,14 @@
-/* ************************************************************************** */
+/******************************************************************************/
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
+/*   By: as-rakot <as-rakot@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 12:14:42 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/26 20:04:52 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/27 15:31:04 by as-rakot         ###   ########.fr       */
 /*                                                                            */
-/* ************************************************************************** */
+/******************************************************************************/
 
 #include <iostream>
 #include <string>
@@ -23,11 +23,11 @@ void	insert_contact_info(PhoneBook &phoneBook, std::string infos[])
 
 	if (!std::cin)
 		return ;
-	contact.setFirstName(infos[0]);
-	contact.setLastName(infos[1]);
-	contact.setNickname(infos[2]);
-	contact.setPhoneNumber(infos[3]);
-	contact.setDarkestSecret(infos[4]);
+	contact.setFirstName(infos[0])
+			.setLastName(infos[1])
+			.setNickname(infos[2])
+			.setPhoneNumber(infos[3])
+			.setDarkestSecret(infos[4]);
 	phoneBook.addContact(contact);
 	std::cout << "\nCONTACT ADDED SUCCESSFULLY!" << std::endl;
 }	
