@@ -1,14 +1,14 @@
-/******************************************************************************/
+/* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   Contact.class.cpp                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: as-rakot <as-rakot@student.42.fr>          +#+  +:+       +#+        */
+/*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 07:20:21 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/27 16:05:26 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/28 20:12:46 by as-rakot         ###   ########.fr       */
 /*                                                                            */
-/******************************************************************************/
+/* ************************************************************************** */
 
 #include <iostream>
 #include <sstream>
@@ -92,8 +92,8 @@ std::string Contact::_alignRight(const std::string &str) const
     if (str.length() <= 10)
 	{
 		while (++i < (int)(10 - str.length()))
-			out += " ";
-        out += str;
+			out.append(" ");
+        out.append(str);
 	}
 	else
 		out = str.substr(0, 9) + ".";
