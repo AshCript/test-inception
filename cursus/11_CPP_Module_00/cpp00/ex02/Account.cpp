@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/19 13:48:03 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/26 20:53:19 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/10/28 20:22:08 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,17 +38,17 @@ Account::Account(int initial_deposit):
 	Account::_totalAmount += initial_deposit;
 	Account::_displayTimestamp();
 	std::cout
-		<< "index:" << this->_accountIndex
-		<< ";amount:" << this->_amount
+		<< "index:" << (*this)._accountIndex
+		<< ";amount:" << (*this)._amount
 		<< ";created" << std::endl;
 }
 
 Account::~Account(void)
 {
 	Account::_nbAccounts--;
-	Account::_totalAmount -= this->_amount;
-	Account::_totalNbDeposits -= this->_nbDeposits;
-	Account::_totalNbWithdrawals -= this->_nbWithdrawals;
+	Account::_totalAmount -= (*this)._amount;
+	Account::_totalNbDeposits -= (*this)._nbDeposits;
+	Account::_totalNbWithdrawals -= (*this)._nbWithdrawals;
 	Account::_displayTimestamp();
 	std::cout
 		<< "index:" << _accountIndex
@@ -90,56 +90,56 @@ void	Account::makeDeposit(int deposit)
 {
 	int	prev_amount;
 
-	this->_nbDeposits++;
+	(*this)._nbDeposits++;
 	Account::_totalNbDeposits++;
-	prev_amount = this->_amount;
-	this->_amount += deposit;
+	prev_amount = (*this)._amount;
+	(*this)._amount += deposit;
 	Account::_totalAmount += deposit;
 	Account::_displayTimestamp();
 	std::cout
-		<< "index:" << this->_accountIndex
+		<< "index:" << (*this)._accountIndex
 		<< ";p_amount:" << prev_amount
 		<< ";deposit:" << deposit
-		<< ";amount:" << this->_amount
-		<< ";nb_deposits:" << this->_nbDeposits << std::endl;
+		<< ";amount:" << (*this)._amount
+		<< ";nb_deposits:" << (*this)._nbDeposits << std::endl;
 }
 
 bool	Account::makeWithdrawal(int withdrawal)
 {
 	int	prev_amount;
 
-	prev_amount = this->_amount;
+	prev_amount = (*this)._amount;
 	Account::_displayTimestamp();
-	std::cout << "index:" << this->_accountIndex
+	std::cout << "index:" << (*this)._accountIndex
 		<< ";p_amount:" << prev_amount;
-	if (this->_amount < withdrawal)
+	if ((*this)._amount < withdrawal)
 	{
 		std::cout << ";withdrawal:refused" << std::endl;
 		return (false);
 	}
-	this->_nbWithdrawals++;
+	(*this)._nbWithdrawals++;
 	Account::_totalNbWithdrawals++;
-	this->_amount -= withdrawal;
+	(*this)._amount -= withdrawal;
 	Account::_totalAmount -= withdrawal;
 	std::cout
 		<< ";withdrawal:" << withdrawal
-		<< ";amount:" << this->_amount
-		<< ";nb_withdrawals:" << this->_nbWithdrawals << std::endl;
+		<< ";amount:" << (*this)._amount
+		<< ";nb_withdrawals:" << (*this)._nbWithdrawals << std::endl;
 	return (true);
 }
 
 int		Account::checkAmount(void) const
 {
-	return (this->_amount);
+	return ((*this)._amount);
 }
 
 void	Account::displayStatus(void) const
 {
 	Account::_displayTimestamp();
-	std::cout << "index:" << this->_accountIndex
-		<< ";amount:" << this->_amount
-		<< ";deposits:" << this->_nbDeposits
-		<< ";withdrawals:" << this->_nbWithdrawals << std::endl;
+	std::cout << "index:" << (*this)._accountIndex
+		<< ";amount:" << (*this)._amount
+		<< ";deposits:" << (*this)._nbDeposits
+		<< ";withdrawals:" << (*this)._nbWithdrawals << std::endl;
 }
 
 void	Account::_displayTimestamp(void)
