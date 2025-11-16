@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 20:51:22 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/11 21:31:43 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/12 07:05:37 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ Zombie::Zombie(std::string name)
 
 Zombie::~Zombie(void)
 {
-	std::cout << "The zombie with the name " << (*this).getName() << " is destroyed!" << std::endl;
+	std::cout << "[DESTROYED] " << (*this).getName() << "." << std::endl;
 }
 
 std::string	Zombie::getName(void) const
