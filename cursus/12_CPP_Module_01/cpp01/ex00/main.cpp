@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 20:51:02 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/11 21:42:42 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/12 07:08:54 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,17 @@ void	randomChump(std::string name);
 
 int	main(void)
 {
-	Zombie	*z;
+	Zombie	*zombie1;
+	Zombie	*zombie2;
 
-	z = newZombie("Fluffy");
-	(*z).announce();
-	delete z;
-	randomChump("Chumpie");
+	zombie1 = newZombie("Zombie 1");
+	(*zombie1).announce();
+	delete (zombie1);
+	randomChump("Chumpie 1");
+	randomChump("Chumpie 2");
+	zombie2 = newZombie("Zombie 2");
+	(*zombie2).setName("Zombie 2 edited")
+			.announce();
+	delete (zombie2);
+	return (0);
 }
