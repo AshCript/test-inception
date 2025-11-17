@@ -6,7 +6,7 @@
 #    By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/21 14:08:16 by as-rakot          #+#    #+#              #
-#    Updated: 2025/10/26 20:06:16 by as-rakot         ###   ########.fr        #
+#    Updated: 2025/11/17 13:47:39 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,13 +15,13 @@ NAME = phonebook
 SRC = main.cpp \
 	  helper.cpp \
 	  checker.cpp \
-	  PhoneBook.class.cpp \
-	  Contact.class.cpp
+	  PhoneBook.cpp \
+	  Contact.cpp
 OBJ = main.cpp.o \
 	  helper.cpp.o \
 	  checker.cpp.o \
-	  PhoneBook.class.cpp.o \
-	  Contact.class.cpp.o
+	  PhoneBook.cpp.o \
+	  Contact.cpp.o
 CC = c++
 CFLAGS = -Wall -Wextra -Werror --std=c++98
 
@@ -30,11 +30,11 @@ all: $(NAME)
 $(NAME): $(OBJ)
 	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
 
-Contact.class.cpp.o: Contact.class.cpp
-	$(CC) $(CFLAGS) -c Contact.class.cpp -o Contact.class.cpp.o
+Contact.cpp.o: Contact.cpp
+	$(CC) $(CFLAGS) -c Contact.cpp -o Contact.cpp.o
 
-PhoneBook.class.cpp.o: PhoneBook.class.cpp
-	$(CC) $(CFLAGS) -c PhoneBook.class.cpp -o PhoneBook.class.cpp.o
+PhoneBook.cpp.o: PhoneBook.cpp
+	$(CC) $(CFLAGS) -c PhoneBook.cpp -o PhoneBook.cpp.o
 
 helper.cpp.o: helper.cpp
 	$(CC) $(CFLAGS) -c helper.cpp -o helper.cpp.o
