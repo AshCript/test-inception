@@ -3,14 +3,14 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+         #
+#    By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/21 14:32:12 by as-rakot          #+#    #+#              #
-#    Updated: 2025/10/21 14:39:57 by as-rakot         ###   ########.fr        #
+#    Updated: 2025/11/17 13:15:04 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = work
+NAME = dreamjob
 
 SRC = tests.cpp \
 	  Account.cpp
