@@ -6,14 +6,14 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 14:59:21 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/17 16:05:03 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/17 22:10:36 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Fixed.hpp"
 #include <iostream>
 
-const int	_fractional_bits = 8;
+const int	Fixed::_fractional_bits = 8;
 
 Fixed::Fixed(void)
 {
@@ -44,7 +44,7 @@ Fixed::~Fixed(void)
 int	Fixed::getRawBits(void) const
 {
 	std::cout << "getRawBits member function called" << std::endl;
-	return (*this)._fixed_point_number;
+	return ((*this)._fixed_point_number);
 }
 
 void	Fixed::setRawBits(int const raw)
