@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+         #
+#    By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/05/16 11:28:36 by as-rakot          #+#    #+#              #
-#    Updated: 2025/10/21 14:36:36 by as-rakot         ###   ########.fr        #
+#    Updated: 2025/11/17 14:08:04 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,7 +14,7 @@ NAME = megaphone
 
 SRC = megaphone.cpp
 OBJ = megaphone.cpp.o
-CC = g++
+CC = c++
 CFLAGS = -Wall -Wextra -Werror --std=c++98
 
 all: $(NAME)

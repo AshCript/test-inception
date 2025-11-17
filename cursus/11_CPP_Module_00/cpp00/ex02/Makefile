@@ -6,7 +6,7 @@
 #    By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/21 14:32:12 by as-rakot          #+#    #+#              #
-#    Updated: 2025/11/17 13:15:04 by as-rakot         ###   ########.fr        #
+#    Updated: 2025/11/17 14:07:55 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,7 +16,7 @@ SRC = tests.cpp \
 	  Account.cpp
 OBJ = tests.cpp.o \
 	  Account.cpp.o
-CC = g++
+CC = c++
 CFLAGS = -Wall -Wextra -Werror --std=c++98
 
 all: $(NAME)
