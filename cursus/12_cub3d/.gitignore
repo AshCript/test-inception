@@ -1,0 +1,7 @@
+.venv
+.tmp
+
+# build
+obj
+get_next_line.a
+cub3d

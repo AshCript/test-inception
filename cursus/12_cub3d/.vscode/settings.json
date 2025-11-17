@@ -1,0 +1,16 @@
+{
+  "cSpell.words": [
+    "libmlx"
+  ],
+  "files.associations": {
+    "mlx.h": "c",
+    "cub3d.h": "c",
+    "libft.h": "c",
+    "char_libft.h": "c",
+    "get_next_line.h": "c",
+    "render.h": "c",
+    "utils.h": "c",
+    "engine.h": "c",
+    "turtle_papert.h": "c"
+  }
+}

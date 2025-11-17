@@ -1,0 +1,8 @@
+deepthought
+
+# env
+.venv
+
+# build
+obj
+libft.a
