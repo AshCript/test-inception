@@ -6,12 +6,13 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 16:10:25 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/17 16:36:25 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/17 22:00:42 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FIXED_HPP
 # define FIXED_HPP
+# include <iostream>
 
 class	Fixed
 {
@@ -27,7 +28,7 @@ class	Fixed
 		
 		Fixed(const int raw);
 		Fixed(const float raw);
-		void	operator<<(const float raw) const;
+		friend std::ostream	&operator<<(std::ostream &os, const Fixed &fixed);
 
 		int	getRawBits(void) const;
 		void	setRawBits(const int raw);
