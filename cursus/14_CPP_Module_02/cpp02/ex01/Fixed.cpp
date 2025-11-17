@@ -6,14 +6,15 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 16:28:15 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/17 16:37:38 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/17 22:04:13 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Fixed.hpp"
 #include <iostream>
+#include <cmath>
 
-const int	_fractional_bits = 8;
+const int	Fixed::_fractional_bits = 8;
 
 Fixed::Fixed(void)
 {
@@ -44,25 +45,43 @@ Fixed::~Fixed(void)
 Fixed::Fixed(const int raw)
 {
 	std::cout << "Int constructor called" << std::endl;
+	(*this).setRawBits(raw << Fixed::_fractional_bits);
 }
 
 Fixed::Fixed(const float raw)
 {
 	std::cout << "Float constructor called" << std::endl;
+	(*this).setRawBits(
+		static_cast<int>(
+			roundf(raw * (1 << Fixed::_fractional_bits))
+		)
+	);
 }
 
-void	Fixed::operator<<(const float raw)
+std::ostream	&operator<<( std::ostream &os, const Fixed &fixed)
 {
-	std::cout << raw << std::endl;
+	os << (fixed.toFloat());
+	return (os);
 }
 
 int	Fixed::getRawBits(void) const
 {
-	std::cout << "getRawBits member function called" << std::endl;
 	return (*this)._fixed_point_number;
 }
 
 void	Fixed::setRawBits(int const raw)
 {
 	(*this)._fixed_point_number = raw;
+}
+
+float	Fixed::toFloat(void) const
+{
+	return (
+		static_cast<float>((*this).getRawBits()) / static_cast<float>(std::pow(2, Fixed::_fractional_bits))
+	);
+}
+
+int		Fixed::toInt(void) const
+{
+	return (_fixed_point_number >> Fixed::_fractional_bits);
 }
