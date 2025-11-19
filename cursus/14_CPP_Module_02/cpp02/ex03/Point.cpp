@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 22:56:55 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/18 23:30:57 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/19 19:59:22 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,12 @@ Point	&Point::operator=(const Point &other)
 Point::~Point(void)
 {
 	return ;
+}
+
+Point::Point(float x, float y)
+{
+	(*this)._x = x;
+	(*this)._y = y;
 }
 
 float	Point::getX(void) const
