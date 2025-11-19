@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 22:56:51 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/18 23:23:46 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/19 20:21:38 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,8 @@ class	Point
 		Point(const Point &other);
 		Point	&operator=(const Point &other);
 		~Point(void);
+
+		Point(float x, float y);
 
 		float	getX(void) const;
 		Point	&setX(float x);
