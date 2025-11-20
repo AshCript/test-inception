@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 22:56:59 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/19 20:36:53 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/19 21:04:10 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,9 +30,9 @@ static float	cross_product(Point a, Point b)
 
 static bool	is_inside(float *cross_product)
 {
-	if ((cross_product[0] > 0 and cross_product[1] > 0
-		and cross_product[2] > 0) or (cross_product[0] < 0
-		and cross_product[1] < 0 and cross_product[2] < 0)
+	if ((cross_product[0] >= 0 and cross_product[1] >= 0
+		and cross_product[2] >= 0) or (cross_product[0] <= 0
+		and cross_product[1] <= 0 and cross_product[2] <= 0)
 	)
 		return (true);
 	return (false);
