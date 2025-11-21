@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 14:34:32 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/21 17:43:29 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/21 21:48:02 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 # define CLAPTRAP_HPP
 # define ATTACK_DAMAGE 1
 # define AMOUNT 1
-# include <iostream>
+# include <string>
 
 class	ClapTrap
 {
