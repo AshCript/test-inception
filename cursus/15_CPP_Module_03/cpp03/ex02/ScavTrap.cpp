@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/21 14:27:11 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/21 17:45:17 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/21 21:19:18 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,6 @@ ScavTrap	&ScavTrap::operator=(const ScavTrap &other)
 ScavTrap::~ScavTrap(void)
 {
 	std::cout << "ScavTrap Destructor Called!\n" << std::endl;
-	return ;
 }
 
 ScavTrap::ScavTrap(const std::string &target) : ClapTrap(target)
