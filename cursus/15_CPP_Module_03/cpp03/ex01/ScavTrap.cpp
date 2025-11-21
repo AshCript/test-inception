@@ -6,13 +6,14 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/21 14:27:11 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/21 17:45:17 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/21 21:18:41 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ClapTrap.hpp"
 #include "ScavTrap.hpp"
 #include <iostream>
+#include <string>
 
 ScavTrap::ScavTrap(void) : ClapTrap()
 {
@@ -43,10 +44,9 @@ ScavTrap	&ScavTrap::operator=(const ScavTrap &other)
 ScavTrap::~ScavTrap(void)
 {
 	std::cout << "ScavTrap Destructor Called!\n" << std::endl;
-	return ;
 }
 
-ScavTrap::ScavTrap(const std::string &target) : ClapTrap(target)
+ScavTrap::ScavTrap(const std::string &name) : ClapTrap(name)
 {
 	std::cout << "ScavTrap Personalized Constructor Called!\n" << std::endl;
 	(*this)._hit_points = 100;
