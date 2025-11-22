@@ -6,7 +6,31 @@
 #    By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/12 09:11:25 by as-rakot          #+#    #+#              #
-#    Updated: 2025/11/12 09:11:27 by as-rakot         ###   ########.fr        #
+#    Updated: 2025/11/22 16:13:15 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
+NAME = brain
+
+SRC = main.cpp
+OBJ = $(SRC:.cpp=.cpp.o)
+CC = c++
+CFLAGS = -Wall -Wextra -Werror --std=c++98
+
+all: $(NAME)
+
+$(NAME): $(OBJ)
+	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
+
+%.cpp.o: %.cpp
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm -rf $(OBJ)
+
+fclean: clean
+	rm -rf $(NAME)
+
+re: fclean all
+
+.PHONY: all clean fclean re

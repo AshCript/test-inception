@@ -6,30 +6,31 @@
 #    By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/16 16:06:07 by as-rakot          #+#    #+#              #
-#    Updated: 2025/11/16 16:37:08 by as-rakot         ###   ########.fr        #
+#    Updated: 2025/11/22 16:17:54 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = Harl2.0
-CC = g++
-CFLAGS = -Wall -Wextra -Werror -std=c++98
-SRCS = main.cpp Harl.cpp
-HDRS = Harl.h Harl.hpp
-OBJS = $(SRCS:.cpp=.o)
+NAME = harl2
+
+SRC = Harl.cpp \
+	  main.cpp
+OBJ = $(SRC:.cpp=.cpp.o)
+CC = c++
+CFLAGS = -Wall -Wextra -Werror --std=c++98
 
 all: $(NAME)
 
-$(NAME): $(OBJS) $(HDRS)
-	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
+$(NAME): $(OBJ)
+	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
 
-%.o: %.cpp $(HDRS)
+%.cpp.o: %.cpp
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJS)
+	rm -rf $(OBJ)
 
 fclean: clean
-	rm -f $(NAME)
+	rm -rf $(NAME)
 
 re: fclean all
 
