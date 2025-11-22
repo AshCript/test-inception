@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 07:20:21 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/22 11:00:37 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/22 11:14:47 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,7 +110,7 @@ void	Contact::shortShow(int index) const
 	(*this)._displayString("|", (*this)._alignRight((*this).getFirstName()));
 	(*this)._displayString("|", (*this)._alignRight((*this).getLastName()));
 	(*this)._displayString("|", (*this)._alignRight((*this).getNickname()));
-	std::cout << "|\n" << std::flush;
+	std::cout << "|" << std::endl;
 }
 
 void	Contact::show() const
