@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   helper.cpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
+/*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 14:52:06 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/23 11:11:54 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/22 10:14:19 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,6 +81,7 @@ bool	insert_string(
 	variable = trim(variable);
 	if (check_digits and has_digit(variable))
 	{
+		variable = "";
 		std::cout << "\nERROR! This field can't have digits.\n" << std::endl;
 		return (false);
 	}
@@ -101,6 +102,7 @@ bool	insert_num_phone(std::string &variable, const std::string &message)
 		return (false);
 	if (variable.empty() or !is_phone_number_char(variable))
 	{
+		variable = "";
 		if (std::cin)
 			std::cout << "\nERROR! This field accept digits only.\n" << std::endl;
 		return (false);
