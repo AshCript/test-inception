@@ -6,7 +6,7 @@
 #    By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/21 14:08:16 by as-rakot          #+#    #+#              #
-#    Updated: 2025/11/17 13:47:39 by as-rakot         ###   ########.fr        #
+#    Updated: 2025/11/22 09:43:08 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,11 +17,7 @@ SRC = main.cpp \
 	  checker.cpp \
 	  PhoneBook.cpp \
 	  Contact.cpp
-OBJ = main.cpp.o \
-	  helper.cpp.o \
-	  checker.cpp.o \
-	  PhoneBook.cpp.o \
-	  Contact.cpp.o
+OBJ = $(SRC:.cpp=.cpp.o)
 CC = c++
 CFLAGS = -Wall -Wextra -Werror --std=c++98
 
@@ -30,21 +26,8 @@ all: $(NAME)
 $(NAME): $(OBJ)
 	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
 
-Contact.cpp.o: Contact.cpp
-	$(CC) $(CFLAGS) -c Contact.cpp -o Contact.cpp.o
-
-PhoneBook.cpp.o: PhoneBook.cpp
-	$(CC) $(CFLAGS) -c PhoneBook.cpp -o PhoneBook.cpp.o
-
-helper.cpp.o: helper.cpp
-	$(CC) $(CFLAGS) -c helper.cpp -o helper.cpp.o
-
-checker.cpp.o: checker.cpp
-	$(CC) $(CFLAGS) -c checker.cpp -o checker.cpp.o
-
-main.cpp.o: main.cpp
-	$(CC) $(CFLAGS) -c main.cpp -o main.cpp.o
-
+%.cpp.o: %.cpp
+	$(CC) $(CFLAGS) -c $< -o $@
 clean:
 	rm -rf $(OBJ)
 
