@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   megaphone.cpp                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: as-rakot <as-rakot@student.42antanana      +#+  +:+       +#+        */
+/*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 09:53:40 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/10/14 12:16:01 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/22 10:22:09 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ std::string	stringify(char *argv[])
 
 	while (*(++argv))
 		s.append(*argv);
-	return (to_upper(s));
+	return (s);
 }
 
 int	main(int argc, char *argv[])
@@ -39,7 +39,6 @@ int	main(int argc, char *argv[])
 	if (argc == 1)
 		std::cout << "* LOUD AND UNBEARABLE FEEDBACK NOISE *";
 	else
-		std::cout << to_upper(stringify(argv));
-	std::cout << '\n' << std::flush;
+		std::cout << to_upper(stringify(argv)) << std::endl;
 	return (0);
 }
