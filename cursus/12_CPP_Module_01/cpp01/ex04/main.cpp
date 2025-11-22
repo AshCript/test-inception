@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/15 17:47:41 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/16 13:19:05 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/22 16:56:35 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,9 +34,9 @@ void	process(std::ifstream *file, std::ofstream *file_rep, std::string s1,
 			line.insert(index, s2);
 			index += s2.length();
 		}
-		(*file_rep) << line;
+		*file_rep << line;
 		if (std::getline(*file, line))
-			(*file_rep) << "\n";
+			*file_rep << "\n";
 		else
 			break ;
 	}
