@@ -6,12 +6,13 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 07:20:21 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/11 20:47:53 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/22 11:00:37 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <iostream>
 #include <sstream>
+#include <iomanip>
 #include "Contact.hpp"
 
 Contact::Contact(void) :
@@ -84,16 +85,14 @@ void	Contact::_displayString(std::string s1, std::string s2) const
 
 std::string Contact::_alignRight(const std::string &str) const
 {
-	std::string	out;
-	int			i;
+	std::string			out;
+	std::stringstream	ss;
 
-	i = -1;
 	out = "";
     if (str.length() <= 10)
 	{
-		while (++i < (int)(10 - str.length()))
-			out.append(" ");
-        out.append(str);
+		ss << std::setfill(' ') << std::setw(10) << str;
+        out.append(ss.str());
 	}
 	else
 		out = str.substr(0, 9) + ".";
