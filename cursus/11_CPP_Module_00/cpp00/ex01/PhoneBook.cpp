@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 19:23:32 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/11 20:48:30 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/22 10:30:37 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include "PhoneBook.hpp"
 
 PhoneBook::PhoneBook(void) :
-	_max_index(0),
+	_index(0),
 	_contact_size(0),
 	_max_contact_size(8)
 {
@@ -32,14 +32,14 @@ PhoneBook	&PhoneBook::setContact(Contact &contact, int index)
 	return (*this);
 }
 
-unsigned int	PhoneBook::getMaxIndex(void) const
+unsigned int	PhoneBook::getIndex(void) const
 {
-	return ((*this)._max_index);
+	return ((*this)._index);
 }
 
-PhoneBook	&PhoneBook::setMaxIndex(int max_index)
+PhoneBook	&PhoneBook::setIndex(int max_index)
 {
-	(*this)._max_index = max_index;
+	(*this)._index = max_index;
 	return (*this);
 }
 
@@ -61,13 +61,14 @@ unsigned int	PhoneBook::getMaxContactSize(void) const
 
 void	PhoneBook::addContact(Contact &contact)
 {
-	(*this).setContact(contact, (*this).getMaxIndex())
-		.setMaxIndex(((*this).getMaxIndex() + 1) % 8);
+	(*this)
+		.setContact(contact, (*this).getIndex())
+		.setIndex(((*this).getIndex() + 1) % (*this).getMaxContactSize());
 	if ((*this).getContactSize() < (*this).getMaxContactSize())
 		(*this).setContactSize((*this).getContactSize() + 1);
 }
 
-void	PhoneBook::showAllContacts(void) const
+void	PhoneBook::_showAllContacts(void) const
 {
 	int	i;
 
@@ -85,7 +86,9 @@ void	PhoneBook::searchContact(void) const
 
 	if (!(*this).getContactSize())
 	{
-		std::cout << "\nNo contact yet! Add some contacts first by using ADD command.\n"
+		std::cout
+			<< "\nNo contact yet! "
+			<< "Add some contacts first by using ADD command.\n"
 			<< std::endl;
 		return ;
 	}
@@ -93,7 +96,7 @@ void	PhoneBook::searchContact(void) const
 	{
 		while (true)
 		{
-			(*this).showAllContacts();
+			(*this)._showAllContacts();
 			std::cout << "Enter contact index : ";
 			if(!std::getline(std::cin, input))
 				return ;
