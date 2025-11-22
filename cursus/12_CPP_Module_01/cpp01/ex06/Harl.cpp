@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/16 16:06:41 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/16 18:52:09 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/22 17:41:05 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,7 +111,9 @@ void	Harl::complain(std::string level)
 			((*this).*harlFunction[ERROR])();
 			break ;
 		default :
-			std::cout << "[ Probably complaining "
-				<< "about insignificant problems ]" << std::endl;
+			std::cout
+				<< "[ Probably complaining "
+				<< "about insignificant problems ]"
+				<< std::endl;
 	}
 }
