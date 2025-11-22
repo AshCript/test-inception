@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/15 16:20:34 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/15 17:29:46 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/22 16:45:17 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ HumanA::HumanA(void) :
 	_weapon()
 {
 	(*this)._name = "";
+	(*this)._weapon = new Weapon("Default Weapon");
 	return ;
 }
 
