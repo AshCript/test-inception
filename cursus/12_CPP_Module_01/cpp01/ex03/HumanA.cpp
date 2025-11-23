@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/15 16:20:34 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/23 07:37:01 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/23 07:45:56 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ HumanA	&HumanA::setName(std::string name)
 	return (*this);
 }
 
-Weapon	HumanA::getWeapon(void) const
+Weapon	&HumanA::getWeapon(void) const
 {
 	return ((*this)._weapon);
 }
