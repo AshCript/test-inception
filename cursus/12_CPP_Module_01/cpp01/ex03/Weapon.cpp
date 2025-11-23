@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/15 16:20:06 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/15 17:30:08 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/23 07:51:16 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 Weapon::Weapon(void)
 {
-	(*this)._type = "";
+	(*this)._type = "scissors";
 	return ;
 }
 
