@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/15 16:20:06 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/23 07:51:16 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/23 17:17:46 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ Weapon::~Weapon()
 	return ;
 }
 
-std::string	Weapon::getType(void) const
+const std::string	&Weapon::getType(void) const
 {
 	return ((*this)._type);
 }
