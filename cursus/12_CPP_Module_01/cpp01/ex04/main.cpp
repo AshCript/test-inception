@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/15 17:47:41 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/23 08:14:32 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/23 14:57:54 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,29 +15,39 @@
 #include <string>
 #include <cstring>
 
+
+
 void	process(std::ifstream *file, std::ofstream *file_rep, std::string s1,
 	std::string s2)
 {
 	std::string	line;
 	size_t		index;
+	std::string	all;
 
 	std::getline(*file, line);
-	while (true)
+	if (!(*file).eof())
 	{
-		if (line[0] == EOF)
-			break ;
-		index = 0;
-		while ((index = line.find(s1, index)) != std::string::npos)
+		while (true)
 		{
-			line.erase(index, s1.length());
-			line.insert(index, s2);
+			if (!line.empty())
+				all.append(line);
+			if (std::getline(*file, line))
+				all.append("\n");
+			else
+			{
+				if (line.empty())
+					all.append("\n");
+				break ;
+			}
+		}
+		index = 0;
+		while ((index = all.find(s1, index)) != std::string::npos)
+		{
+			all.erase(index, s1.length());
+			all.insert(index, s2);
 			index += s2.length();
 		}
-		*file_rep << line;
-		if (std::getline(*file, line))
-			*file_rep << "\n";
-		else
-			break ;
+		*file_rep << all;
 	}
 	(*file).close();
 	(*file_rep).close();
