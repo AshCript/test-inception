@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 07:27:41 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/12 08:53:02 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/23 15:52:24 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,8 @@ Zombie	*zombieHorde(int N, std::string name)
 	Zombie				*hordes;
 	std::stringstream	ss;
 
+	if (N <= 0)
+		return (NULL);
 	hordes = new Zombie[N];
 	i = 0;
 	while (i < N)
