@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/16 16:06:41 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/23 08:36:09 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/23 14:56:05 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,6 @@ void	Harl::debug()
 		<< "7XL-double-cheese-triple-pickle-special-ketchup "
 		<< "burger. I really do!\n"
 		<< std::endl;
-	((*this).*harlFunction[INFO])();
 }
 
 void	Harl::info()
@@ -47,7 +46,6 @@ void	Harl::info()
 		<< "more money. You didn’t put enough bacon in my "
 		<< "burger! If you did, I wouldn’t be asking for more!\n"
 		<< std::endl;
-	((*this).*harlFunction[WARNING])();
 }
 
 void	Harl::warning()
@@ -58,7 +56,6 @@ void	Harl::warning()
 		<< "for free. I’ve been coming for years, whereas "
 		<< "you started working here just last month.\n"
 		<< std::endl;
-	((*this).*harlFunction[ERROR])();
 }
 
 void	Harl::error()
@@ -83,16 +80,16 @@ void	Harl::complain(std::string level)
 	{
 		case DEBUG:
 			((*this).*harlFunction[DEBUG])();
-			break ;
+			//fallthrough
 		case INFO:
 			((*this).*harlFunction[INFO])();
-			break ;
+			//fallthrough
 		case WARNING:
 			((*this).*harlFunction[WARNING])();
-			break ;
+			//fallthrough
 		case ERROR:
 			((*this).*harlFunction[ERROR])();
-			break ;
+			//fallthrough
 		default :
 			std::cout
 				<< "[ Probably complaining "
