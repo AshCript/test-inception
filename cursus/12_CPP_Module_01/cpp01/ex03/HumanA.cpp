@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/15 16:20:34 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/22 16:45:17 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/23 07:37:01 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,18 +15,19 @@
 #include <string>
 #include <iostream>
 
+static Weapon default_weapon("scissors");
+
 HumanA::HumanA(void) :
-	_weapon()
+	_weapon(default_weapon)
 {
 	(*this)._name = "";
-	(*this)._weapon = new Weapon("Default Weapon");
 	return ;
 }
 
-HumanA::HumanA(std::string name, Weapon &weapon)
+HumanA::HumanA(std::string name, Weapon &weapon) :
+	_weapon(weapon)
 {
 	(*this)._name = name;
-	(*this)._weapon = &weapon;
 }
 
 HumanA::~HumanA(void)
@@ -45,14 +46,14 @@ HumanA	&HumanA::setName(std::string name)
 	return (*this);
 }
 
-Weapon	*HumanA::getWeapon(void) const
+Weapon	HumanA::getWeapon(void) const
 {
 	return ((*this)._weapon);
 }
 
 HumanA	&HumanA::setWeapon(Weapon &weapon)
 {
-	(*this)._weapon = &weapon;
+	(*this)._weapon = weapon;
 	return (*this);
 }
 
@@ -60,5 +61,5 @@ void	HumanA::attack(void) const
 {
 	std::cout
 		<< (*this).getName() << " attacks with their "
-		<< (*(*this).getWeapon()).getType() << std::endl;
+		<< ((*this).getWeapon()).getType() << std::endl;
 }
