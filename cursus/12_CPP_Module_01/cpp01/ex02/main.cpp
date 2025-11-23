@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 09:12:57 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/12 10:55:30 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/23 07:22:11 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,5 +34,5 @@ int	main(void)
 		<< "\nValue pointed by stringREF : IMPOSSIBLE\n"
 		<< "\t REASON      : References don't point to value like pointers do.\n"
 		<< "\t CONCEPT     : It cannot be possible to use dereferencing concept (i.e. *stringREF, which is specific for pointers).\n"
-		<< "\t ALTERNATIVE : stringREF directly contains the value: " << stringREF << std::endl;
+		<< "\t ALTERNATIVE : stringREF directly contains the referenced variable value: " << stringREF << std::endl;
 }
