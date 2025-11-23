@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 07:12:44 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/23 15:53:28 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/23 17:15:05 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,11 +18,14 @@ Zombie	*zombieHorde(int N, std::string name);
 int	main(void)
 {
 	Zombie *horde;
+	std::string	name_prefix;
 	int		i;
 	int		horde_size;
 
 	horde_size = 2;
-	horde = zombieHorde(horde_size, "Zombie Horde");
+	name_prefix = "";
+
+	horde = zombieHorde(horde_size, name_prefix);
 	if (!horde)
 	{
 		std::cout << "ERROR! N value must be more than 0." << std::endl;
