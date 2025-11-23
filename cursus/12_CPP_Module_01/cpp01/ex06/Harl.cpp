@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/16 16:06:41 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/22 17:41:05 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/23 08:32:56 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,61 +30,44 @@ Harl::~Harl(void)
 
 void	Harl::debug()
 {
-	int	i;
-
-	i = DEBUG;
 	std::cout
 		<< " [ DEBUG ] "
 		<< "I love having extra bacon for my "
 		<< "7XL-double-cheese-triple-pickle-special-ketchup "
 		<< "burger. I really do!\n"
 		<< std::endl;
-	if (++i < 4)
-		((*this).*harlFunction[i])();
+	((*this).*harlFunction[INFO])();
 }
 
 void	Harl::info()
 {
-	int	i;
-
-	i = INFO;
 	std::cout
 		<< " [ INFO ] "
 		<< "I cannot believe adding extra bacon costs "
 		<< "more money. You didn’t put enough bacon in my "
 		<< "burger! If you did, I wouldn’t be asking for more!\n"
 		<< std::endl;
-	if (++i < 4)
-		((*this).*harlFunction[i])();
+	((*this).*harlFunction[WARNING])();
 }
 
 void	Harl::warning()
 {
-	int	i;
-
-	i = WARNING;
 	std::cout
 		<< "[ WARNING ] "
 		<< "I think I deserve to have some extra bacon "
 		<< "for free. I’ve been coming for years, whereas "
 		<< "you started working here just last month.\n"
 		<< std::endl;
-	if (++i < 4)
-		((*this).*harlFunction[i])();
+	((*this).*harlFunction[ERROR])();
 }
 
 void	Harl::error()
 {
-	int	i;
-
-	i = ERROR;
 	std::cout
 		<< "[ ERROR ] "
 		<< "This is unacceptable! I want to speak "
 		<< "to the manager now."
 		<< std::endl;
-	if (++i < 4)
-		((*this).*harlFunction[i])();
 }
 
 void	Harl::complain(std::string level)
