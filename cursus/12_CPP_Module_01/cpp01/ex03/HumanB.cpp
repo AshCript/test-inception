@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/15 16:20:59 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/22 16:48:58 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/23 07:48:28 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,17 +15,17 @@
 #include <string>
 #include <iostream>
 
-HumanB::HumanB(void) :
-	_weapon()
+HumanB::HumanB(void)
 {
 	(*this)._name = "";
+	(*this)._weapon = NULL;
 	return ;
 }
 
-HumanB::HumanB(std::string name) :
-	_weapon()
+HumanB::HumanB(std::string name)
 {
 	(*this)._name = name;
+	(*this)._weapon = NULL;
 }
 
 HumanB::~HumanB(void)
