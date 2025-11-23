@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/15 16:20:02 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/15 17:16:46 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/23 17:17:27 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ class Weapon
 		Weapon(void);
 		Weapon(std::string type);
 		~Weapon(void);
-		std::string	getType(void) const;
+		const std::string	&getType(void) const;
 		Weapon		&setType(std::string type);
 };
 
