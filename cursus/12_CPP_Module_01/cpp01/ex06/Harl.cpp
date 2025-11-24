@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/16 16:06:41 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/23 14:56:05 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/24 15:04:52 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,7 +89,7 @@ void	Harl::complain(std::string level)
 			//fallthrough
 		case ERROR:
 			((*this).*harlFunction[ERROR])();
-			//fallthrough
+			break ;
 		default :
 			std::cout
 				<< "[ Probably complaining "
