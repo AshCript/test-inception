@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 07:12:44 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/23 17:15:05 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/24 14:39:34 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,13 +22,13 @@ int	main(void)
 	int		i;
 	int		horde_size;
 
-	horde_size = 2;
+	horde_size = 10;
 	name_prefix = "";
 
 	horde = zombieHorde(horde_size, name_prefix);
 	if (!horde)
 	{
-		std::cout << "ERROR! N value must be more than 0." << std::endl;
+		std::cout << "[ERROR] Invalid value." << std::endl;
 		return (1);
 	}
 	(*horde).setName("First Zombie Horde");
