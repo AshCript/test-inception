@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/15 16:20:47 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/15 17:27:42 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/24 14:19:52 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ class HumanB
 		HumanB(std::string name);
 		~HumanB(void);
 		std::string	getName(void) const;
-		HumanB		&setName(std::string name);
+		HumanB		&setName(const std::string &name);
 		Weapon		*getWeapon(void) const;
 		HumanB		&setWeapon(Weapon &weapon);
 		void		attack(void) const;
