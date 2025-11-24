@@ -6,14 +6,12 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 07:12:44 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/24 14:39:34 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/24 14:49:08 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Zombie.hpp"
 #include <iostream>
-
-Zombie	*zombieHorde(int N, std::string name);
 
 int	main(void)
 {
@@ -23,7 +21,7 @@ int	main(void)
 	int		horde_size;
 
 	horde_size = 10;
-	name_prefix = "";
+	name_prefix = "Zombzomb";
 
 	horde = zombieHorde(horde_size, name_prefix);
 	if (!horde)
