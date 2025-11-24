@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 20:51:16 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/11 21:38:21 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/24 14:54:50 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,5 +27,8 @@ class Zombie
 		Zombie	&setName(std::string name);
 		void	announce(void) const;
 };
+
+Zombie	*newZombie(std::string name);
+void	randomChump(std::string name);
 
 #endif
