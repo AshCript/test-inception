@@ -6,15 +6,12 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 20:51:02 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/23 06:57:50 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/24 14:54:40 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Zombie.hpp"
 #include <iostream>
-
-Zombie	*newZombie(std::string name);
-void	randomChump(std::string name);
 
 int	main(void)
 {
