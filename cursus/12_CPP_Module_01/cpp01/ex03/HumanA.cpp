@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/15 16:20:34 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/23 07:45:56 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/24 14:41:01 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ std::string HumanA::getName(void) const
 	return ((*this)._name);
 }
 
-HumanA	&HumanA::setName(std::string name)
+HumanA	&HumanA::setName(const std::string &name)
 {
 	(*this)._name = name;
 	return (*this);
