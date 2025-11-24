@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 20:51:16 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/15 16:28:44 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/24 14:48:37 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,5 +27,7 @@ class Zombie
 		Zombie	&setName(std::string name);
 		void	announce(void) const;
 };
+
+Zombie	*zombieHorde(int N, std::string name);
 
 #endif
