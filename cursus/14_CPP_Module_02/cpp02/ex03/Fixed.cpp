@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 15:37:06 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/25 16:16:49 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/25 16:43:18 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,24 +121,24 @@ bool	Fixed::operator!=(const Fixed &other) const
 	return (false);
 }
 
-float	Fixed::operator+(const Fixed &other) const
+Fixed	Fixed::operator+(const Fixed &other) const
 {
-	return ((*this).toFloat() + other.toFloat());
+	return Fixed((*this).toFloat() + other.toFloat());
 }
 
-float	Fixed::operator-(const Fixed &other) const
+Fixed	Fixed::operator-(const Fixed &other) const
 {
-	return ((*this).toFloat() - other.toFloat());
+	return Fixed((*this).toFloat() - other.toFloat());
 }
 
-float	Fixed::operator*(const Fixed &other) const
+Fixed	Fixed::operator*(const Fixed &other) const
 {
-	return ((*this).toFloat() * other.toFloat());
+	return Fixed((*this).toFloat() * other.toFloat());
 }
 
-float	Fixed::operator/(const Fixed &other) const
+Fixed	Fixed::operator/(const Fixed &other) const
 {
-	return ((*this).toFloat() / other.toFloat());
+	return Fixed((*this).toFloat() / other.toFloat());
 }
 
 Fixed	&Fixed::operator++(void)
