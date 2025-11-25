@@ -6,30 +6,24 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 22:56:59 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/25 17:55:02 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/25 18:54:25 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Point.hpp"
 #include "Fixed.hpp"
 
-static Point	sum_vect(Point a, Point b)
+static const Point	sum_vect(Point a, Point b)
 {
-	Point	output;
-
-	output = Point(b.getX() - a.getX(), b.getY() - a.getY());
-	return (output);
+	return (Point(b.getX() - a.getX(), b.getY() - a.getY()));
 }
 
-static Fixed	cross_product(Point a, Point b)
+static const Fixed	cross_product(Point a, Point b)
 {
-	Fixed	output;
-
-	output = (a.getX() * b.getY()) - (a.getY() * b.getX());
-	return (output);
+	return (4);
 }
 
-static bool	is_inside(Fixed *cross_product)
+static bool	is_inside(const Fixed *cross_product)
 {
 	if ((cross_product[0] >= Fixed(0) and cross_product[1] >= Fixed(0)
 		and cross_product[2] >= Fixed(0)) or (cross_product[0] <= Fixed(0)

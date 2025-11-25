@@ -6,18 +6,20 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 22:56:51 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/19 20:21:38 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/25 18:39:44 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef POINT_HPP
 # define POINT_HPP
 
+# include "Fixed.hpp"
+
 class	Point
 {
 	private:
-		float	_x;
-		float	_y;
+		const Fixed	_x;
+		const Fixed	_y;
 	public:
 		Point(void);
 		Point(const Point &other);
@@ -25,11 +27,10 @@ class	Point
 		~Point(void);
 
 		Point(float x, float y);
+		Point(Fixed x, Fixed y);
 
-		float	getX(void) const;
-		Point	&setX(float x);
-		float	getY(void) const;
-		Point	&setY(float y);
+		Fixed	getX(void) const;
+		Fixed	getY(void) const;
 };
 
 #endif
