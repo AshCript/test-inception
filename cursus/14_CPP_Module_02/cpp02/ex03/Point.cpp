@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 22:56:55 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/25 18:40:45 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/25 23:12:41 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,11 @@ Point::Point(void) :
 	return ;
 }
 
-Point::Point(const Point &other)
+Point::Point(const Point &other) : 
+	_x(other.getX()),
+	_y(other.getY())
 {
-	*this = other;
+	return ;
 }
 
 Point	&Point::operator=(const Point &other)
@@ -35,9 +37,10 @@ Point::~Point(void)
 	return ;
 }
 
-Point::Point(float x, float y)
+Point::Point(float x, float y) :
+	_x(Fixed(x)),
+	_y(Fixed(y))
 {
-	Point(Fixed(x), Fixed(y));
 	return ;
 }
 
