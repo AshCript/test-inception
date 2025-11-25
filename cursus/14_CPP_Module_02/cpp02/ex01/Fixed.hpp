@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 16:10:25 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/17 22:00:42 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/25 15:58:50 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,13 +28,14 @@ class	Fixed
 		
 		Fixed(const int raw);
 		Fixed(const float raw);
-		friend std::ostream	&operator<<(std::ostream &os, const Fixed &fixed);
-
+		
 		int	getRawBits(void) const;
 		void	setRawBits(const int raw);
-
+		
 		float	toFloat(void) const;
 		int		toInt(void) const;
 };
+
+std::ostream	&operator<<(std::ostream &os, const Fixed &fixed);
 
 #endif
