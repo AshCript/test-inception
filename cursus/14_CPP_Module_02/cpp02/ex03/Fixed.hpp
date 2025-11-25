@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 15:36:45 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/25 16:14:54 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/25 16:41:21 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,10 +41,10 @@ class	Fixed
 		bool	operator==(const Fixed &other) const;
 		bool	operator!=(const Fixed &other) const;
 
-		float	operator+(const Fixed &other) const;
-		float	operator-(const Fixed &other) const;
-		float	operator*(const Fixed &other) const;
-		float	operator/(const Fixed &other) const;
+		Fixed	operator+(const Fixed &other) const;
+		Fixed	operator-(const Fixed &other) const;
+		Fixed	operator*(const Fixed &other) const;
+		Fixed	operator/(const Fixed &other) const;
 
 		Fixed	&operator++(void);
 		Fixed	&operator--(void);
