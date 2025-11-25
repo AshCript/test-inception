@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 15:38:15 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/18 22:42:29 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/25 16:46:35 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 int	main(void)
 {
 	Fixed		a;
-	Fixed const	b( Fixed( 5.05f ) * Fixed( 2 ) );
+	Fixed const	b(Fixed( 5.05f ) * Fixed( 2 ));
 
 	std::cout << "\n----- TEST : > -----\n" << std::endl;
 	std::cout << "a > b : " << (a > b) << std::endl;
@@ -55,5 +55,6 @@ int	main(void)
 	std::cout << "a :" << a << std::endl;
 	std::cout << "b : " << b << std::endl;
 	std::cout << "max(a, b) : " << Fixed::max( a, b ) << std::endl;
+	std::cout << "max(b, a) : " << Fixed::max( b, a ) << std::endl;
 	return (0);
 }
