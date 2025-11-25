@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 14:59:21 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/17 22:10:36 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/25 13:35:00 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,6 @@ Fixed	&Fixed::operator=(const Fixed &other)
 Fixed::~Fixed(void)
 {
 	std::cout << "Destructor called" << std::endl;
-	return ;
 }
 
 int	Fixed::getRawBits(void) const
