@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 16:28:15 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/17 22:04:13 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/25 15:58:36 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,12 +58,6 @@ Fixed::Fixed(const float raw)
 	);
 }
 
-std::ostream	&operator<<( std::ostream &os, const Fixed &fixed)
-{
-	os << (fixed.toFloat());
-	return (os);
-}
-
 int	Fixed::getRawBits(void) const
 {
 	return (*this)._fixed_point_number;
@@ -83,5 +77,11 @@ float	Fixed::toFloat(void) const
 
 int		Fixed::toInt(void) const
 {
-	return (_fixed_point_number >> Fixed::_fractional_bits);
+	return ((*this).getRawBits() >> Fixed::_fractional_bits);
+}
+
+std::ostream	&operator<<(std::ostream &os, const Fixed &fixed)
+{
+	os << (fixed.toFloat());
+	return (os);
 }
