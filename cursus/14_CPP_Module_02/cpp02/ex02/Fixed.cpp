@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 15:37:06 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/18 22:44:45 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/25 16:16:43 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ Fixed::Fixed(void)
 
 Fixed::Fixed(const Fixed &other)
 {
-	(*this) = other;
+	*this = other;
 }
 
 Fixed	&Fixed::operator=(const Fixed &other)
@@ -77,12 +77,6 @@ Fixed::Fixed(const float raw)
 			roundf(raw * (1 << Fixed::_fractional_bits))
 		)
 	);
-}
-
-std::ostream	&operator<<( std::ostream &os, const Fixed &fixed)
-{
-	os << (fixed.toFloat());
-	return (os);
 }
 
 bool	Fixed::operator>(const Fixed &other) const
@@ -196,5 +190,11 @@ float	Fixed::toFloat(void) const
 
 int		Fixed::toInt(void) const
 {
-	return (_fixed_point_number >> Fixed::_fractional_bits);
+	return ((*this).getRawBits() >> Fixed::_fractional_bits);
+}
+
+std::ostream	&operator<<( std::ostream &os, const Fixed &fixed)
+{
+	os << (fixed.toFloat());
+	return (os);
 }
