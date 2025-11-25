@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 15:36:45 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/18 23:23:57 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/25 16:14:54 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,13 +29,11 @@ class	Fixed
 		Fixed(void);
 		Fixed(const Fixed &other);
 		Fixed	&operator=(const Fixed &other);
-		~Fixed(void);
-		
+		~Fixed();
+
 		Fixed(const int raw);
 		Fixed(const float raw);
 
-		friend std::ostream	&operator<<(std::ostream &os, const Fixed &fixed);
-		
 		bool	operator>(const Fixed &other) const;
 		bool	operator<(const Fixed &other) const;
 		bool	operator>=(const Fixed &other) const;
@@ -60,5 +58,7 @@ class	Fixed
 		float	toFloat(void) const;
 		int		toInt(void) const;
 };
+
+std::ostream	&operator<<(std::ostream &os, const Fixed &fixed);
 
 #endif
