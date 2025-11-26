@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 22:56:51 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/25 18:39:44 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/26 12:02:27 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,5 +32,7 @@ class	Point
 		Fixed	getX(void) const;
 		Fixed	getY(void) const;
 };
+
+bool	bsp(Point const a, Point const b, Point const c, Point const x);
 
 #endif
