@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 22:56:59 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/26 12:02:41 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/26 12:12:46 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ static const Point	sum_vect(const Point &a, const Point &b)
 	return (Point(b.getX() - a.getX(), b.getY() - a.getY()));
 }
 
-static const Fixed	cross_product(Point a, Point b)
+static const Fixed	cross_product(const Point &a, const Point &b)
 {
 	return ((a.getX() * b.getY()) - (a.getY() * b.getX()));
 }
