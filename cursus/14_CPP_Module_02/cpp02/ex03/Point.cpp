@@ -6,11 +6,12 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 22:56:55 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/25 23:12:41 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/26 12:13:46 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Point.hpp"
+#include "Fixed.hpp"
 
 Point::Point(void) :
 	_x(Fixed(0)),
