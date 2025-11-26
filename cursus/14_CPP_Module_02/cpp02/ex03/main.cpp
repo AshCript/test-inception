@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 15:38:15 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/25 23:22:47 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/26 11:08:44 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,5 +85,6 @@ int	main(void)
 	std::cout << "P(5.0, 5.0) : attendu = TRUE, resultat = " << (bsp(A, B, C, Point(5.0, 5.0)) ? "TRUE" : "FALSE") << std::endl;
 	std::cout << "P(0.501, 0.501) : attendu = TRUE, resultat = " << (bsp(A, B, C, Point(0.501, 0.501)) ? "TRUE" : "FALSE") << std::endl;
 	std::cout << "P(-1.0, 0.0) : attendu = FALSE, resultat = " << (bsp(A, B, C, Point(-1.0, 0.0)) ? "TRUE" : "FALSE") << std::endl;
+	std::cout << "P(10.443, 0.1) : attendu = TRUE, resultat = " << (bsp(A, B, C, Point(10.443, 0.1)) ? "TRUE" : "FALSE") << std::endl;
 	return (0);
 }
