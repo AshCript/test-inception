@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 15:38:15 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/26 11:11:06 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/26 11:18:00 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,7 @@ int	main(void)
 		<< (bsp(Point(1, 1), Point(2, 1), Point(1, 2), Point(3, 3)) ? "TRUE" : "FALSE") << std::endl;
 	std::cout << "\n\n\n----- TEST BSP ADVENCED-----\n" << std::endl;
 	std::cout << "A(0.5, 0.5)\tB(10.5, 0)\tC(5, 10)" << std::endl;
-	std::cout << "P(5, 3) : expected = TRUE, result = " << (bsp(A, B, C, (Point(5.0, 3.0))) ? "TRUE" : "FALSE") << std::endl;
+	std::cout << "P(5, 3) : expected = TRUE, result = " << (bsp(A, B, C, Point(5.0, 3.0)) ? "TRUE" : "FALSE") << std::endl;
 	std::cout << "P(0.5, 0.5) : expected = TRUE, result = " << (bsp(A, B, C, Point(0.5, 0.5)) ? "TRUE" : "FALSE") << std::endl;
 	std::cout << "P(5.0, 5.0) : expected = TRUE, result = " << (bsp(A, B, C, Point(5.0, 5.0)) ? "TRUE" : "FALSE") << std::endl;
 	std::cout << "P(0.501, 0.501) : expected = TRUE, result = " << (bsp(A, B, C, Point(0.501, 0.501)) ? "TRUE" : "FALSE") << std::endl;
