@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 22:56:59 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/26 10:28:16 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/26 12:02:41 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ static bool	is_inside(const Fixed *cross_product)
 	return (false);
 }
 
-bool	bsp(const Point a, const Point b, const Point c, const Point x)
+bool	bsp(Point const a, Point const b, Point const c, Point const x)
 {
 	Fixed	cross_products[3];
 
