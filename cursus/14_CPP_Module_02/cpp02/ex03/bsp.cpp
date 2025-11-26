@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 22:56:59 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/25 23:24:08 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/26 10:28:16 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,12 +15,12 @@
 
 static const Point	sum_vect(const Point &a, const Point &b)
 {
-	return (Point(b.getX().toFloat() - a.getX().toFloat(), b.getY().toFloat() - a.getY().toFloat()));
+	return (Point(b.getX() - a.getX(), b.getY() - a.getY()));
 }
 
 static const Fixed	cross_product(Point a, Point b)
 {
-	return ((a.getX().toFloat() * b.getY().toFloat()) - (a.getY().toFloat() * b.getX().toFloat()));
+	return ((a.getX() * b.getY()) - (a.getY() * b.getX()));
 }
 
 static bool	is_inside(const Fixed *cross_product)
