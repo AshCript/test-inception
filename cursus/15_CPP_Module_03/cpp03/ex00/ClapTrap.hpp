@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 14:34:32 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/20 17:07:44 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/28 13:31:23 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ class	ClapTrap
 		ClapTrap	&operator=(const ClapTrap &other);
 		~ClapTrap(void);
 
-		ClapTrap(std::string name);
+		ClapTrap(const std::string name);
 
 		std::string	getName(void) const;
 		int			getHitPoints(void) const;
