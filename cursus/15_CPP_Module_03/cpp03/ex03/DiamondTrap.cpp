@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/28 14:15:50 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/28 16:15:52 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/28 19:36:28 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,9 @@ DiamondTrap::DiamondTrap(void) :
 	FragTrap()
 {
 	(*this)._name = "default";
-	(*this).setHitPoints(FragTrap::getHitPoints());
-	(*this).setEnergyPoints(ScavTrap::getEnergyPoints());
-	(*this).setAttackDamage(FragTrap::getAttackDamage());
+	(*this).setHitPoints(FragTrap::getFragHitPoints());
+	(*this).setEnergyPoints(ScavTrap::getScavEnergyPoints());
+	(*this).setAttackDamage(FragTrap::getFragAttackDamage());
 	std::cout << "DiamondTrap Default constructor called" << std::endl;
 }
 
@@ -55,13 +55,13 @@ DiamondTrap::~DiamondTrap(void)
 
 DiamondTrap::DiamondTrap(const std::string &name) :
 	ClapTrap(name + "_clap_name"),
-	ScavTrap(),
-	FragTrap()
+	ScavTrap(name),
+	FragTrap(name)
 {
 	(*this)._name = name;
-	(*this).setHitPoints(FragTrap::getHitPoints());
-	(*this).setEnergyPoints(ScavTrap::getEnergyPoints());
-	(*this).setAttackDamage(FragTrap::getAttackDamage());
+	(*this).setHitPoints(FragTrap::getFragHitPoints());
+	(*this).setEnergyPoints(ScavTrap::getScavEnergyPoints());
+	(*this).setAttackDamage(FragTrap::getFragAttackDamage());
 	std::cout << "DiamondTrap Personalized constructor called" << std::endl;
 }
 

@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/21 14:27:11 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/21 21:18:41 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/28 17:09:56 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,18 +82,15 @@ void	ScavTrap::attack(const std::string &target)
 			<< std::endl;
 		return ;
 	}
-	(*this).setEnergyPoints((*this).getEnergyPoints() - ATTACK_DAMAGE);
-	(*this).setAttackDamage((*this).getAttackDamage() + ATTACK_DAMAGE);
+	(*this).setEnergyPoints((*this).getEnergyPoints() - COST);
 	std::cout
 		<< "ScavTrap "
 		<< (*this).getName()
 		<< " attacks "
 		<< target
 		<< " causing "
-		<< ATTACK_DAMAGE
-		<< " points of damage!"
-		<< " TOTAL DAMAGE CAUSED : "
 		<< (*this).getAttackDamage()
+		<< " points of damage!"
 		<< ".\n"
 		<< std::endl;
 }

@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 14:45:06 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/28 13:31:43 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/28 16:32:18 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include <iostream>
 
 ClapTrap::ClapTrap(void) :
-	_name(""),
+	_name("Default"),
 	_hit_points(10),
 	_energy_points(10),
 	_attack_damage(0)

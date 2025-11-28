@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/21 21:00:18 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/28 14:33:43 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/28 19:24:20 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,9 @@ class	FragTrap : virtual public ClapTrap
 		FragTrap(const std::string name);
 
 		void	highFivesGuys(void);
+
+		static unsigned int getFragHitPoints(void);
+		static unsigned int getFragAttackDamage(void);
 };
 
 #endif

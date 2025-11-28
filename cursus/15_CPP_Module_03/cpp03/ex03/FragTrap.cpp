@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/21 21:07:17 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/21 21:42:34 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/28 19:26:13 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,4 +70,14 @@ void	FragTrap::highFivesGuys(void)
 			<< "He has NO Hit Points remaining!"
 			<< std::endl;
 	
+}
+
+unsigned int FragTrap::getFragHitPoints(void)
+{
+	return (100);
+}
+
+unsigned int FragTrap::getFragAttackDamage(void)
+{
+	return (30);
 }
