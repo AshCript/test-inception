@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 14:45:06 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/21 18:36:03 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/28 13:31:43 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,14 @@
 #include <string>
 #include <iostream>
 
-ClapTrap::ClapTrap(void)
+ClapTrap::ClapTrap(void) :
+	_name(""),
+	_hit_points(10),
+	_energy_points(10),
+	_attack_damage(0)
 {
 	std::cout << "ClapTrap Default Constructor Called!" << std::endl;
-	(*this)._name = "";
-	(*this)._hit_points = 10;
-	(*this)._energy_points = 10;
-	(*this)._attack_damage = 0;
+	std::cout << "[WARNING] This ClapTrap has no name. Give it!\n" << std::endl;
 }
 
 ClapTrap::ClapTrap(const ClapTrap &other)
@@ -48,13 +49,23 @@ ClapTrap::~ClapTrap(void)
 	return ;
 }
 
-ClapTrap::ClapTrap(std::string name)
+ClapTrap::ClapTrap(const std::string name) :
+	_name(name),
+	_hit_points(10),
+	_energy_points(10),
+	_attack_damage(0)
 {
 	std::cout << "ClapTrap Personalized Constructor Called!\n" << std::endl;
-	(*this)._name = name;
-	(*this)._hit_points = 10;
-	(*this)._energy_points = 10;
-	(*this)._attack_damage = 0;
+	if (name.empty())
+		std::cout
+			<< "[WARNING] This ClapTrap has no name. Give it!\n"
+			<< std::endl;
+	else
+		std::cout
+			<< "ClapTrap with name "
+			<< name
+			<< " created successfully!\n"
+			<< std::endl;
 }
 
 std::string	ClapTrap::getName(void) const
@@ -78,8 +89,31 @@ int	ClapTrap::getAttackDamage(void) const
 
 ClapTrap	&ClapTrap::setName(std::string name)
 {
-	if ((*this).getName() != name)
+	if ((*this).getName() == name)
+		std::cout
+			<< "ClapTrap Name NOT CHANGED : "
+			<< name
+			<< ".\n"
+			<< std::endl;
+	else
+	{
+		if (((*this).getName().empty()))
+		std::cout
+			<< "This anonymous ClapTrap now has a name."
+			<< " It is called : "
+			<< name
+			<< ".\n"
+			<< std::endl;
+		else
+			std::cout
+				<< "ClapTrap with name "
+				<< (*this).getName().length()
+				<< " becomes : "
+				<< name
+				<< ".\n"
+				<< std::endl;
 		(*this)._name = name;
+	}
 	return (*this);
 }
 

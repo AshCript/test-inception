@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 16:48:09 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/21 22:02:18 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/28 13:33:22 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,6 @@ void	print_scav_trap(ScavTrap &st)
 }
 
 void	print_scav_traps(
-	int i,
 	ScavTrap &st_1,
 	ScavTrap &st_2,
 	ScavTrap &st_3,
