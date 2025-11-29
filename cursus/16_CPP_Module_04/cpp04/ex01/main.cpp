@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 15:43:44 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/29 18:37:11 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/30 01:19:02 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,11 +17,12 @@
 
 int	main()
 {
-	int				n = 3;
+	unsigned int	n = 6;
+	std::cout << "\n--- Animal Array Test ---\n" << std::endl;
 	const Animal*	animal_array[n];
 	const Animal*	j = new Dog();
-	const Animal*	i = new Cat();
-	int				index;
+	const Animal*	i = new Dog();
+	unsigned int	index;
 
 	index = 0;
 	while (index < n)
@@ -32,16 +33,37 @@ int	main()
 			animal_array[index] = new Cat();
 		index++;
 	}
-	std::cout << "ETOETO" << std::endl;
-	animal_array[0] = animal_array[2];
-	
 	delete	i;
 	delete	j;
 	index = 0;
 	while (index < n)
 	{
-		std::cout << index << std::endl;
 		delete animal_array[index];
 		index++;
 	}
+
+	std::cout << "\n--- Deep Copy DOG Test ---\n" << std::endl;
+	Dog	dog1;
+	(*(dog1.getBrain())).setIdea(0, "I want to play!");
+	std::cout << "Dog1 Idea[0]: " << (*(dog1.getBrain())).getIdea(0) << std::endl;
+	Dog	dog2 = dog1;
+	std::cout << "Dog2 Idea[0]: " << (*(dog2.getBrain())).getIdea(0) << std::endl;
+	(*(dog2.getBrain())).setIdea(0, "I want to eat!");
+	std::cout << "After modifying Dog2's idea:" << std::endl;
+	std::cout << "Dog1 Idea[0]: " << (*(dog1.getBrain())).getIdea(0) << std::endl;
+	std::cout << "Dog2 Idea[0]: " << (*(dog2.getBrain())).getIdea(0) << std::endl;
+	
+	std::cout << "\n--- Deep Copy CAT Test ---\n" << std::endl;
+	Cat	*cat1 = new Cat();
+	(*((*cat1).getBrain())).setIdea(0, "I want to sleep!");
+	std::cout << "Cat1 Idea[0]: " << (*((*cat1).getBrain())).getIdea(0) << std::endl;
+	Cat	*cat2 = new Cat(*cat1);
+	std::cout << "Cat2 Idea[0]: " << (*((*cat2).getBrain())).getIdea(0) << std::endl;
+	(*((*cat2).getBrain())).setIdea(0, "I want to hunt!");
+	std::cout << "After modifying Cat2's idea:" << std::endl;
+	std::cout << "Cat1 Idea[0]: " << (*((*cat1).getBrain())).getIdea(0) << std::endl;
+	std::cout << "Cat2 Idea[0]: " << (*((*cat2).getBrain())).getIdea(0) << std::endl;
+	delete	cat1;
+	delete	cat2;
+	return (0);
 }

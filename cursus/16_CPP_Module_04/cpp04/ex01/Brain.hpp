@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 16:27:43 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/29 16:44:32 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/29 22:41:58 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,8 @@ class Brain
 		Brain &operator=(const Brain &other);
 		~Brain(void);
 
-		std::string	getIdea(int i);
-		Brain	&setIdea(int i, std::string idea);
+		std::string	getIdea(int i) const;
+		Brain	&setIdea(int i, const std::string &idea);
 };
 
 #endif
