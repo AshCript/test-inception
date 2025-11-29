@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/21 21:07:17 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/28 19:26:13 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/29 11:57:59 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,10 +66,9 @@ void	FragTrap::highFivesGuys(void)
 		std::cout
 			<< "[ERROR] FragTrap "
 			<< (*this).getName()
-			<< "can't ask for a POSITIVE HIGH-FIVE! "
+			<< " can't ask for a POSITIVE HIGH-FIVE! "
 			<< "He has NO Hit Points remaining!"
 			<< std::endl;
-	
 }
 
 unsigned int FragTrap::getFragHitPoints(void)

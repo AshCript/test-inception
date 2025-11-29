@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 16:48:09 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/28 17:03:20 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/29 11:54:09 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -122,9 +122,9 @@ static void	test_scav_trap()
 	ScavTrap	st_4(st_1);
 
 	print_scav_traps(st_1, st_2, st_3, st_4);
-	st_2 = st_1;
-	print_scav_traps(st_1, st_2, st_3, st_4);
 	st_1.setName("st_1");
+	print_scav_traps(st_1, st_2, st_3, st_4);
+	st_2 = st_1;
 	print_scav_traps(st_1, st_2, st_3, st_4);
 	st_2.setName("st_2");
 	print_scav_traps(st_1, st_2, st_3, st_4);
@@ -162,6 +162,11 @@ static void	test_scav_trap()
 	st_3.takeDamage(10);
 	st_3.attack("Imposter");
 	st_3.beRepaired(10);
+	print_scav_traps(st_1, st_2, st_3, st_4);
+	st_1.guardGate();
+	st_2.guardGate();
+	st_3.guardGate();
+	st_4.guardGate();
 }
 
 int	main(void)

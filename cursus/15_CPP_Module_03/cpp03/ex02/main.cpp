@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 16:48:09 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/21 22:31:30 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/29 11:55:18 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -139,7 +139,7 @@ static void	test_clap_trap(void)
 	ct_3.beRepaired(10);
 }
 
-static void	test_scav_trap(void)
+static void	test_scav_trap()
 {
 	ScavTrap	st_1;
 	ScavTrap	st_2;
@@ -147,13 +147,11 @@ static void	test_scav_trap(void)
 	ScavTrap	st_4(st_1);
 
 	print_scav_traps(st_1, st_2, st_3, st_4);
-	st_2 = st_1;
-	print_scav_traps(st_1, st_2, st_3, st_4);
 	st_1.setName("st_1");
 	print_scav_traps(st_1, st_2, st_3, st_4);
-	st_2.setName("st_2");
+	st_2 = st_1;
 	print_scav_traps(st_1, st_2, st_3, st_4);
-	st_4.setName("st_4");
+	st_2.setName("st_2");
 	print_scav_traps(st_1, st_2, st_3, st_4);
 	st_4.setName("st_4");
 	print_scav_traps(st_1, st_2, st_3, st_4);
@@ -189,6 +187,11 @@ static void	test_scav_trap(void)
 	st_3.takeDamage(10);
 	st_3.attack("Imposter");
 	st_3.beRepaired(10);
+	print_scav_traps(st_1, st_2, st_3, st_4);
+	st_1.guardGate();
+	st_2.guardGate();
+	st_3.guardGate();
+	st_4.guardGate();
 }
 
 static void	test_frag_trap(void)

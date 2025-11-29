@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 14:45:06 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/29 10:27:46 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/29 11:48:18 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,7 +106,7 @@ ClapTrap	&ClapTrap::setName(std::string name)
 		else
 			std::cout
 				<< "ClapTrap with name "
-				<< (*this).getName().length()
+				<< (*this).getName()
 				<< " becomes : "
 				<< name
 				<< ".\n"
