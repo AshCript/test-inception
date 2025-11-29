@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 12:31:36 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/29 16:03:05 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/29 17:37:22 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ class	Animal
 		Animal(void);
 		Animal(const Animal &other);
 		Animal	&operator=(const Animal &other);
-		~Animal(void);
+		virtual ~Animal(void);
 
 		std::string	getType(void) const;
 		Animal	&setType(std::string type);

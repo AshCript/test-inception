@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 15:43:44 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/29 15:51:23 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/29 17:52:20 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,4 +26,7 @@ int	main()
 	i->makeSound();
 	j->makeSound();
 	meta->makeSound();
+	delete meta;
+	delete j;
+	delete i;
 }
