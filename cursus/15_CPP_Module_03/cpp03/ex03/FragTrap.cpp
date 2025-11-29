@@ -6,13 +6,14 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/21 21:07:17 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/29 11:57:59 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/29 12:10:31 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "FragTrap.hpp"
 #include "ClapTrap.hpp"
 #include <iostream>
+#include <string>
 
 FragTrap::FragTrap(void) : ClapTrap()
 {
