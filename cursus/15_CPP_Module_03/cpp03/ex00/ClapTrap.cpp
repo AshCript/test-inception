@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 14:45:06 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/28 16:32:18 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/29 10:27:46 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,6 @@ ClapTrap::ClapTrap(void) :
 	_attack_damage(0)
 {
 	std::cout << "ClapTrap Default Constructor Called!" << std::endl;
-	std::cout << "[WARNING] This ClapTrap has no name. Give it!\n" << std::endl;
 }
 
 ClapTrap::ClapTrap(const ClapTrap &other)
@@ -163,18 +162,15 @@ void	ClapTrap::attack(const std::string &target)
 			<< std::endl;
 		return ;
 	}
-	(*this).setEnergyPoints((*this).getEnergyPoints() - ATTACK_DAMAGE);
-	(*this).setAttackDamage((*this).getAttackDamage() + ATTACK_DAMAGE);
+	(*this).setEnergyPoints((*this).getEnergyPoints() - COST);
 	std::cout
 		<< "ClapTrap "
 		<< (*this).getName()
 		<< " attacks "
 		<< target
 		<< " causing "
-		<< ATTACK_DAMAGE
-		<< " points of damage!"
-		<< " TOTAL DAMAGE CAUSED : "
 		<< (*this).getAttackDamage()
+		<< " points of damage!"
 		<< ".\n"
 		<< std::endl;
 }
@@ -224,8 +220,9 @@ void	ClapTrap::beRepaired(unsigned int amount)
 			<< std::endl;
 		return ;
 	}
-	(*this).setEnergyPoints((*this).getEnergyPoints() - AMOUNT);
-	(*this).setHitPoints((*this).getHitPoints() + amount);
+	(*this)
+		.setEnergyPoints((*this).getEnergyPoints() - COST)
+		.setHitPoints((*this).getHitPoints() + amount);
 	std::cout
 		<< "[REPAIRED] ClapTrap "
 		<< (*this).getName()

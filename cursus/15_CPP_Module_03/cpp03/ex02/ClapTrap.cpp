@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 14:45:06 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/28 17:16:29 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/29 10:27:46 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -220,8 +220,9 @@ void	ClapTrap::beRepaired(unsigned int amount)
 			<< std::endl;
 		return ;
 	}
-	(*this).setEnergyPoints((*this).getEnergyPoints() - COST);
-	(*this).setHitPoints((*this).getHitPoints() + amount);
+	(*this)
+		.setEnergyPoints((*this).getEnergyPoints() - COST)
+		.setHitPoints((*this).getHitPoints() + amount);
 	std::cout
 		<< "[REPAIRED] ClapTrap "
 		<< (*this).getName()

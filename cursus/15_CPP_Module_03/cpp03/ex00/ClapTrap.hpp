@@ -6,14 +6,13 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/20 14:34:32 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/28 13:31:23 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/29 10:23:04 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CLAPTRAP_HPP
 # define CLAPTRAP_HPP
-# define ATTACK_DAMAGE 1
-# define AMOUNT 1
+# define COST 1
 # include <string>
 
 class	ClapTrap
