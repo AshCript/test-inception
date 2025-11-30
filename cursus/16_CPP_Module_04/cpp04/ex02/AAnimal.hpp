@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 12:31:36 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/30 01:28:28 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/30 14:50:51 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,17 +18,16 @@ class	AAnimal
 {
 	protected:
 		std::string	type;
-	
+
+		std::string	getType(void) const;
+		AAnimal	&setType(std::string type);
+		virtual void	makeSound(void) const = 0;
+
 	public:
 		AAnimal(void);
 		AAnimal(const AAnimal &other);
 		AAnimal	&operator=(const AAnimal &other);
 		virtual ~AAnimal(void);
-
-		std::string	getType(void) const;
-		AAnimal	&setType(std::string type);
-
-		virtual void	makeSound(void) const = 0;
 };
 
 #endif

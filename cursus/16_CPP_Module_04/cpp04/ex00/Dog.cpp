@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 15:33:22 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/29 16:25:11 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/30 14:04:50 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 Dog::Dog(void) : Animal()
 {
 	std::cout << "Dog Default Constructor Called\n" << std::endl;
-	type = "Dog";
+	(*this).type = "Dog";
 }
 
 Dog::Dog(const Dog &other) : Animal(other)

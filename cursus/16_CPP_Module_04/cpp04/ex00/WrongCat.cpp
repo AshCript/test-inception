@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 22:33:42 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/30 11:55:13 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/30 14:05:12 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 WrongCat::WrongCat(void) : WrongAnimal()
 {
 	std::cout << "WrongCat Default Constructor Called\n" << std::endl;
-	type = "WrongCat";
+	(*this).type = "WrongCat";
 }
 
 WrongCat::WrongCat(const WrongCat &other) : WrongAnimal(other)

@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 12:55:03 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/30 01:25:54 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/30 14:41:22 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ class	Dog : public AAnimal
 		Dog(void);
 		Dog(const Dog &other);
 		Dog	&operator=(const Dog &other);
-		~Dog(void);
+		virtual ~Dog(void);
 
 		Brain	*getBrain(void) const;
 		Dog	&setBrain(Brain *brain);

@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 15:41:26 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/29 16:25:04 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/30 14:01:26 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 Cat::Cat(void) : Animal()
 {
 	std::cout << "Cat Default Constructor Called\n" << std::endl;
-	type = "Cat";
+	(*this).type = "Cat";
 }
 
 Cat::Cat(const Cat &other) : Animal(other)
