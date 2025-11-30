@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 15:43:44 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/30 01:36:32 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/30 12:37:15 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ int	main()
 	index = 0;
 	while (index < n)
 	{
-		delete animal_array[index];
+		delete (animal_array[index]);
 		index++;
 	}
 
@@ -67,7 +67,7 @@ int	main()
 	std::cout << "\n--- Abstract Class Test ---\n" << std::endl;
 	std::cout << "Cannot instantiate an abstract class AAnimal like this : " << std::endl;
 	std::cout << "AAnimal	*abstract_animal = new AAnimal();" << std::endl;
-	delete	cat1;
-	delete	cat2;
+	delete	(cat1);
+	delete	(cat2);
 	return (0);
 }

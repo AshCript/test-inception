@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 15:41:26 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/30 01:38:40 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/30 12:07:06 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ Cat	&Cat::operator=(const Cat &other)
 	{
 		(*this).type = other.type;
 		if ((*this).brain != NULL)
-			delete (*this).brain;
+			delete ((*this).brain);
 		(*this).brain = new Brain(*(other.brain));
 	}
 	return (*this);
@@ -46,7 +46,7 @@ Cat	&Cat::operator=(const Cat &other)
 Cat::~Cat(void)
 {
 	std::cout << "Cat Destructor Called.\n" << std::endl;
-	delete (*this).brain;
+	delete ((*this).brain);
 }
 
 void	Cat::makeSound(void) const

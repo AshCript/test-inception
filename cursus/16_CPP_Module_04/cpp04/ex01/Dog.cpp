@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 15:33:22 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/30 01:38:50 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/30 12:06:28 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ Dog	&Dog::operator=(const Dog &other)
 	{
 		(*this).type = other.type;
 		if ((*this).brain != NULL)
-			delete (*this).brain;
+			delete ((*this).brain);
 		(*this).brain = new Brain(*(other.brain));
 	}
 	return (*this);
@@ -46,7 +46,7 @@ Dog	&Dog::operator=(const Dog &other)
 Dog::~Dog(void)
 {
 	std::cout << "Dog Destructor Called.\n" << std::endl;
-	delete (*this).brain;
+	delete ((*this).brain);
 }
 
 void	Dog::makeSound(void) const

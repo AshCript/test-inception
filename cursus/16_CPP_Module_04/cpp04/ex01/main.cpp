@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 15:43:44 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/11/30 01:19:02 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/11/30 12:37:06 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ int	main()
 	index = 0;
 	while (index < n)
 	{
-		delete animal_array[index];
+		delete (animal_array[index]);
 		index++;
 	}
 
@@ -63,7 +63,7 @@ int	main()
 	std::cout << "After modifying Cat2's idea:" << std::endl;
 	std::cout << "Cat1 Idea[0]: " << (*((*cat1).getBrain())).getIdea(0) << std::endl;
 	std::cout << "Cat2 Idea[0]: " << (*((*cat2).getBrain())).getIdea(0) << std::endl;
-	delete	cat1;
-	delete	cat2;
+	delete	(cat1);
+	delete	(cat2);
 	return (0);
 }

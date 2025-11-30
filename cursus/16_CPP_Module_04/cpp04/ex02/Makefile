@@ -6,7 +6,7 @@
 #    By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/29 12:30:49 by as-rakot          #+#    #+#              #
-#    Updated: 2025/11/30 01:22:47 by as-rakot         ###   ########.fr        #
+#    Updated: 2025/11/30 12:08:29 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,6 +15,8 @@ NAME = a.out
 SRC = AAnimal.cpp \
 	  Dog.cpp \
 	  Cat.cpp \
+	  WrongAnimal.cpp \
+	  WrongCat.cpp \
 	  Brain.cpp \
 	  main.cpp
 OBJ = $(SRC:.cpp=.cpp.o)
