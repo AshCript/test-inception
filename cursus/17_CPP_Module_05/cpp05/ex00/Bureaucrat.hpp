@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 17:32:15 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/12/13 18:06:35 by as-rakot         ###   ########.fr       */
+/*   Updated: 2025/12/14 17:55:13 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,11 +30,8 @@ class Bureaucrat
 		std::string	getName(void) const;
 		int			getGrade(void) const;
 
-		Bureaucrat	&setName(std::string name);
-		Bureaucrat	&setGrade(int grade);
-
-		void		incrementGrade();
-		void		decrementGrade();
+		void		incrementGrade(void);
+		void		decrementGrade(void);
 
 		class GradeTooLowException : public std::exception
 		{
