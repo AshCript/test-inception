@@ -6,12 +6,13 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 17:31:48 by as-rakot          #+#    #+#             */
-/*   Updated: 2025/12/21 15:58:53 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/04 17:36:21 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "Bureaucrat.hpp"
 #include <iostream>
+#include <exception>
+#include "Bureaucrat.hpp"
 
 int	main(void)
 {
@@ -57,8 +58,27 @@ int	main(void)
 	{
 		std::cerr << e.what() << '\n';
 	}
-	
-	
-	delete bureaucrat_1;
+
+	std::cout << "TESTING bureaucrat_3..." << std::endl;
+	try
+	{
+		Bureaucrat bureaucrat_3("bureaucrat_3", -1);
+	}
+	catch(const std::exception& e)
+	{
+		std::cerr << e.what() << '\n';
+	}
+
+	std::cout << "TESTING bureaucrat_4..." << std::endl;
+	try
+	{
+		Bureaucrat bureaucrat_4("Bur4", 151);
+	}
+	catch(const std::exception& e)
+	{
+		std::cerr << e.what() << '\n';
+	}
+
+	delete (bureaucrat_1);
 	return (0);
 }

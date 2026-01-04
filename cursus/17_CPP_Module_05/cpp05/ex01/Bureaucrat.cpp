@@ -1,0 +1,131 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   Bureaucrat.cpp                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/12/13 17:32:07 by as-rakot          #+#    #+#             */
+/*   Updated: 2026/01/04 17:24:25 by as-rakot         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include <iostream>
+#include <string>
+#include <exception>
+#include "Bureaucrat.hpp"
+#include "Form.hpp"
+
+Bureaucrat::Bureaucrat(void) :
+	_name("anon"), _grade(MIN_GRADE)
+{
+}
+
+Bureaucrat::Bureaucrat(const Bureaucrat &other)
+{
+	*this = other;
+}
+
+Bureaucrat	&Bureaucrat::operator=(const Bureaucrat &other)
+{
+	if (this != &other)
+		(*this)._grade = other.getGrade();
+	return (*this);
+}
+
+Bureaucrat::~Bureaucrat(void)
+{
+}
+
+Bureaucrat::Bureaucrat(std::string const &name)
+	: _name(name), _grade(MIN_GRADE)
+{
+}
+
+Bureaucrat::Bureaucrat(std::string const &name, const int &grade)
+	: _name(name), _grade(grade)
+{
+	if (grade < MAX_GRADE or grade > MIN_GRADE)
+		std::cout << "\n\033[31mBUREAUCRAT NAME : " << (*this)._name << ", GRADE : " << grade << "\033[0m" << std::endl;
+	if (grade < MAX_GRADE)
+		throw Bureaucrat::GradeTooHighException();
+	if (grade > MIN_GRADE)
+		throw Bureaucrat::GradeTooLowException();
+}
+
+std::string Bureaucrat::getName(void) const
+{
+	return ((*this)._name);
+}
+
+int	Bureaucrat::getGrade(void) const
+{
+	return ((*this)._grade);
+}
+
+void	Bureaucrat::incrementGrade(void)
+{
+	int is_exception;
+
+	is_exception = (*this)._grade - 1 < MAX_GRADE;
+	switch(is_exception)
+	{
+		case 1 :
+			throw Bureaucrat::GradeTooHighException();
+			break ;
+		default :
+			break ;
+	}
+	(*this)._grade--;
+
+}
+
+void	Bureaucrat::decrementGrade(void)
+{
+	int is_exception;
+
+	is_exception = (*this)._grade + 1 > MIN_GRADE;
+	switch(is_exception)
+	{
+		case 1 :
+			throw Bureaucrat::GradeTooLowException();
+			break ;
+		default :
+			break ;
+	}
+	(*this)._grade++;
+}
+
+void		Bureaucrat::signForm(Form *form)
+{
+	try
+	{
+		if (form == NULL)
+			return ;
+		(*form).beSigned(*this);
+		std::cout << *this << " signed " << *form << std::endl;
+	}
+	catch (const std::exception &e)
+	{
+		std::cout
+			<< *this << " couldn't sign "
+			<< *form << " because " << e.what()
+			<< std::endl;
+	}
+}
+
+const char	*Bureaucrat::GradeTooLowException::what() const throw()
+{
+	return ("\033[31mEXCEPTION : GRADE VALUE IS BEYOND THE LOWEST ALLOWED VALUE (150).\033[0m");
+}
+
+const char	*Bureaucrat::GradeTooHighException::what() const throw()
+{
+	return ("\033[31mEXCEPTION : GRADE VALUE IS BEYOND THE HIGHEST ALLOWED VALUE (0).\033[0m");
+};
+
+std::ostream	&operator<<(std::ostream &os, Bureaucrat const &bureaucrat)
+{
+	os << bureaucrat.getName() << ", bureaucrat grade " << bureaucrat.getGrade();
+	return (os);
+}
