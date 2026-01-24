@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 17:32:07 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/04 17:35:09 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/24 17:43:13 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ Bureaucrat::Bureaucrat(std::string const &name, const int &grade)
 	: _name(name), _grade(grade)
 {
 	if (grade < MAX_GRADE or grade > MIN_GRADE)
-		std::cout << "\n\033[31mBUREAUCRAT NAME : " << (*this)._name << ", GRADE : " << grade << "\033[0m" << std::endl;
+		std::cout << "\n\033[31mBUREAUCRAT NAME : " << (*this).getName() << ", GRADE : " << (*this).getGrade() << "\033[0m" << std::endl;
 	if (grade < MAX_GRADE)
 		throw Bureaucrat::GradeTooHighException();
 	if (grade > MIN_GRADE)
@@ -66,7 +66,7 @@ void	Bureaucrat::incrementGrade(void)
 {
 	int is_exception;
 
-	is_exception = (*this)._grade - 1 < MAX_GRADE;
+	is_exception = (*this).getGrade() - 1 < MAX_GRADE;
 	switch(is_exception)
 	{
 		case 1 :
@@ -83,7 +83,7 @@ void	Bureaucrat::decrementGrade(void)
 {
 	int is_exception;
 
-	is_exception = (*this)._grade + 1 > MIN_GRADE;
+	is_exception = (*this).getGrade() + 1 > MIN_GRADE;
 	switch(is_exception)
 	{
 		case 1 :
@@ -103,7 +103,7 @@ const char	*Bureaucrat::GradeTooLowException::what() const throw()
 const char	*Bureaucrat::GradeTooHighException::what() const throw()
 {
 	return ("\033[31mEXCEPTION : GRADE VALUE IS BEYOND THE HIGHEST ALLOWED VALUE (0).\033[0m");
-};
+}
 
 std::ostream	&operator<<(std::ostream &os, Bureaucrat const &bureaucrat)
 {

@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/04 12:29:27 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/24 13:51:30 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/24 17:40:45 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ Form::Form(
 {
 	if (!(_grade_to_sign_form <= MIN_GRADE and _grade_to_sign_form >= MAX_GRADE))
 	{
-		std::cout << "\n\033[31mFORM NAME : " << (*this)._name << ", GRADE TO SIGN : " << grade_to_sign_form << "\033[0m" << std::endl;
+		std::cout << "\n\033[31mFORM NAME : " << (*this).getName() << ", GRADE TO SIGN : " << (*this).getGradeToSignForm() << "\033[0m" << std::endl;
 		if (_grade_to_sign_form > MIN_GRADE)
 			throw Bureaucrat::GradeTooLowException();
 		else if (_grade_to_sign_form < MAX_GRADE)
@@ -59,7 +59,7 @@ Form::Form(
 	}
 	if (!(_grade_to_exec_form <= MIN_GRADE and _grade_to_exec_form >= MAX_GRADE))
 	{
-		std::cout << "\n\033[31mFORM NAME : " << (*this)._name << ", GRADE TO EXECUTE : " << grade_to_sign_form << "\033[0m" << std::endl;
+		std::cout << "\n\033[31mFORM NAME : " << (*this).getName() << ", GRADE TO EXECUTE : " << (*this).getGradeToExecForm() << "\033[0m" << std::endl;
 		if (_grade_to_exec_form > MIN_GRADE)
 			throw Bureaucrat::GradeTooLowException();
 		else if (_grade_to_exec_form < MAX_GRADE)
@@ -89,7 +89,7 @@ int	Form::getGradeToExecForm(void) const
 
 void		Form::beSigned(const Bureaucrat &bureaucrat)
 {
-	if (bureaucrat.getGrade() > (*this)._grade_to_sign_form)
+	if (bureaucrat.getGrade() > (*this).getGradeToSignForm())
 		throw Form::GradeTooLowException();
 	(*this)._is_signed = true;
 }

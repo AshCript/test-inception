@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 17:32:15 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/24 14:02:25 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/24 16:56:40 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,7 @@ class Bureaucrat
 		void		incrementGrade(void);
 		void		decrementGrade(void);
 		void		signForm(AForm *form);
+		void		executeForm(AForm const & form) const;
 
 
 		class GradeTooLowException : public std::exception
