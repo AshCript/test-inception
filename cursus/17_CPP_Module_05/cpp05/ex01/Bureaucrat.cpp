@@ -116,12 +116,12 @@ void		Bureaucrat::signForm(Form *form)
 
 const char	*Bureaucrat::GradeTooLowException::what() const throw()
 {
-	return ("\033[31mEXCEPTION : GRADE VALUE IS BEYOND THE LOWEST ALLOWED VALUE (150).\033[0m");
+	return ("\033[31mEXCEPTION : GRADE VALUE IS BEYOND THE LOWEST ALLOWED SIGNING VALUE (150).\033[0m");
 }
 
 const char	*Bureaucrat::GradeTooHighException::what() const throw()
 {
-	return ("\033[31mEXCEPTION : GRADE VALUE IS BEYOND THE HIGHEST ALLOWED VALUE (0).\033[0m");
+	return ("\033[31mEXCEPTION : GRADE VALUE IS BEYOND THE HIGHEST ALLOWED SIGNING VALUE (0).\033[0m");
 };
 
 std::ostream	&operator<<(std::ostream &os, Bureaucrat const &bureaucrat)

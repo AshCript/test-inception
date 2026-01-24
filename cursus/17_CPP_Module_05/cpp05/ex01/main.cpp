@@ -71,8 +71,8 @@ int	main(void)
 
 	std::cout << "TESTING form_2..." << std::endl;
 	try {
-		Form	form_2("Form_2", 1000, 140);
-
+		Form	form_2("Form_2", 149, 140);
+		std::cout << bureaucrat_2 << std::endl;
 		(bureaucrat_2).signForm(&form_2);
 	}
 	catch(const std::exception& e)
