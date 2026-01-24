@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 17:32:07 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/24 13:51:23 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/24 14:02:16 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include <string>
 #include <exception>
 #include "Bureaucrat.hpp"
-#include "Form.hpp"
+#include "AForm.hpp"
 
 Bureaucrat::Bureaucrat(void) :
 	_name("anon"), _grade(MIN_GRADE)
@@ -96,7 +96,7 @@ void	Bureaucrat::decrementGrade(void)
 	(*this)._grade++;
 }
 
-void		Bureaucrat::signForm(Form *form)
+void		Bureaucrat::signForm(AForm *form)
 {
 	try
 	{

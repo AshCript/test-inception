@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 17:32:15 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/04 17:05:45 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/24 14:02:25 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,9 +17,9 @@
 # include <iostream>
 # include <string>
 # include <exception>
-# include "Form.hpp"
+# include "AForm.hpp"
 
-class Form;
+class AForm;
 
 class Bureaucrat
 {
@@ -41,7 +41,7 @@ class Bureaucrat
 
 		void		incrementGrade(void);
 		void		decrementGrade(void);
-		void		signForm(Form *form);
+		void		signForm(AForm *form);
 
 
 		class GradeTooLowException : public std::exception

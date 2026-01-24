@@ -6,14 +6,14 @@
 #    By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/24 13:49:35 by as-rakot          #+#    #+#              #
-#    Updated: 2026/01/24 13:51:21 by as-rakot         ###   ########.fr        #
+#    Updated: 2026/01/24 14:02:46 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = a.out
 
 SRC = Bureaucrat.cpp \
-	  Form.cpp \
+	  AForm.cpp \
 	  main.cpp
 OBJ = $(SRC:.cpp=.cpp.o)
 CC = c++

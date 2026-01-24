@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/04 12:29:27 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/24 13:54:08 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/24 13:58:14 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,31 +15,31 @@
 #include <exception>
 #include "Bureaucrat.hpp"
 
-Form::Form(void) :
+AForm::AForm(void) :
 	_name("anonymous_form"),
 	_is_signed(false),
 	_grade_to_sign_form(MAX_GRADE),
 	_grade_to_exec_form(MAX_GRADE)
 {}
 
-Form::Form(const Form &other) :
+AForm::AForm(const AForm &other) :
 	_grade_to_sign_form(other.getGradeToSignForm()),
 	_grade_to_exec_form(other.getGradeToExecForm())
 {
 	*this = other;
 }
 
-Form	&Form::operator=(const Form &other)
+AForm	&AForm::operator=(const AForm &other)
 {
 	if (this != &other)
 		(*this)._is_signed = other.getIsSigned();
 	return (*this);
 }
 
-Form::~Form(void)
+AForm::~AForm(void)
 {}
 
-Form::Form(
+AForm::AForm(
 	const std::string &name,
 	const int &grade_to_sign_form,
 	const int &grade_to_exec_form
@@ -67,44 +67,44 @@ Form::Form(
 	}
 }
 		
-std::string	Form::getName(void) const
+std::string	AForm::getName(void) const
 {
 	return ((*this)._name);
 }
 
-bool		Form::getIsSigned(void) const
+bool		AForm::getIsSigned(void) const
 {
 	return ((*this)._is_signed);
 }
 
-int	Form::getGradeToSignForm(void) const
+int	AForm::getGradeToSignForm(void) const
 {
 	return ((*this)._grade_to_sign_form);
 }
 
-int	Form::getGradeToExecForm(void) const
+int	AForm::getGradeToExecForm(void) const
 {
 	return ((*this)._grade_to_exec_form);
 }
 
-void		Form::beSigned(const Bureaucrat &bureaucrat)
+void		AForm::beSigned(const Bureaucrat &bureaucrat)
 {
 	if (bureaucrat.getGrade() > (*this)._grade_to_sign_form)
-		throw Form::GradeTooLowException();
+		throw AForm::GradeTooLowException();
 	(*this)._is_signed = true;
 }
 
-const char	*Form::GradeTooLowException::what() const throw()
+const char	*AForm::GradeTooLowException::what() const throw()
 {
 	return ("\033[31m BEYOND THE LOWEST GRADE ALLOWED VALUE\033[0m");
 }
 
-const char	*Form::GradeTooHighException::what() const throw()
+const char	*AForm::GradeTooHighException::what() const throw()
 {
 	return ("\033[31mBEYOND THE HIGHEST GRADE ALLOWED VALUE\033[0m");
 }
 
-std::ostream	&operator<<(std::ostream &os, const Form &form)
+std::ostream	&operator<<(std::ostream &os, const AForm &form)
 {
 	os << form.getName() << "[ is_signed : " << form.getIsSigned()
 		<< ", grade_to_sign : " << form.getGradeToSignForm()

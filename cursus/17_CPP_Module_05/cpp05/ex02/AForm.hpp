@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/04 12:29:16 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/24 13:54:10 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/24 13:58:20 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 
 class Bureaucrat;
 
-class Form
+class AForm
 {
 	private:
 		const std::string	_name;
@@ -28,12 +28,12 @@ class Form
 		const int			_grade_to_exec_form;
 
 	public:
-		Form(void);
-		Form(const Form &other);
-		Form	&operator=(const Form &other);
-		~Form(void);
+		AForm(void);
+		AForm(const AForm &other);
+		AForm	&operator=(const AForm &other);
+		~AForm(void);
 
-		Form(const std::string &name, const int &grade_to_sign_form = MAX_GRADE, const int &grade_to_exec_form = MAX_GRADE);
+		AForm(const std::string &name, const int &grade_to_sign_form = MAX_GRADE, const int &grade_to_exec_form = MAX_GRADE);
 		
 		std::string	getName(void) const;
 		bool		getIsSigned(void) const;
@@ -55,6 +55,6 @@ class Form
 		};
 };
 
-std::ostream	&operator<<(std::ostream &os, const Form &form);
+std::ostream	&operator<<(std::ostream &os, const AForm &form);
 
 #endif

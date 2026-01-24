@@ -6,14 +6,14 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 17:31:48 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/24 13:51:25 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/24 14:02:31 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <iostream>
 #include <exception>
 #include "Bureaucrat.hpp"
-#include "Form.hpp"
+#include "AForm.hpp"
 
 int	main(void)
 {
@@ -57,9 +57,9 @@ int	main(void)
 	std::cout << "TESTING form_1..." << std::endl;
 	try
 	{
-		Form	*form_1;
+		AForm	*form_1;
 		
-		form_1 = new Form("Form_1", 1);
+		form_1 = new AForm("Form_1", 1);
 		(*bureaucrat_1).signForm(form_1);
 		(bureaucrat_2).signForm(form_1);
 		delete (form_1);
@@ -71,7 +71,7 @@ int	main(void)
 
 	std::cout << "TESTING form_2..." << std::endl;
 	try {
-		Form	form_2("Form_2", 149, 140);
+		AForm	form_2("Form_2", 149, 140);
 		std::cout << bureaucrat_2 << std::endl;
 		(bureaucrat_2).signForm(&form_2);
 	}
