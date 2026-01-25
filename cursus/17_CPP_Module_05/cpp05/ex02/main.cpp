@@ -6,80 +6,73 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 17:31:48 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/24 14:02:31 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/25 13:06:48 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <iostream>
-#include <exception>
 #include "Bureaucrat.hpp"
 #include "AForm.hpp"
+#include "ShrubberyCreationForm.hpp"
+#include "RobotomyRequestForm.hpp"
+#include "PresidentialPardonForm.hpp"
 
 int	main(void)
 {
-	Bureaucrat *bureaucrat_1 = new Bureaucrat("Rakoto");
-	Bureaucrat bureaucrat_2 = Bureaucrat();
-
-	std::cout << "TESTING *bureaucrat_1..." << std::endl;
-	try
-	{
-		for (int i = 0 ; i < 150 ; i++)
-		{
-			(*bureaucrat_1).incrementGrade();
-			std::cout << "ITERATION " << i + 1 << "	:	" <<  *bureaucrat_1 << std::endl;
-		}
-	}
-	catch(const std::exception& e)
-	{
-		std::cerr << e.what() << '\n';
-	}
-	std::cout << "TESTING bureaucrat_2..." << std::endl;
-	try
-	{
-		for (int i = 0 ; i < 150 ; i++)
-			(bureaucrat_2).incrementGrade();
-	}
-	catch(const std::exception& e)
-	{
-		std::cerr << e.what() << '\n';
-	}
-
-	try
-	{
-		for (int i = 150 ; i < 300 ; i++)
-			(bureaucrat_2).decrementGrade();
-	}
-	catch(const std::exception& e)
-	{
-		std::cerr << e.what() << '\n';
-	}
+	/**
+	 * TEST 1 : BUREAUCRAT WITH SHRUBBERY CREATION FORM
+	 */
+	Bureaucrat				*bureaucrat = new Bureaucrat("as-rakot", 146);
+	ShrubberyCreationForm	*shrubberyCreationForm = new ShrubberyCreationForm("home");
 	
-	std::cout << "TESTING form_1..." << std::endl;
-	try
-	{
-		AForm	*form_1;
-		
-		form_1 = new AForm("Form_1", 1);
-		(*bureaucrat_1).signForm(form_1);
-		(bureaucrat_2).signForm(form_1);
-		delete (form_1);
-	}
-	catch(const std::exception& e)
-	{
-		std::cerr << e.what() << '\n';
-	}
+	(*bureaucrat).signForm(shrubberyCreationForm);
+	(*bureaucrat).incrementGrade();
+	(*bureaucrat).signForm(shrubberyCreationForm);
+	(*bureaucrat).executeForm(*shrubberyCreationForm);
+	(*bureaucrat).incrementGrade();
+	(*bureaucrat).incrementGrade();
+	(*bureaucrat).incrementGrade();
+	(*bureaucrat).incrementGrade();
+	(*bureaucrat).incrementGrade();
+	(*bureaucrat).incrementGrade();
+	(*bureaucrat).incrementGrade();
+	(*bureaucrat).executeForm(*shrubberyCreationForm);
+	(*bureaucrat).incrementGrade();
+	(*bureaucrat).executeForm(*shrubberyCreationForm);
 
-	std::cout << "TESTING form_2..." << std::endl;
-	try {
-		AForm	form_2("Form_2", 149, 140);
-		std::cout << bureaucrat_2 << std::endl;
-		(bureaucrat_2).signForm(&form_2);
-	}
-	catch(const std::exception& e)
-	{
-		std::cerr << e.what() << '\n';
-	}
+	/**
+	 * TEST 2 : BUREAUCRAT WITH ROBOTOMY REQUEST FORM
+	 */
+	RobotomyRequestForm	*robotomyRequestForm = new RobotomyRequestForm("Terminator");
 
-	delete (bureaucrat_1);
+	(*bureaucrat).signForm(robotomyRequestForm);
+	(*bureaucrat).executeForm(*robotomyRequestForm);
+	while ((*bureaucrat).getGrade() > (*robotomyRequestForm).getGradeToSignForm())
+		(*bureaucrat).incrementGrade();
+	(*bureaucrat).signForm(robotomyRequestForm);
+	(*bureaucrat).executeForm(*robotomyRequestForm);
+	while ((*bureaucrat).getGrade() > (*robotomyRequestForm).getGradeToExecForm())
+		(*bureaucrat).incrementGrade();
+	(*bureaucrat).executeForm(*robotomyRequestForm);
+
+	/**
+	 * TEST 3 : BUREAUCRAT WITH PRESIDENTIAL PARDON FORM
+	 */
+	PresidentialPardonForm	*presidentialPardonForm = new PresidentialPardonForm("Ecrevice");
+
+	(*bureaucrat).signForm(presidentialPardonForm);
+	(*bureaucrat).executeForm(*presidentialPardonForm);
+	while ((*bureaucrat).getGrade() > (*presidentialPardonForm).getGradeToSignForm())
+		(*bureaucrat).incrementGrade();
+	(*bureaucrat).signForm(presidentialPardonForm);
+	(*bureaucrat).executeForm(*presidentialPardonForm);
+	while ((*bureaucrat).getGrade() > (*presidentialPardonForm).getGradeToExecForm())
+		(*bureaucrat).incrementGrade();
+	(*bureaucrat).executeForm(*presidentialPardonForm);
+
+	delete (bureaucrat);
+	delete (shrubberyCreationForm);
+	delete (robotomyRequestForm);
+	delete (presidentialPardonForm);
 	return (0);
 }
