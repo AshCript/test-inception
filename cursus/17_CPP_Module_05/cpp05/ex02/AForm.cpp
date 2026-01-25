@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/04 12:29:27 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/24 17:42:49 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/25 11:05:19 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,7 +100,7 @@ void	AForm::execute(Bureaucrat const &executor) const
 		throw AForm::FormNotSignedException();
 	if (executor.getGrade() > (*this).getGradeToExecForm())
 		throw AForm::GradeTooLowException();
-	(*this).executeAction();
+	(*this)._executeAction();
 }
 
 const char	*AForm::GradeTooLowException::what() const throw()
