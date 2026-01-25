@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 17:32:07 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/24 17:45:24 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/25 11:05:37 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -123,7 +123,7 @@ void	Bureaucrat::executeForm(AForm const & form) const
 	}
 	catch (const std::exception &e)
 	{
-		std::err
+		std::cerr
 			<< "\033[31m"
 			<< *this
 			<< " couldn't execute form : "
