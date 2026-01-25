@@ -6,7 +6,7 @@
 #    By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/24 13:49:35 by as-rakot          #+#    #+#              #
-#    Updated: 2026/01/25 12:02:45 by as-rakot         ###   ########.fr        #
+#    Updated: 2026/01/25 17:09:47 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,6 +17,7 @@ SRC = Bureaucrat.cpp \
 	  ShrubberyCreationForm.cpp \
 	  RobotomyRequestForm.cpp \
 	  PresidentialPardonForm.cpp \
+	  Intern.cpp \
 	  main.cpp
 OBJ = $(SRC:.cpp=.cpp.o)
 CC = c++
