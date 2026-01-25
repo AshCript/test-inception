@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/04 12:29:16 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/24 15:46:07 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/25 10:22:22 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ class AForm
 		const int			_grade_to_sign_form;
 		const int			_grade_to_exec_form;
 
-		virtual void	executeAction(void) const = 0;
+		virtual void	_executeAction(void) const = 0;
 
 	public:
 		AForm(void);
