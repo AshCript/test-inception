@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 17:31:48 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/25 13:06:48 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/25 14:56:43 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int	main(void)
 	 * TEST 1 : BUREAUCRAT WITH SHRUBBERY CREATION FORM
 	 */
 	Bureaucrat				*bureaucrat = new Bureaucrat("as-rakot", 146);
-	ShrubberyCreationForm	*shrubberyCreationForm = new ShrubberyCreationForm("home");
+	AForm	*shrubberyCreationForm = new ShrubberyCreationForm("home");
 	
 	(*bureaucrat).signForm(shrubberyCreationForm);
 	(*bureaucrat).incrementGrade();
@@ -43,7 +43,7 @@ int	main(void)
 	/**
 	 * TEST 2 : BUREAUCRAT WITH ROBOTOMY REQUEST FORM
 	 */
-	RobotomyRequestForm	*robotomyRequestForm = new RobotomyRequestForm("Terminator");
+	AForm	*robotomyRequestForm = new RobotomyRequestForm("Terminator");
 
 	(*bureaucrat).signForm(robotomyRequestForm);
 	(*bureaucrat).executeForm(*robotomyRequestForm);
@@ -58,7 +58,7 @@ int	main(void)
 	/**
 	 * TEST 3 : BUREAUCRAT WITH PRESIDENTIAL PARDON FORM
 	 */
-	PresidentialPardonForm	*presidentialPardonForm = new PresidentialPardonForm("Ecrevice");
+	AForm	*presidentialPardonForm = new PresidentialPardonForm("Ecrevice");
 
 	(*bureaucrat).signForm(presidentialPardonForm);
 	(*bureaucrat).executeForm(*presidentialPardonForm);
