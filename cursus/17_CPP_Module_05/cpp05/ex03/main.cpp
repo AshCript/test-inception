@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 17:31:48 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/25 13:06:48 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/25 18:00:57 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,15 +16,18 @@
 #include "ShrubberyCreationForm.hpp"
 #include "RobotomyRequestForm.hpp"
 #include "PresidentialPardonForm.hpp"
+#include "Intern.hpp"
 
 int	main(void)
 {
+	Intern	the_boss;
 	/**
-	 * TEST 1 : BUREAUCRAT WITH SHRUBBERY CREATION FORM
+	 * TEST 1 : BUREAUCRAT WITH SHRUBBERY CREATION FORM USING INTERN FORM BUILDER.
 	 */
-	Bureaucrat				*bureaucrat = new Bureaucrat("as-rakot", 146);
-	ShrubberyCreationForm	*shrubberyCreationForm = new ShrubberyCreationForm("home");
-	
+	Bureaucrat	*bureaucrat = new Bureaucrat("as-rakot", 146);
+	AForm		*shrubberyCreationForm = the_boss.makeForm("random form", "Park");
+
+	shrubberyCreationForm = the_boss.makeForm("shrubbery creation", "Park");
 	(*bureaucrat).signForm(shrubberyCreationForm);
 	(*bureaucrat).incrementGrade();
 	(*bureaucrat).signForm(shrubberyCreationForm);
@@ -41,10 +44,11 @@ int	main(void)
 	(*bureaucrat).executeForm(*shrubberyCreationForm);
 
 	/**
-	 * TEST 2 : BUREAUCRAT WITH ROBOTOMY REQUEST FORM
+	 * TEST 2 : BUREAUCRAT WITH ROBOTOMY REQUEST FORM USING INTERN FORM BUILDER.
 	 */
-	RobotomyRequestForm	*robotomyRequestForm = new RobotomyRequestForm("Terminator");
+	AForm	*robotomyRequestForm = the_boss.makeForm("invalid robotomy form", "Terminator");
 
+	robotomyRequestForm = the_boss.makeForm("robotomy request", "Terminator");
 	(*bureaucrat).signForm(robotomyRequestForm);
 	(*bureaucrat).executeForm(*robotomyRequestForm);
 	while ((*bureaucrat).getGrade() > (*robotomyRequestForm).getGradeToSignForm())
@@ -56,10 +60,11 @@ int	main(void)
 	(*bureaucrat).executeForm(*robotomyRequestForm);
 
 	/**
-	 * TEST 3 : BUREAUCRAT WITH PRESIDENTIAL PARDON FORM
+	 * TEST 3 : BUREAUCRAT WITH PRESIDENTIAL PARDON FORM USING INTERN FORM BUILDER.
 	 */
-	PresidentialPardonForm	*presidentialPardonForm = new PresidentialPardonForm("Ecrevice");
+	AForm	*presidentialPardonForm = the_boss.makeForm("invalid presidential form", "Ecrevice");
 
+	presidentialPardonForm = the_boss.makeForm("presidential pardon", "Ecrevice");
 	(*bureaucrat).signForm(presidentialPardonForm);
 	(*bureaucrat).executeForm(*presidentialPardonForm);
 	while ((*bureaucrat).getGrade() > (*presidentialPardonForm).getGradeToSignForm())
