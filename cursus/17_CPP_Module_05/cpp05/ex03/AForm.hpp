@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/04 12:29:16 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/25 10:22:22 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/28 19:05:01 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,10 +22,10 @@ class Bureaucrat;
 class AForm
 {
 	private:
-		const std::string	_name;
+		std::string const	_name;
 		bool				_is_signed;
-		const int			_grade_to_sign_form;
-		const int			_grade_to_exec_form;
+		int const			_grade_to_sign_form;
+		int const			_grade_to_exec_form;
 
 		virtual void	_executeAction(void) const = 0;
 
@@ -35,7 +35,7 @@ class AForm
 		AForm	&operator=(const AForm &other);
 		virtual ~AForm(void) = 0;
 
-		AForm(const std::string &name, const int &grade_to_sign_form = MAX_GRADE, const int &grade_to_exec_form = MAX_GRADE);
+		AForm(std::string const &name, int const &grade_to_sign_form = MAX_GRADE, int const &grade_to_exec_form = MAX_GRADE);
 		
 		std::string		getName(void) const;
 		bool			getIsSigned(void) const;
@@ -65,6 +65,6 @@ class AForm
 		};
 };
 
-std::ostream	&operator<<(std::ostream &os, const AForm &form);
+std::ostream	&operator<<(std::ostream &os, AForm const &form);
 
 #endif
