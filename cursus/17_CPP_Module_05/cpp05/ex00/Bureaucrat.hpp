@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 17:32:15 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/28 18:44:36 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/28 19:22:00 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,8 @@ class Bureaucrat
 	private:
 		std::string const	_name;
 		int					_grade;
+
+		Bureaucrat	&setGrade(int const &grade);
 
 	public:
 		Bureaucrat(void);
