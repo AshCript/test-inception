@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/04 12:29:27 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/24 17:40:45 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/28 18:51:05 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,14 +22,14 @@ Form::Form(void) :
 	_grade_to_exec_form(MAX_GRADE)
 {}
 
-Form::Form(const Form &other) :
+Form::Form(Form const &other) :
 	_grade_to_sign_form(other.getGradeToSignForm()),
 	_grade_to_exec_form(other.getGradeToExecForm())
 {
 	*this = other;
 }
 
-Form	&Form::operator=(const Form &other)
+Form	&Form::operator=(Form const &other)
 {
 	if (this != &other)
 		(*this)._is_signed = other.getIsSigned();
@@ -40,9 +40,9 @@ Form::~Form(void)
 {}
 
 Form::Form(
-	const std::string &name,
-	const int &grade_to_sign_form,
-	const int &grade_to_exec_form
+	std::string const	&name,
+	int const			&grade_to_sign_form,
+	int const			&grade_to_exec_form
 ) :
 	_name(name),
 	_is_signed(false),
@@ -87,7 +87,7 @@ int	Form::getGradeToExecForm(void) const
 	return ((*this)._grade_to_exec_form);
 }
 
-void		Form::beSigned(const Bureaucrat &bureaucrat)
+void		Form::beSigned(Bureaucrat const &bureaucrat)
 {
 	if (bureaucrat.getGrade() > (*this).getGradeToSignForm())
 		throw Form::GradeTooLowException();
@@ -104,7 +104,7 @@ const char	*Form::GradeTooHighException::what() const throw()
 	return ("\033[31mBEYOND THE HIGHEST GRADE ALLOWED VALUE\033[0m");
 }
 
-std::ostream	&operator<<(std::ostream &os, const Form &form)
+std::ostream	&operator<<(std::ostream &os, Form const &form)
 {
 	os << form.getName() << "[ is_signed : " << form.getIsSigned()
 		<< ", grade_to_sign : " << form.getGradeToSignForm()
