@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 17:32:07 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/25 11:05:37 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/28 18:56:05 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,12 @@ Bureaucrat::Bureaucrat(void) :
 {
 }
 
-Bureaucrat::Bureaucrat(const Bureaucrat &other)
+Bureaucrat::Bureaucrat(Bureaucrat const &other)
 {
 	*this = other;
 }
 
-Bureaucrat	&Bureaucrat::operator=(const Bureaucrat &other)
+Bureaucrat	&Bureaucrat::operator=(Bureaucrat const &other)
 {
 	if (this != &other)
 		(*this)._grade = other.getGrade();
@@ -42,7 +42,7 @@ Bureaucrat::Bureaucrat(std::string const &name)
 {
 }
 
-Bureaucrat::Bureaucrat(std::string const &name, const int &grade)
+Bureaucrat::Bureaucrat(std::string const &name, int const &grade)
 	: _name(name), _grade(grade)
 {
 	if (grade < MAX_GRADE or grade > MIN_GRADE)
