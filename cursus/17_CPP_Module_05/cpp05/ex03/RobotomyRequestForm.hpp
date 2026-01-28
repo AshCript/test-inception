@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/24 14:25:44 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/25 11:18:41 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/28 19:42:57 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,19 +19,19 @@
 
 class RobotomyRequestForm : public AForm
 {
-    private :
-        std::string     _target;
-        virtual void	_executeAction(void) const;
+	private :
+		std::string		_target;
+		virtual void	_executeAction(void) const;
 
-    public :
+	public :
 		RobotomyRequestForm(void);
 		RobotomyRequestForm(RobotomyRequestForm const &other);
 		RobotomyRequestForm	&operator=(RobotomyRequestForm const &other);
 		~RobotomyRequestForm(void);
 
-        RobotomyRequestForm(std::string target);
+		RobotomyRequestForm(std::string target);
 
-        std::string getTarget(void) const;
+		std::string getTarget(void) const;
 };
 
 #endif
