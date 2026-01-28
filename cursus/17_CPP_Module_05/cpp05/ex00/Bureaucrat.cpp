@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 17:32:07 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/28 19:23:31 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/28 19:27:25 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ Bureaucrat	&Bureaucrat::setGrade(int const &grade)
 
 void	Bureaucrat::incrementGrade(void)
 {
-	int is_exception;
+	int	is_exception;
 
 	is_exception = (*this).getGrade() - 1 < MAX_GRADE;
 	switch(is_exception)
@@ -86,7 +86,7 @@ void	Bureaucrat::incrementGrade(void)
 
 void	Bureaucrat::decrementGrade(void)
 {
-	int is_exception;
+	int	is_exception;
 
 	is_exception = (*this).getGrade() + 1 > MIN_GRADE;
 	switch(is_exception)
