@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 17:32:15 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/04 17:35:25 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/28 18:44:36 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ class Bureaucrat
 		~Bureaucrat(void);
 
 		Bureaucrat(std::string const &name);
-		Bureaucrat(std::string const &name, const int &grade);
+		Bureaucrat(std::string const &name, int const &grade);
 
 		std::string	getName(void) const;
 		int			getGrade(void) const;
