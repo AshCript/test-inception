@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 17:32:07 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/28 18:56:05 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/28 19:30:39 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,9 +63,15 @@ int	Bureaucrat::getGrade(void) const
 	return ((*this)._grade);
 }
 
+Bureaucrat	&Bureaucrat::setGrade(int const &grade)
+{
+	(*this)._grade = grade;
+	return (*this);
+}
+
 void	Bureaucrat::incrementGrade(void)
 {
-	int is_exception;
+	int	is_exception;
 
 	is_exception = (*this).getGrade() - 1 < MAX_GRADE;
 	switch(is_exception)
@@ -76,13 +82,13 @@ void	Bureaucrat::incrementGrade(void)
 		default :
 			break ;
 	}
-	(*this)._grade--;
+	(*this).setGrade((*this).getGrade() - 1);
 
 }
 
 void	Bureaucrat::decrementGrade(void)
 {
-	int is_exception;
+	int	is_exception;
 
 	is_exception = (*this).getGrade() + 1 > MIN_GRADE;
 	switch(is_exception)
@@ -93,7 +99,7 @@ void	Bureaucrat::decrementGrade(void)
 		default :
 			break ;
 	}
-	(*this)._grade++;
+	(*this).setGrade((*this).getGrade() + 1);
 }
 
 void	Bureaucrat::signForm(AForm *form)
