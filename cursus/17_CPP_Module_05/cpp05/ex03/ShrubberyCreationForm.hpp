@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/24 14:25:44 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/25 12:21:17 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/28 19:42:25 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,19 +19,19 @@
 
 class ShrubberyCreationForm : public AForm
 {
-    private :
-        std::string     _target;
-        virtual void	_executeAction(void) const;
+	private :
+		std::string		_target;
+		virtual void	_executeAction(void) const;
 
-    public :
+	public :
 		ShrubberyCreationForm(void);
 		ShrubberyCreationForm(ShrubberyCreationForm const &other);
 		ShrubberyCreationForm	&operator=(ShrubberyCreationForm const &other);
 		~ShrubberyCreationForm(void);
 
-        ShrubberyCreationForm(std::string target);
+		ShrubberyCreationForm(std::string target);
 
-        std::string getTarget(void) const;
+		std::string getTarget(void) const;
 };
 
 #endif
