@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/24 14:25:44 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/25 11:50:39 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/28 19:38:55 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,19 +19,19 @@
 
 class PresidentialPardonForm : public AForm
 {
-    private :
-        std::string     _target;
-        virtual void	_executeAction(void) const;
+	private :
+		std::string		_target;
+		virtual void	_executeAction(void) const;
 
-    public :
+	public :
 		PresidentialPardonForm(void);
 		PresidentialPardonForm(PresidentialPardonForm const &other);
 		PresidentialPardonForm	&operator=(PresidentialPardonForm const &other);
 		~PresidentialPardonForm(void);
 
-        PresidentialPardonForm(std::string target);
+		PresidentialPardonForm(std::string target);
 
-        std::string getTarget(void) const;
+		std::string getTarget(void) const;
 };
 
 #endif
