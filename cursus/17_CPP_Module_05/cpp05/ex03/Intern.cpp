@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/25 14:46:15 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/25 17:55:37 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/31 19:34:41 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,16 +69,20 @@ AForm	*Intern::makeForm(std::string const &form_name, std::string const &form_ta
 
 	while (form_name.compare(Intern::form_names[i]) != 0 and i < 3)
 		i++;
-	if (i > 2)
+	switch(i)
 	{
-		std::cerr
-			<< "Error creating Form : Intern checked that Form with name "
-			<< form_name
-			<< " doesn't exist!"
-			<< std::endl
-		;
+		case 0 :
+		case 1 :
+		case 2 :
+			return (formCreationFunctions[i](form_target));
+		default :
+			std::cerr
+				<< "Error creating Form : Intern checked that Form with name "
+				<< form_name
+				<< " doesn't exist!"
+				<< std::endl
+			;
 	}
-	else
-		return (formCreationFunctions[i](form_target));
+		
 	return (NULL);
 }
