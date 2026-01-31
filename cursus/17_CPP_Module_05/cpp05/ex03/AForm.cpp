@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/04 12:29:27 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/28 19:05:56 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/31 19:25:16 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,7 @@ void	AForm::beSigned(Bureaucrat const &bureaucrat)
 	(*this)._is_signed = true;
 }
 
-void	AForm::execute(Bureaucrat const &executor) const
+void	AForm::execute(Bureaucrat const & executor) const
 {
 	if (!(*this).getIsSigned())
 		throw AForm::FormNotSignedException();

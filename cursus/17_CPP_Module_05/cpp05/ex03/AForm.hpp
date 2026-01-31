@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/04 12:29:16 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/28 19:05:01 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/31 19:25:04 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ class AForm
 		int				getGradeToExecForm(void) const;
 
 		void			beSigned(const Bureaucrat &bureaucrat);
-		void			execute(Bureaucrat const &executor) const;
+		void			execute(Bureaucrat const & executor) const;
 
 
 		class GradeTooLowException : public std::exception
