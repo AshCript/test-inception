@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/25 10:08:47 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/25 13:10:01 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/31 19:18:11 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,10 +52,8 @@ std::string RobotomyRequestForm::getTarget(void) const
 void	RobotomyRequestForm::_executeAction(void) const
 {
 	std::cout << "Bzzzzzzzzzzzzzzzzzzzzzzzz... 🐝🐝🐝" << std::endl;
-	if (rand() % 2 == 0)
-	{
+	if (rand() % 2)
 		std::cout << (*this).getTarget() << " has been robotomized successfully!" << std::endl;
-	}
 	else
 		std::cout << "The robotomization of " << (*this).getTarget() << " failed!" << std::endl;
 }
