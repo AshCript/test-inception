@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 17:32:07 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/28 19:27:30 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/31 18:51:21 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,7 +111,7 @@ void		Bureaucrat::signForm(Form *form)
 		(*form).beSigned(*this);
 		std::cout << *this << " signed " << *form << std::endl;
 	}
-	catch (const std::exception &e)
+	catch (std::exception const &e)
 	{
 		std::cout
 			<< *this << " couldn't sign "
