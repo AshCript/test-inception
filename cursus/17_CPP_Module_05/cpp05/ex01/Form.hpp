@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/04 12:29:16 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/28 18:49:57 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/31 18:41:44 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ class Form
 		std::string const	_name;
 		bool				_is_signed;
 		int const			_grade_to_sign_form;
-		int	const		_grade_to_exec_form;
+		int	const			_grade_to_exec_form;
 
 	public:
 		Form(void);
