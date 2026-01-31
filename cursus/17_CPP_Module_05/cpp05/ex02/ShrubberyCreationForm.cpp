@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/25 10:08:47 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/31 19:09:24 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/01/31 19:13:11 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,12 +59,13 @@ void	ShrubberyCreationForm::_executeAction(void) const
 	if (!output_file.is_open())
 		throw std::ofstream::failure("\n\033[31m[ERROR] Unable to open file " + (*this).getTarget() + "_shrubbery : " + std::strerror(errno) + "\033[0m");
 
-	output_file << "    *    " << std::endl;
-	output_file << "   ***   " << std::endl;
-	output_file << "  *****  " << std::endl;
-	output_file << " ******* " << std::endl;
-	output_file << "*********" << std::endl;
-	output_file << "   | |   " << std::endl;
-	output_file << "#########" << std::endl;
+	output_file << "    *    \n"
+				<< "   ***   \n"
+				<< "  *****  \n"
+				<< " ******* \n"
+				<< "*********\n"
+				<< "   | |   \n"
+				<< "#########"
+				<< std::endl;
 	output_file.close();
 }
