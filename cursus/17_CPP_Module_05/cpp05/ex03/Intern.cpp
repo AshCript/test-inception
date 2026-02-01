@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/25 14:46:15 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/01/31 19:34:41 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/02/01 11:41:09 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 #include "ShrubberyCreationForm.hpp"
 #include "RobotomyRequestForm.hpp"
 #include "PresidentialPardonForm.hpp"
+#include <iostream>
 #include <string>
 
 std::string const	Intern::form_names[3] =
@@ -59,7 +60,11 @@ Intern::~Intern(void)
 
 AForm	*Intern::makeForm(std::string const &form_name, std::string const &form_target)
 {
-	int	i = 0;
+	int		i(0);
+	AForm	*new_form;
+
+	new_form = NULL;
+
 	AForm *(*formCreationFunctions[3])(std::string const &form_target) =
 	{
 		&Intern::createShrubberyCreationForm,
@@ -74,15 +79,15 @@ AForm	*Intern::makeForm(std::string const &form_name, std::string const &form_ta
 		case 0 :
 		case 1 :
 		case 2 :
-			return (formCreationFunctions[i](form_target));
+			new_form = formCreationFunctions[i](form_target);
+			std::cout << "\033[1m\033[32mIntern creates " << *new_form << "\033[0m\033[0m" << std::endl;
 		default :
 			std::cerr
-				<< "Error creating Form : Intern checked that Form with name "
+				<< "\033[31mError creating Form : Intern checked that Form with name "
 				<< form_name
-				<< " doesn't exist!"
+				<< " doesn't exist!\033[0m"
 				<< std::endl
 			;
 	}
-		
-	return (NULL);
+	return (new_form);
 }
