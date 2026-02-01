@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/25 14:46:15 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/02/01 11:41:09 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/02/01 14:35:51 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,6 +81,7 @@ AForm	*Intern::makeForm(std::string const &form_name, std::string const &form_ta
 		case 2 :
 			new_form = formCreationFunctions[i](form_target);
 			std::cout << "\033[1m\033[32mIntern creates " << *new_form << "\033[0m\033[0m" << std::endl;
+			break ;
 		default :
 			std::cerr
 				<< "\033[31mError creating Form : Intern checked that Form with name "
@@ -88,6 +89,7 @@ AForm	*Intern::makeForm(std::string const &form_name, std::string const &form_ta
 				<< " doesn't exist!\033[0m"
 				<< std::endl
 			;
+			break ;
 	}
 	return (new_form);
 }
