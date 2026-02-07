@@ -20,14 +20,15 @@ class ScalarConverter
 		ScalarConverter(void);
 		ScalarConverter(ScalarConverter const &other);
 		ScalarConverter	&operator=(ScalarConverter const &other);
-		~ScalarConverter(void);
-
+		
 		static void	printCharValue(std::string const &str);
 		static void	printIntValue(std::string const &str);
 		static void	printFloatValue(std::string const &str);
 		static void	printDoubleValue(std::string const &str);
-
+		
 	public :
+		~ScalarConverter(void);
+
 		static void	convert(std::string const &str);
 };
 
