@@ -6,12 +6,12 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/12 19:09:11 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/02/12 19:11:33 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/02/13 18:51:45 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef A_HPP
-# define A_HPP
+#ifndef C_HPP
+# define C_HPP
 # include "Base.hpp"
 
 class C : public Base
