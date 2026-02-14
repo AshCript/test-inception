@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/12 19:42:15 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/02/13 19:33:42 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/02/14 18:51:42 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 #include "C.hpp"
 #include <string>
 #include <cstdlib>
+#include <ctime>
 #include <iostream>
 
 Base::Base(void)
@@ -50,8 +51,10 @@ Base	*Base::generate(void)
 			return (new A());
 		case 1 :
 			return (new B());
-		default :
+		case 2 :
 			return (new C());
+		default :
+			return (NULL);
 	}
 }
 
@@ -69,13 +72,49 @@ void	Base::identify(Base *p)
 	{
 		if (values[i])
 		{
-			std::cout << types[i] << std::endl;
-			break ;
+			std::cout << "Object type : " << types[i] << std::endl;
+			return ;
 		}
 	}
+	std::cout << "Unknown Type." << std::endl;
 }
 
 void	Base::identify(Base &p)
 {
-	identify(&p);
+	try
+	{
+		A	&a = dynamic_cast<A&>(p);
+		(void)a;
+		std::cout << "Object type : A" << std::endl;
+		return ;
+	}
+	catch(std::exception &e)
+	{
+
+	}
+
+	try
+	{
+		B	&b = dynamic_cast<B&>(p);
+		(void)b;
+		std::cout << "Object type : B" << std::endl;
+		return ;
+	}
+	catch(std::exception &e)
+	{
+
+	}
+
+	try
+	{
+		C	&c = dynamic_cast<C&>(p);
+		(void)c;
+		std::cout << "Object type : C" << std::endl;
+		return ;
+	}
+	catch(std::exception	&e)
+	{
+
+	}
+	std::cout << "Unknown Type." << std::endl;
 }
