@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/04 17:53:03 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/02/08 11:49:40 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/02/14 19:29:49 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,26 @@
 #include <sstream>
 #include <cmath>
 #include <iomanip>
+
+ScalarConverter::ScalarConverter(void)
+{
+
+}
+
+ScalarConverter::ScalarConverter(ScalarConverter const &other)
+{
+	static_cast<void>(other);
+}
+
+ScalarConverter	&ScalarConverter::operator=(ScalarConverter const &other)
+{
+	static_cast<void>(other);
+	return (*this);
+}
+ScalarConverter::~ScalarConverter(void)
+{
+
+}
 
 void	ScalarConverter::printCharValue(std::string const &str)
 {
