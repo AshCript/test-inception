@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/12 19:42:15 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/02/14 18:51:42 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/02/14 19:36:02 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ Base::Base(Base const &other)
 
 Base	&Base::operator=(Base const &other)
 {
-	(void) other;
+	static_cast<void>(other);
 	return (*this);
 }
 
