@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/04 17:52:54 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/02/05 18:39:08 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/02/15 15:32:13 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,12 +20,7 @@ class ScalarConverter
 		ScalarConverter(void);
 		ScalarConverter(ScalarConverter const &other);
 		ScalarConverter	&operator=(ScalarConverter const &other);
-		
-		static void	printCharValue(std::string const &str);
-		static void	printIntValue(std::string const &str);
-		static void	printFloatValue(std::string const &str);
-		static void	printDoubleValue(std::string const &str);
-		
+
 	public :
 		~ScalarConverter(void);
 
