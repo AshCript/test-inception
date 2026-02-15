@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/08 12:32:49 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/02/08 18:01:42 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/02/15 18:48:40 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ struct  Data
 		Data	&operator=(Data const &other);
 		~Data(void);
 
-		Data(std::string pseudo = "anon", int age = 18, float weight = 65.0f, bool is_male = true);
+		Data(std::string pseudo, int age = 18, float weight = 65.0f, bool is_male = true);
 
 		long		getId(void) const;
 		std::string	getPseudo(void) const;
