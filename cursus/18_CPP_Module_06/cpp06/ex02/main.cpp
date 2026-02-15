@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/13 19:14:27 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/02/14 18:53:21 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/02/15 09:46:53 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	main(void)
 	Base *b = new Base();
 	Base *unknown_pointer = (*b).generate();
 	Base &unknown_reference = *unknown_pointer;
-	Base *null_pointer  = NULL;
+	Base *null_pointer = NULL;
 
 	std::cout << "===========================================================" << std::endl;
 	std::cout << "\nTEST CASE 1 : calling identify by passing a pointer as argument." << std::endl;
