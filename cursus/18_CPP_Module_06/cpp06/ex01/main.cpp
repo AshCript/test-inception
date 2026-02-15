@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/08 12:10:06 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/02/08 18:02:40 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/02/15 18:50:47 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,15 +18,24 @@
 int main(void)
 {
     Data    *me = new Data("As Josvah");
-    Data    *other = new Data("Jane Doe", 26, 86, false);
+    Data    other;
 
+    other
+        .setPseudo("Jane Doe")
+        .setAge(26)
+        .setWeight(86)
+        .isMale(false);
+        
     std::cout << *me << std::endl;
-    std::cout << *other << std::endl;
+    uintptr_t   serialized_me_data = Serializer::serialize(me);
+    Data    *deserialized_me_data = Serializer::deserialize(serialized_me_data);
+    std::cout << *deserialized_me_data << std::endl;
     
-    uintptr_t   serialized_data = Serializer::serialize(me);
-    Data    *deserialized_data = Serializer::deserialize(serialized_data);
-    std::cout << *deserialized_data << std::endl;
+    std::cout << other << std::endl;
+    uintptr_t   serialized_other_data = Serializer::serialize(&other);
+    Data    *deserialized_other_data = Serializer::deserialize(serialized_other_data);
+    std::cout << *deserialized_other_data << std::endl;
+
     delete me;
-    delete other;
     return (0);
 }
