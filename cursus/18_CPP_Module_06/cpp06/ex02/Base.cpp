@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/12 19:42:15 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/02/14 19:36:02 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/02/16 19:43:14 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ Base	*Base::generate(void)
 
 void	Base::identify(Base *p)
 {
-	int		i(-1);
+	int			i(-1);
 	Base		*values[3] = {
 		dynamic_cast<A*>(p),
 		dynamic_cast<B*>(p),
