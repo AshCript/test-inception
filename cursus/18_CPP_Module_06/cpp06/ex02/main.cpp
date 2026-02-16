@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/13 19:14:27 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/02/15 09:46:53 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/02/16 18:26:39 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ int	main(void)
 	std::cout << "\nTEST CASE 4 : calling identify by passing a NULL pointer as argument." << std::endl;
 	(*b).identify(null_pointer);
 	std::cout << "\n===========================================================" << std::endl;
-	std::cout << "\nTEST CASE 4 : calling identify by passing a dereferenced NULL pointer as argument." << std::endl;
+	std::cout << "\nTEST CASE 5 : calling identify by passing a dereferenced NULL pointer as argument." << std::endl;
 	(*b).identify(*null_pointer);
 	std::cout << "\n===========================================================" << std::endl;
 
