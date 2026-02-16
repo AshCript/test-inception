@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 15:40:38 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/02/15 18:31:09 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/02/16 19:52:34 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -144,10 +144,7 @@ void	printFloatValue(std::string const &str, bool is_valid_number)
 	{
 		ss.str(str_copy);
 		ss >> str_as_double;
-		if (
-            str_copy == "nan"
-            or str_copy == "nanf"
-        )
+		if (not is_valid_number)
 			std::cout << "nanf";
 		else if (
             str_copy == "-inf"
@@ -162,8 +159,6 @@ void	printFloatValue(std::string const &str, bool is_valid_number)
             or str_as_double > std::numeric_limits<float>::max()
         )
 			std::cout << "+inff";
-		else if (not is_valid_number)
-			std::cout << "impossible";
 		else
 			std::cout << std::fixed << std::setprecision(1) << str_as_double << "f";
 	}
@@ -183,10 +178,7 @@ void	printDoubleValue(std::string const &str, bool is_valid_number)
 	{
 		ss.str(str_copy);
 		ss >> str_as_double;
-		if (
-            str_copy == "nan"
-            or str_copy == "nanf"
-        )
+		if (not is_valid_number)
 			std::cout << "nan";
 		else if (
             str_copy == "-inf"
@@ -200,8 +192,6 @@ void	printDoubleValue(std::string const &str, bool is_valid_number)
             or str_as_double > std::numeric_limits<double>::max()
         )
 			std::cout << "+inf";
-		else if (not is_valid_number)
-			std::cout << "impossible";
 		else
 			std::cout << std::fixed << std::setprecision(1) << str_as_double;
 	}
