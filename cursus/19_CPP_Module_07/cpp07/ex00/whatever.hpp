@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/20 17:46:49 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/02/20 19:02:11 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/02/21 17:45:48 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void	swap(T &a, T &b)
 }
 
 template <typename T>
-T	min(T a, T b)
+T const	&min(T const &a, T const &b)
 {
 	if (a < b)
 		return (a);
@@ -32,7 +32,7 @@ T	min(T a, T b)
 }
 
 template <typename T>
-T	max(T a, T b)
+T const	&max(T const &a, T const &b)
 {
 	if (a > b)
 		return (a);
