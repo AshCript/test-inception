@@ -48,10 +48,10 @@ N'oubliez pas que l'énoncé spécifie que si les deux valeurs sont égales, la 
 ```cpp
 template <typename T>
 T max(T a, T b) {
-    return (a >= b) ? a : b;
+    return (a > b) ? a : b;
 }
 ```
 
-En utilisant `a >= b`, vous garantissez que `b` est retourné si `a` et `b` sont égaux. C'est une petite modification qui fait une grande différence dans le comportement de votre fonction.
+En utilisant `a > b`, vous garantissez que `b` est retourné si `a` et `b` sont égaux. C'est une petite modification qui fait une grande différence dans le comportement de votre fonction.
 
 [Visit StudyRaid](https://app.studyraid.com/en/read/79239/3728223/structure-de-retour-de-la-valeur-la-plus-grande)
