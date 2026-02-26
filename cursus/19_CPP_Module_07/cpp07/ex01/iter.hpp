@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/22 17:38:24 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/02/23 19:07:00 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/02/26 18:36:34 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,10 +22,7 @@ void	iter(T (&array)[S], size_t const &length, F func)
 	size_t	until_index(0);
 
 	if (length == 0)
-	{
-		std::cerr << "Error: Invalid array size." << std::endl;
 		return ;
-	}
 	if (sizeof(array) / sizeof(*array) < length)
 		until_index = (sizeof(array) / sizeof(*array)) - 1;
 	else
