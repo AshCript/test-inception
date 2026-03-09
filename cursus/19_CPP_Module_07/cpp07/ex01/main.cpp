@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/22 17:37:57 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/03/09 12:09:04 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/03/09 16:10:45 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -216,7 +216,7 @@ struct	FloatShowFunctor
 /**
  * START TEST CASE 13 : PERSON CLASS
  */
-class Person
+class	Person
 {
 	private:
 		std::string	_name;
@@ -247,32 +247,32 @@ class Person
 		Person &operator=(Person const &other)
 		{
 			if (this != &other) {
-				this->_name = other.getName();
-				this->_age = other.getAge();
+				(*this)._name = other.getName();
+				(*this)._age = other.getAge();
 			}
 			return (*this);
 		}
 
 		std::string getName(void) const
 		{
-			return this->_name;
+			return ((*this)._name);
 		}
 
 		int 	getAge(void) const
 		{
-			return this->_age;
+			return ((*this)._age);
 		}
 
 		void	setName(std::string name)
 		{
-			this->_name = name;
+			(*this)._name = name;
 		}
 
 		void	setAge(int age)
 		{
 			if (age < 0)
 				throw std::runtime_error("Invalid Age Exception : Age cannot be negative.");
-			this->_age = age;
+			(*this)._age = age;
 		}
 };
 
