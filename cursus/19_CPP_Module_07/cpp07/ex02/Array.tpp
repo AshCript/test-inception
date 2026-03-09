@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/09 12:21:28 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/03/09 15:18:09 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/03/09 16:10:07 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,21 +67,21 @@ Array<T>::~Array(void)
 template <typename T>
 T	&Array<T>::operator[](unsigned int index)
 {
-	if (index >= this->_n)
+	if (index >= (*this)._n)
 	{
 		throw std::out_of_range("Index out of bounds");
 	}
-	return (this->_array[index]);
+	return ((*this)._array[index]);
 }
 
 template <typename T>
 T const	&Array<T>::operator[](unsigned int index) const
 {
-	if (index >= this->_n)
+	if (index >= (*this)._n)
 	{
 		throw std::out_of_range("Index out of bounds");
 	}
-	return (this->_array[index]);
+	return ((*this)._array[index]);
 }
 
 template <typename T>
