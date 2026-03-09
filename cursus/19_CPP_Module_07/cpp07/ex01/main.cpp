@@ -6,40 +6,57 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/22 17:37:57 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/02/26 18:32:31 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/03/09 12:09:04 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <iostream>
 #include <string>
 #include <cstddef>
+#include <exception>
 #include "iter.hpp"
 
-struct	StrShowFunctor
-{
-	void	operator()(std::string const &str)
-	{
-		std::cout << str << " ";
-	}
-};
+/**
+ * START UTILITIES
+ */
 
-struct	StrToUpperFunctor
+/**
+ * START TEST CASE 1 : STRING.
+ */
+void	strtoupper(std::string &str)
 {
-	void	operator()(std::string &str)
-	{
-			size_t	len(str.size());
-			size_t	i(0);
+	size_t	len(str.size());
+	size_t	i(0);
 
-			if (str.empty())
-				return ;
-			while (i < len)
-			{
-				if (str[i] >= 'a' and str[i] <= 'z')
-					str[i] -= 32;
-				i++;
-			}
+	if (str.empty())
+		return ;
+	while (i < len)
+	{
+		if (str[i] >= 'a' and str[i] <= 'z')
+			str[i] -= 32;
+		i++;
 	}
-};
+}
+/**
+ * END TEST CASE 1.
+ */
+
+/**
+ * START TEST CASE 2 : CONST STRING.
+ */
+
+void	strshow(std::string const &str)
+{
+	std::cout << str << " ";
+}
+
+/**
+ * END TEST CASE 2.
+ */
+
+/**
+ * START TEST CASE 3 : STRING FUNCTOR.
+ */
 
 struct	StrToLowerFunctor
 {
@@ -59,93 +76,544 @@ struct	StrToLowerFunctor
 	}
 };
 
-void	strshow(std::string const &str)
+/**
+ * END TEST CASE 3.
+ */
+
+/**
+ * START TEST CASE 4 : CONST STRING FUNCTOR.
+ */
+
+struct	StrShowFunctor
 {
-	std::cout << str << " ";
+	void	operator()(std::string const &str)
+	{
+		std::cout << str << " ";
+	}
+};
+
+/**
+ * END TEST CASE 4.
+ */
+
+/**
+ * TEST CASE 5 : INT.
+ */
+
+void	intPow(int &i)
+{
+	i *= i;
 }
 
-void	strtoupper(std::string &str)
-{
-	size_t	len(str.size());
-	size_t	i(0);
+/**
+ * END TEST CASE 5.
+ */
 
-	if (str.empty())
-		return ;
-	while (i < len)
-	{
-		if (str[i] >= 'a' and str[i] <= 'z')
-			str[i] -= 32;
-		i++;
-	}
+/**
+ * TEST CASE 6 : CONST INT.
+ */
+
+void	intShow(int const &i)
+{
+	std::cout << i << " ";
 }
 
-void	strtolower(std::string &str)
-{
-	size_t	len(str.size());
-	size_t	i(0);
+/**
+ * END TEST CASE 6.
+ */
 
-	if (str.empty())
-		return ;
-	while (i < len)
+/**
+ * TEST CASE 7 :INT FUNCTOR
+ */
+
+struct	IntIncrementFunctor
+{
+	void	operator()(int &i)
 	{
-		if (str[i] >= 'A' and str[i] <= 'Z')
-			str[i] += 32;
 		i++;
 	}
+};
+
+/**
+ * END TEST CASE 7.
+ */
+
+/**
+ * TEST CASE 8 : CONST INT FUNCTOR.
+ */
+
+struct	IntShowFunctor
+{
+	void	operator()(int const &i)
+	{
+		std::cout << i << " ";
+	}
+};
+
+/**
+ * END TEST CASE 8.
+ */
+
+/**
+ * TEST CASE 9 : FLOAT.
+ */
+
+void	floatAbs(float &f)
+{
+	if (f < 0)
+		f *= -1;
+}
+
+/**
+ * END TEST CASE 9.
+ */
+
+/**
+ * TEST CASE 10 : CONST FLOAT.
+ */
+
+void	floatShow(float const &f)
+{
+	std::cout << f << " ";
+}
+
+/**
+ * END TEST CASE 10.
+ */
+
+/**
+ * TEST CASE 11 : FLOAT FUNCTOR.
+ */
+
+struct	FloatDecrementFunctor
+{
+	void	operator()(float &f)
+	{
+		f -= 0.01;
+	}
+};
+
+/**
+ * END TEST CASE 11.
+ */
+
+/**
+ * TEST CASE 12 : CONST FLOAT FUNCTOR.
+ */
+
+struct	FloatShowFunctor
+{
+	void	operator()(float const &f)
+	{
+		std::cout << f << " ";
+	}
+};
+
+/**
+ * END TEST CASE 12.
+ */
+
+/**
+ * START TEST CASE 13 : PERSON CLASS
+ */
+class Person
+{
+	private:
+		std::string	_name;
+		int			_age;
+
+	public:
+		Person(void) :
+			_name("Unknown"),
+			_age(0)
+		{}
+
+		Person(std::string name, int age) :
+			_name(name),
+			_age(age)
+		{
+			if (age < 0)
+				throw std::runtime_error("Invalid Age Exception : Age cannot be negative.");
+		}
+
+		Person(Person const &other)
+		{
+			*this = other;
+		}
+
+		~Person(void)
+		{}
+
+		Person &operator=(Person const &other)
+		{
+			if (this != &other) {
+				this->_name = other.getName();
+				this->_age = other.getAge();
+			}
+			return (*this);
+		}
+
+		std::string getName(void) const
+		{
+			return this->_name;
+		}
+
+		int 	getAge(void) const
+		{
+			return this->_age;
+		}
+
+		void	setName(std::string name)
+		{
+			this->_name = name;
+		}
+
+		void	setAge(int age)
+		{
+			if (age < 0)
+				throw std::runtime_error("Invalid Age Exception : Age cannot be negative.");
+			this->_age = age;
+		}
+};
+
+std::ostream &operator<<(std::ostream &o, Person const &p) {
+    o << "Name : " << p.getName() << ", Age : " << p.getAge();
+    return (o);
+}
+
+void personIncrementAge(Person &p) {
+    p.setAge(p.getAge() + 1);
+}
+
+void personShow(Person const &p) {
+    std::cout << "[" << p << "] ";
+}
+
+struct PersonResetFunctor {
+    void operator()(Person &p) {
+        p.setName("Reset");
+        p.setAge(0);
+    }
+};
+
+struct PersonShowFunctor {
+    void operator()(Person const &p) {
+        std::cout << "[" << p << "] ";
+    }
+};
+
+/**
+ * END TEST CASE 13.
+ */
+
+/**
+ * END UTILITIES
+ */
+
+
+/**
+ * TEST CASES
+ */
+
+void	testString(void)
+{
+	std::cout << "\033[1m\033[34m============================================" << std::endl;
+	std::cout << "|            START TEST STRING             |" << std::endl;
+	std::cout << "============================================\033[0m" << std::endl;
+	std::string array[] = {"antananarivo", "madagascar", "code", "campus"};
+	std::cout << "\033[1m\033[34mContent of String Array :\033[0m" << std::endl;
+	iter(array, 4, strshow);
+	std::cout << std::endl;
+	std::cout << "\033[1m\033[34mUpdating String Array : changing to Upper Case.\033[0m" << std::endl;
+	iter(array, 4, strtoupper);
+	std::cout << "\033[1m\033[34mContent of String Array after update (using a Functor) :\033[0m" << std::endl;
+	StrShowFunctor	str_show_functor;
+	iter(array, 4, str_show_functor);
+	std::cout << std::endl;
+	std::cout << "\033[1m\033[34mUpdating String Array : changing to Lower Case.\033[0m" << std::endl;
+	StrToLowerFunctor	str_to_lower_functor;
+	iter(array, 4, str_to_lower_functor);
+	std::cout << "\033[1m\033[34mContent of String Array after update (using a Functor) :\033[0m" << std::endl;
+	iter(array, 4, str_show_functor);
+	std::cout << std::endl;
+	std::cout << "\033[1m\033[34m============================================" << std::endl;
+	std::cout << "|             END TEST STRING              |" << std::endl;
+	std::cout << "============================================\033[0m" << std::endl;
+}
+
+void	testConstString(void)
+{
+	std::cout << "\033[1m\033[34m============================================" << std::endl;
+	std::cout << "|          START TEST CONST STRING         |" << std::endl;
+	std::cout << "============================================\033[0m" << std::endl;
+	std::string const array[] = {"antananarivo", "madagascar", "code", "campus"};
+	std::cout << "\033[1m\033[34mContent of const String Array :\033[0m" << std::endl;
+	iter(array, 4, strshow);
+	std::cout << std::endl;
+	std::cout << "\033[1m\033[34mContent of const String Array (using a Functor) :\033[0m" << std::endl;
+	StrShowFunctor	str_show_functor;
+	iter(array, 4, str_show_functor);
+	std::cout << std::endl;
+	std::cout << "\033[1m\033[34m============================================" << std::endl;
+	std::cout << "|          END TEST CONST STRING           |" << std::endl;
+	std::cout << "============================================\033[0m" << std::endl;
+}
+
+void	testInt()
+{
+	std::cout << "\033[1m\033[34m============================================" << std::endl;
+	std::cout << "|              START TEST INT              |" << std::endl;
+	std::cout << "============================================\033[0m" << std::endl;
+	int	array[] = {2, 3, 5, 7, 11};
+	std::cout << "\033[1m\033[34mContent of int Array :\033[0m" << std::endl;
+	iter(array, 5, intShow);
+	std::cout << std::endl;
+	std::cout << "\033[1m\033[34mUpdating int Array : changing to its pow value.\033[0m" << std::endl;
+	iter(array, 5, intPow);
+	std::cout << "\033[1m\033[34mContent of int Array after update (using a Functor) :\033[0m" << std::endl;
+	IntShowFunctor	int_show_functor;
+	iter(array, 5, int_show_functor);
+	std::cout << std::endl;
+	std::cout << "\033[1m\033[34mUpdating int Array : changing to its increment value.\033[0m" << std::endl;
+	IntIncrementFunctor	int_increment_functor;
+	iter(array, 5, int_increment_functor);
+	std::cout << "\033[1m\033[34mContent of int Array after update (using a Functor) :\033[0m" << std::endl;
+	iter(array, 5, int_show_functor);
+	std::cout << std::endl;
+	std::cout << "\033[1m\033[34m============================================" << std::endl;
+	std::cout << "|               END TEST INT               |" << std::endl;
+	std::cout << "============================================\033[0m" << std::endl;
+}
+
+void	testConstInt()
+{
+	std::cout << "\033[1m\033[34m============================================" << std::endl;
+	std::cout << "|            START TEST CONST INT          |" << std::endl;
+	std::cout << "============================================\033[0m" << std::endl;
+	int	const array[] = {2, 3, 5, 7, 11};
+	std::cout << "\033[1m\033[34mContent of const int Array :\033[0m" << std::endl;
+	iter(array, 5, intShow);
+	std::cout << std::endl;
+	std::cout << "\033[1m\033[34mContent of const int Array (using a Functor) :\033[0m" << std::endl;
+	IntShowFunctor	int_show_functor;
+	iter(array, 5, int_show_functor);
+	std::cout << std::endl;
+	std::cout << "\033[1m\033[34m============================================" << std::endl;
+	std::cout << "|            END TEST CONST INT            |" << std::endl;
+	std::cout << "============================================\033[0m" << std::endl;
+}
+
+void	testFloat()
+{
+	std::cout << "\033[1m\033[34m============================================" << std::endl;
+	std::cout << "|             START TEST FLOAT             |" << std::endl;
+	std::cout << "============================================\033[0m" << std::endl;
+	float	array[] = {26.5, -32.06, 4.2, 0.42, -0.42};
+	std::cout << "\033[1m\033[34mContent of float Array :\033[0m" << std::endl;
+	iter(array, 5, floatShow);
+	std::cout << std::endl;
+	std::cout << "\033[1m\033[34mUpdating float Array : changing to its absolute value.\033[0m" << std::endl;
+	iter(array, 5, floatAbs);
+	std::cout << "\033[1m\033[34mContent of float Array after update (using a Functor) :\033[0m" << std::endl;
+	FloatShowFunctor	float_show_functor;
+	iter(array, 5, float_show_functor);
+	std::cout << std::endl;
+	std::cout << "\033[1m\033[34mUpdating float Array : changing to its decrement value.\033[0m" << std::endl;
+	FloatDecrementFunctor	float_decrement_functor;
+	iter(array, 5, float_decrement_functor);
+	std::cout << "\033[1m\033[34mContent of float Array after update (using a Functor) :\033[0m" << std::endl;
+	iter(array, 5, float_show_functor);
+	std::cout << std::endl;
+	std::cout << "\033[1m\033[34m============================================" << std::endl;
+	std::cout << "|              END TEST FLOAT              |" << std::endl;
+	std::cout << "============================================\033[0m" << std::endl;
+}
+
+void	testConstFloat()
+{
+	std::cout << "\033[1m\033[34m============================================" << std::endl;
+	std::cout << "|          START TEST CONST FLOAT          |" << std::endl;
+	std::cout << "============================================\033[0m" << std::endl;
+	float const	array[] = {26.5, -32.06, 4.2, 0.42, -0.42};
+	std::cout << "\033[1m\033[34mContent of const float Array :\033[0m" << std::endl;
+	iter(array, 5, floatShow);
+	std::cout << std::endl;
+	std::cout << "\033[1m\033[34mContent of const float Array (using a Functor) :\033[0m" << std::endl;
+	FloatShowFunctor	float_show_functor;
+	iter(array, 5, float_show_functor);
+	std::cout << std::endl;
+	std::cout << "\033[1m\033[34m==========================================" << std::endl;
+	std::cout << "|          END TEST CONST FLOAT          |" << std::endl;
+	std::cout << "==========================================\033[0m" << std::endl;
+}
+
+void	testObject()
+{
+	std::cout << "\033[1m\033[34m============================================" << std::endl;
+	std::cout << "|            START TEST OBJECT             |" << std::endl;
+	std::cout << "============================================\033[0m" << std::endl;
+	Person	persons[] = { Person("John Doe", 25), Person("Jane Doe", 30), Person("Ada Lovelace", 22) };
+	std::cout << "\033[1m\033[34mContent of Person Array :\033[0m" << std::endl;
+	iter(persons, 3, personShow);
+	std::cout << std::endl;
+	std::cout << "\033[1m\033[34mUpdating Person Array : changing ot its increment age value.\033[0m" << std::endl;
+	iter(persons, 3, personIncrementAge);
+	std::cout << "\033[1m\033[34mContent of Person Array after increment :\033[0m" << std::endl;
+	iter(persons, 3, personShow);
+	std::cout << std::endl;
+	std::cout << "\033[1m\033[34mUpdating Person Array : Resetting data (using functor).\033[0m" << std::endl;
+	PersonResetFunctor	person_reset_functor;
+	iter(persons, 3, person_reset_functor);
+	std::cout << "\033[1m\033[34mContent of Person Array after reset (using functor) :\033[0m" << std::endl;
+	PersonShowFunctor	person_show_functor;
+	iter(persons, 3, person_show_functor);
+	std::cout << std::endl;
+	std::cout << "\033[1m\033[34m============================================" << std::endl;
+	std::cout << "|             END TEST OBJECT              |" << std::endl;
+	std::cout << "============================================\033[0m" << std::endl;
+}
+
+void	testConstObject(void)
+{
+	std::cout << "\033[1m\033[34m============================================" << std::endl;
+	std::cout << "|          START TEST CONST OBJECT         |" << std::endl;
+	std::cout << "============================================\033[0m" << std::endl;
+	Person	persons[] = { Person("John Doe", 25), Person("Jane Doe", 30), Person("Ada Lovelace", 22) };
+	std::cout << "\033[1m\033[34mContent of Const Person Array :\033[0m" << std::endl;
+	iter(persons, 3, personShow);
+	std::cout << std::endl;
+	std::cout << "\033[1m\033[34mContent of Const Person Array (using functor) :\033[0m" << std::endl;
+	PersonShowFunctor show;
+	iter(persons, 3, show);
+	std::cout << std::endl;
+	std::cout << "\033[1m\033[34m============================================" << std::endl;
+	std::cout << "|           END TEST CONST OBJECT          |" << std::endl;
+	std::cout << "============================================\033[0m" << std::endl;
+}
+
+void	testErrorString(void)
+{
+	std::cout << "\033[1m\033[34m============================================" << std::endl;
+	std::cout << "|         START TEST ERROR STRING          |" << std::endl;
+	std::cout << "============================================\033[0m" << std::endl;
+	std::string array[] = {"antananarivo", "madagascar", NULL, "campus"};
+	std::cout << "\033[1m\033[34mContent of String Array :\033[0m" << std::endl;
+	iter(array, 4, strshow);
+	std::cout << std::endl;
+	std::cout << "\033[1m\033[34mUpdating String Array : changing to Upper Case.\033[0m" << std::endl;
+	iter(array, 4, strtoupper);
+	std::cout << "\033[1m\033[34mContent of String Array after update (using a Functor) :\033[0m" << std::endl;
+	StrShowFunctor	str_show_functor;
+	iter(array, 4, str_show_functor);
+	std::cout << std::endl;
+	std::cout << "\033[1m\033[34mUpdating String Array : changing to Lower Case.\033[0m" << std::endl;
+	StrToLowerFunctor	str_to_lower_functor;
+	iter(array, 4, str_to_lower_functor);
+	std::cout << "\033[1m\033[34mContent of String Array after update (using a Functor) :\033[0m" << std::endl;
+	iter(array, 4, str_show_functor);
+	std::cout << std::endl;
+	std::cout << "\033[1m\033[34m============================================" << std::endl;
+	std::cout << "|          END TEST ERROR STRING           |" << std::endl;
+	std::cout << "============================================\033[0m" << std::endl;
+}
+
+void	testErrorObject()
+{
+	std::cout << "\033[1m\033[34m============================================" << std::endl;
+	std::cout << "|         START TEST ERROR OBJECT          |" << std::endl;
+	std::cout << "============================================\033[0m" << std::endl;
+	Person	persons[] = { Person("John Doe", 25), Person("Jane Doe", -42), Person("Ada Lovelace", 22) };
+	std::cout << "\033[1m\033[34mContent of Person Array :\033[0m" << std::endl;
+	iter(persons, 3, personShow);
+	std::cout << std::endl;
+	std::cout << "\033[1m\033[34mUpdating Person Array : changing ot its increment age value.\033[0m" << std::endl;
+	iter(persons, 3, personIncrementAge);
+	std::cout << "\033[1m\033[34mContent of Person Array after increment :\033[0m" << std::endl;
+	iter(persons, 3, personShow);
+	std::cout << std::endl;
+	std::cout << "\033[1m\033[34mUpdating Person Array : Resetting data (using functor).\033[0m" << std::endl;
+	PersonResetFunctor	person_reset_functor;
+	iter(persons, 3, person_reset_functor);
+	std::cout << "\033[1m\033[34mContent of Person Array after reset (using functor) :\033[0m" << std::endl;
+	PersonShowFunctor	person_show_functor;
+	iter(persons, 3, person_show_functor);
+	std::cout << std::endl;
+	std::cout << "\033[1m\033[34m============================================" << std::endl;
+	std::cout << "|          END TEST ERROR OBJECT           |" << std::endl;
+	std::cout << "============================================\033[0m" << std::endl;
 }
 
 int	main(void)
 {
-	std::string array[] = {"antananarivo", "madagascar", NULL, "code", "campus"};
-	size_t		i;
-
-	i = 0;
-	while (i < (sizeof(array) / sizeof(array[0])))
-		std::cout << array[i++] << " ";
-	std::cout << std::endl;
-	StrShowFunctor str_show_functor;
-	// StrToUpperFunctor str_to_upper_functor;
-	iter(array, 100, str_show_functor);
-	std::cout << std::endl;
-	// iter(array, 100, str_to_upper_functor);
-	// iter(array, 100, str_show_functor);
-	// std::cout << std::endl;
-	// iter(array, 100, strshow);
-	// std::cout << std::endl;
-	// iter(array, 100, strtolower);
-	// iter(array, 100, strshow);
-
-	/*
-		Test avec un tableau d'entiers (int)
- Tableau const: Vérifier que la fonction iter fonctionne correctement avec un tableau d'entiers constant.
- Tableau non-const: Vérifier que la fonction iter fonctionne correctement avec un tableau d'entiers non-constant.
-Test avec un tableau de nombres à virgule flottante (float/double)
- Tableau const: Assurer que la fonction iter itère correctement sur un tableau de float/double constant.
- Tableau non-const: S'assurer que la fonction iter fonctionne comme prévu avec un tableau de float/double non-constant.
-Test avec un tableau de caractères (char)
- Tableau const: Vérifier l'itération correcte sur un tableau de char constant.
- Tableau non-const: Vérifier l'itération correcte sur un tableau de char non-constant.
-Test avec un tableau de chaînes de caractères (std::string)
- Tableau const: Tester l'itération sur un tableau de std::string constant.
- Tableau non-const: Tester l'itération sur un tableau de std::string non-constant.
-Test avec des types définis par l'utilisateur (classes/structures)
- Tableau const: Créer une classe/structure simple et tester l'itération sur un tableau constant de ces objets.
- Tableau non-const: Créer une classe/structure simple et tester l'itération sur un tableau non-constant de ces objets.
-Test avec des tableaux vides
- Tableau const vide: Vérifier que la fonction iter ne fait rien (ou gère correctement) un tableau vide constant.
- Tableau non-const vide: Vérifier que la fonction iter ne fait rien (ou gère correctement) un tableau vide non-constant.
-Test avec différentes tailles de tableaux
- Petits tableaux (1-5 éléments): Tester avec des tableaux de petite taille pour vérifier les cas de base.
- Tableaux de taille moyenne (10-50 éléments): Tester avec des tableaux de taille moyenne pour vérifier la performance et la stabilité.
- Grands tableaux (100+ éléments): Tester avec de grands tableaux pour s'assurer qu'il n'y a pas de problèmes de performance ou de mémoire.
-Test avec des fonctions de rappel (callbacks)
- Fonction de rappel const: Utiliser une fonction de rappel qui prend une référence const aux éléments du tableau.
- Fonction de rappel non-const: Utiliser une fonction de rappel qui prend une référence non-const aux éléments du tableau (pour modification).
-Test des cas d'erreur
- Fonction de rappel nulle: Vérifier comment la fonction iter réagit si une fonction de rappel nulle est passée.
- Types incompatibles: Tester avec des types de tableaux et de fonctions de rappel incompatibles pour vérifier la robustesse.
-Vérification de la non-modification (pour les références const)
- Assurer que les éléments du tableau ne sont pas modifiés lorsque la fonction iter est utilisée avec une référence const.
-	*/
+	try
+	{
+		testString();
+	} catch (std::exception const &e) 
+	{
+		std::cerr << "\033[1m\033[31mError: " << e.what() << "\033[0m" << std::endl;
+	}
+	try
+	{
+		testConstString();
+	} catch (std::exception const &e) 
+	{
+		std::cerr << "\033[1m\033[31mError: " << e.what() << "\033[0m" << std::endl;
+	}
+	try
+	{
+		testInt();
+	} catch (std::exception const &e) 
+	{
+		std::cerr << "\033[1m\033[31mError: " << e.what() << "\033[0m" << std::endl;
+	}
+	try
+	{
+		testConstInt();
+	} catch (std::exception const &e) 
+	{
+		std::cerr << "\033[1m\033[31mError: " << e.what() << "\033[0m" << std::endl;
+	}
+	try
+	{
+		testFloat();
+	} catch (std::exception const &e) 
+	{
+		std::cerr << "\033[1m\033[31mError: " << e.what() << "\033[0m" << std::endl;
+	}
+	try
+	{
+		testConstFloat();
+	} catch (std::exception const &e) 
+	{
+		std::cerr << "\033[1m\033[31mError: " << e.what() << "\033[0m" << std::endl;
+	}
+	try
+	{
+		testObject();
+	} catch (std::exception const &e) 
+	{
+		std::cerr << "\033[1m\033[31mError: " << e.what() << "\033[0m" << std::endl;
+	}
+	try
+	{
+		testConstObject();
+	} catch (std::exception const &e) 
+	{
+		std::cerr << "\033[1m\033[31mError: " << e.what() << "\033[0m" << std::endl;
+	}
+	try
+	{
+		testErrorString();
+	} catch (std::exception const &e) 
+	{
+		std::cerr << "\033[1m\033[31mError: " << e.what() << "\033[0m" << std::endl;
+	}
+	try
+	{
+		testErrorObject();
+	} catch (std::exception const &e) 
+	{
+		std::cerr << "\033[1m\033[31mError: " << e.what() << "\033[0m" << std::endl;
+	}
 	return (0);
 }
