@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/26 18:42:56 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/03/09 15:49:43 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/03/15 09:44:31 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,10 +45,10 @@ void	testBasicConstruction()
 	std::cout << "|       START TEST BASIC CONSTRUCTION      |" << std::endl;
 	std::cout << "============================================\033[0m" << std::endl;
 	
-	Array<int> empty;
+	Array<int>	empty;
 	std::cout << "Empty array size: " << empty.size() << std::endl;
 
-	Array<int> array(5);
+	Array<int>	array(5);
 	printArray(array, "Int array of 5 (default initialized)");
 	array[0] = 42;
 	printArray(array, "After modification");
@@ -72,8 +72,8 @@ void	testDeepCopy()
 
 	Array<std::string>	original(2);
 
-	original[0] = "Hello";
-	original[1] = "World";
+	original[0] = "DEEP";
+	original[1] = "COPY";
 
 	Array<std::string>	copy = original;
 	
@@ -81,10 +81,10 @@ void	testDeepCopy()
 	printArray(original, "Original");
 	printArray(copy, "Copy");
 
-	copy[0] = "Modified";
-	std::cout << "\nAfter modifying copy[0] to 'Modified' :" << std::endl;
-	printArray(original, "Original (should stay 'Hello')");
-	printArray(copy, "Copy (should be 'Modified')");
+	copy[0] = "MODIFIED DEEP";
+	std::cout << "\nAfter modifying copy[0] to 'MODIFIED DEEP' :" << std::endl;
+	printArray(original, "original[0] (should stay 'DEEP')");
+	printArray(copy, "copy[0] (should be 'MODIFIED DEEP')");
 
 	if (original.getArrayValue(0) != copy.getArrayValue(0))
 		std::cout << "\033[32m[SUCCESS] Deep Copy works perfectly.\033[0m" << std::endl;
