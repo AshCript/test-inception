@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/22 17:37:57 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/03/09 16:10:45 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/03/15 09:40:08 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -276,30 +276,37 @@ class	Person
 		}
 };
 
-std::ostream &operator<<(std::ostream &o, Person const &p) {
-    o << "Name : " << p.getName() << ", Age : " << p.getAge();
-    return (o);
+std::ostream	&operator<<(std::ostream &o, Person const &p)
+{
+	o << "Name : " << p.getName() << ", Age : " << p.getAge();
+	return (o);
 }
 
-void personIncrementAge(Person &p) {
-    p.setAge(p.getAge() + 1);
+void	personIncrementAge(Person &p)
+{
+	p.setAge(p.getAge() + 1);
 }
 
-void personShow(Person const &p) {
-    std::cout << "[" << p << "] ";
+void	personShow(Person const &p)
+{
+	std::cout << "[" << p << "] ";
 }
 
-struct PersonResetFunctor {
-    void operator()(Person &p) {
-        p.setName("Reset");
-        p.setAge(0);
-    }
+struct	PersonResetFunctor
+{
+	void	operator()(Person &p)
+	{
+		p.setName("Reset");
+		p.setAge(0);
+	}
 };
 
-struct PersonShowFunctor {
-    void operator()(Person const &p) {
-        std::cout << "[" << p << "] ";
-    }
+struct	PersonShowFunctor
+{
+	void	operator()(Person const &p)
+	{
+		std::cout << "[" << p << "] ";
+	}
 };
 
 /**
@@ -320,7 +327,7 @@ void	testString(void)
 	std::cout << "\033[1m\033[34m============================================" << std::endl;
 	std::cout << "|            START TEST STRING             |" << std::endl;
 	std::cout << "============================================\033[0m" << std::endl;
-	std::string array[] = {"antananarivo", "madagascar", "code", "campus"};
+	std::string	array[] = {"antananarivo", "madagascar", "code", "campus"};
 	std::cout << "\033[1m\033[34mContent of String Array :\033[0m" << std::endl;
 	iter(array, 4, strshow);
 	std::cout << std::endl;
@@ -346,7 +353,7 @@ void	testConstString(void)
 	std::cout << "\033[1m\033[34m============================================" << std::endl;
 	std::cout << "|          START TEST CONST STRING         |" << std::endl;
 	std::cout << "============================================\033[0m" << std::endl;
-	std::string const array[] = {"antananarivo", "madagascar", "code", "campus"};
+	std::string const	array[] = {"antananarivo", "madagascar", "code", "campus"};
 	std::cout << "\033[1m\033[34mContent of const String Array :\033[0m" << std::endl;
 	iter(array, 4, strshow);
 	std::cout << std::endl;
@@ -390,7 +397,7 @@ void	testConstInt()
 	std::cout << "\033[1m\033[34m============================================" << std::endl;
 	std::cout << "|            START TEST CONST INT          |" << std::endl;
 	std::cout << "============================================\033[0m" << std::endl;
-	int	const array[] = {2, 3, 5, 7, 11};
+	int	const	array[] = {2, 3, 5, 7, 11};
 	std::cout << "\033[1m\033[34mContent of const int Array :\033[0m" << std::endl;
 	iter(array, 5, intShow);
 	std::cout << std::endl;
@@ -483,7 +490,7 @@ void	testConstObject(void)
 	iter(persons, 3, personShow);
 	std::cout << std::endl;
 	std::cout << "\033[1m\033[34mContent of Const Person Array (using functor) :\033[0m" << std::endl;
-	PersonShowFunctor show;
+	PersonShowFunctor	show;
 	iter(persons, 3, show);
 	std::cout << std::endl;
 	std::cout << "\033[1m\033[34m============================================" << std::endl;
@@ -496,7 +503,7 @@ void	testErrorString(void)
 	std::cout << "\033[1m\033[34m============================================" << std::endl;
 	std::cout << "|         START TEST ERROR STRING          |" << std::endl;
 	std::cout << "============================================\033[0m" << std::endl;
-	std::string array[] = {"antananarivo", "madagascar", NULL, "campus"};
+	std::string	array[] = {"antananarivo", "madagascar", NULL, "campus"};
 	std::cout << "\033[1m\033[34mContent of String Array :\033[0m" << std::endl;
 	iter(array, 4, strshow);
 	std::cout << std::endl;
