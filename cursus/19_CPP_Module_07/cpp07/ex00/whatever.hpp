@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/20 17:46:49 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/02/21 17:45:48 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/03/15 09:38:13 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 template <typename T>
 void	swap(T &a, T &b)
 {
-	T tmp;
+	T	tmp;
 
 	tmp = a;
 	a = b;
