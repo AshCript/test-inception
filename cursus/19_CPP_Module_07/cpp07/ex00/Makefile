@@ -6,11 +6,11 @@
 #    By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/02/20 17:42:26 by as-rakot          #+#    #+#              #
-#    Updated: 2026/02/20 17:42:38 by as-rakot         ###   ########.fr        #
+#    Updated: 2026/03/15 09:52:22 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = a.out
+NAME = whatever
 
 SRC = main.cpp
 
