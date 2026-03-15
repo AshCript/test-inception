@@ -6,12 +6,13 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/26 18:43:03 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/03/09 15:15:56 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/03/15 09:32:25 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef ARRAY_HPP
 # define ARRAY_HPP
+
 template <typename T>
 class   Array
 {
