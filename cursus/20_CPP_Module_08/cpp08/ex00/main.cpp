@@ -6,12 +6,37 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/20 14:50:36 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/03/20 15:26:44 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/03/21 20:07:10 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int main(void)
-{
+#include "easyfind.hpp"
+#include <vector>
+#include <list>
+#include <iostream>
 
-    return (0);
+int	main() {
+	int arr[] = {1, 2, 3, 4, 5};
+	std::vector<int> vec(arr, arr + 5);
+	std::list<int> lis(arr, arr + 5);
+
+	try
+	{
+		int value1 = easyfind(vec, 3);
+		std::cout << "Element found: " << value1 << std::endl;
+	}
+	catch (const NotFoundException& e)
+	{
+		std::cerr << e.what() << std::endl;
+	}
+	try
+	{
+		int value2 = easyfind(vec, 42);
+		std::cout << "Element found: " << value2 << std::endl;
+	}
+	catch (const NotFoundException& e)
+	{
+		std::cerr << e.what() << std::endl;
+	}
+	return 0;
 }
