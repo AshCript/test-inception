@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/20 14:50:34 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/03/21 20:04:38 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/03/22 20:45:31 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,5 +25,8 @@ class NotFoundException: public std::exception
 		char const	*what(void) const throw();
 };
 
+# ifndef EASYFIND_TPP
+# define EASYFIND_TPP
 # include "easyfind.tpp"
+# endif
 #endif
