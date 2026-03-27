@@ -6,64 +6,80 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/22 18:01:37 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/03/25 19:01:16 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/03/27 12:35:21 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "MutantStack.hpp"
 #include <algorithm>
 #include <stack>
-#include <list>
 
-template <typename T>
-MutantStack<T>::MutantStack(void) :
-	std::stack<T>()
+template <typename T, typename C>
+MutantStack<T, C>::MutantStack(void) :
+	std::stack<T, C>()
 {}
 
-template <typename T>
-MutantStack<T>::MutantStack(MutantStack<T> const &other) :
-	std::stack<T>(other)
-{
+template <typename T, typename C>
+MutantStack<T, C>::MutantStack(MutantStack<T, C> const &other) :
+	std::stack<T, C>(other)
+{}
 
-}
-
-template <typename T>
-MutantStack<T>	&MutantStack<T>::operator=(MutantStack<T> const &other)
+template <typename T, typename C>
+MutantStack<T, C>	&MutantStack<T, C>::operator=(MutantStack<T, C> const &other)
 {
 	if (this != &other)
-	{
-		MutantStack<T> tmp = other;
-		std::swap((*this).c, other.c);
-	}
+		std::stack<T, C>::operator=(other);
 	return (*this);
 }
 
-template <typename T>
-MutantStack<T>::~MutantStack(void)
-{
-	
-}
+template <typename T, typename C>
+MutantStack<T, C>::~MutantStack(void)
+{}
 
-template <typename T>
-MutantStack<T>::iterator	MutantStack<T>::begin(void)
+template <typename T, typename C>
+typename MutantStack<T, C>::iterator	MutantStack<T, C>::begin(void)
 {
 	return ((*this).c.begin());
 }
 
-template <typename T>
-MutantStack<T>::iterator	MutantStack<T>::end(void)
+template <typename T, typename C>
+typename MutantStack<T, C>::iterator	MutantStack<T, C>::end(void)
 {
 	return ((*this).c.end());
 }
 
-template <typename T>
-MutantStack<T>::const_iterator	MutantStack<T>::cbegin(void) const
+template <typename T, typename C>
+typename MutantStack<T, C>::const_iterator	MutantStack<T, C>::begin(void) const
 {
-	return ((*this).c.cbegin());
+	return ((*this).c.begin());
 }
 
-template <typename T>
-MutantStack<T>::const_iterator	MutantStack<T>::cend(void) const
+template <typename T, typename C>
+typename MutantStack<T, C>::const_iterator	MutantStack<T, C>::end(void) const
 {
-	return ((*this).c.cend());
+	return ((*this).c.end());
+}
+
+template <typename T, typename C>
+typename MutantStack<T, C>::reverse_iterator	MutantStack<T, C>::rbegin(void)
+{
+	return ((*this).c.rbegin());
+}
+
+template <typename T, typename C>
+typename MutantStack<T, C>::reverse_iterator	MutantStack<T, C>::rend(void)
+{
+	return ((*this).c.rend());
+}
+
+template <typename T, typename C>
+typename MutantStack<T, C>::const_reverse_iterator	MutantStack<T, C>::rbegin(void) const
+{
+	return ((*this).c.rbegin());
+}
+
+template <typename T, typename C>
+typename MutantStack<T, C>::const_reverse_iterator	MutantStack<T, C>::rend(void) const
+{
+	return ((*this).c.rend());
 }
