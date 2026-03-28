@@ -6,118 +6,273 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/22 18:01:13 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/03/27 13:28:58 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/03/28 17:52:13 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <iostream>
 #include <list>
+#include <vector>
 
 #include "MutantStack.hpp"
 
-int main(void) {
-  std::cout << "\n========== TEST 1: SUBJECT TEST (MutantStack) ==========" << std::endl;
-  {
-    MutantStack<int> mstack;
-    mstack.push(5);
-    mstack.push(17);
-    std::cout << "Top: " << mstack.top() << std::endl;
-    mstack.pop();
-    std::cout << "Size: " << mstack.size() << std::endl;
-    mstack.push(3);
-    mstack.push(5);
-    mstack.push(737);
-    //[...]
-    mstack.push(0);
-    
-    MutantStack<int>::iterator it = mstack.begin();
-    MutantStack<int>::iterator ite = mstack.end();
-    ++it;
-    --it;
-    std::cout << "Stack contents: " << std::endl;
-    while (it != ite) {
-      std::cout << *it << std::endl;
-      ++it;
-    }
-    std::stack<int> s(mstack);
-  }
+/**
+ * START UTILITIES
+ */
+template <typename T, typename C>
+void	printValuesUsingIterator(MutantStack<T, C> &ms)
+{
+	typename MutantStack<T, C>::iterator	it = ms.begin();
+	typename MutantStack<T, C>::iterator	ite = ms.end();
 
-  std::cout << "\n========== TEST 2: EXPECTED BEHAVIOR WITH std::list ==========" << std::endl;
-  std::cout << "(Should display exactly the same results as TEST 1)" << std::endl;
-  {
-    std::list<int> mlist;
-    mlist.push_back(5);
-    mlist.push_back(17);
-    std::cout << "Top (back): " << mlist.back() << std::endl;
-    mlist.pop_back();
-    std::cout << "Size: " << mlist.size() << std::endl;
-    mlist.push_back(3);
-    mlist.push_back(5);
-    mlist.push_back(737);
-    //[...]
-    mlist.push_back(0);
-    
-    std::list<int>::iterator it = mlist.begin();
-    std::list<int>::iterator ite = mlist.end();
-    ++it;
-    --it;
-    std::cout << "List contents: " << std::endl;
-    while (it != ite) {
-      std::cout << *it << std::endl;
-      ++it;
-    }
-  }
+	if (!ms.empty())
+	{
+		std::cout << "SIZE : " << ms.size() << std::endl;
+		std::cout << "TOP : " << ms.top() << std::endl;
+		std::cout << "VALUES : ";
+		while (it != ite)
+		{
+			std::cout << *it << " ";
+			++it;
+		}
+		std::cout << std::endl;
+	}
+	else
+	{
+		std::cout << "SIZE : " << ms.size() << std::endl;
+		std::cout << "VALUES : [EMPTY]";
+	}
+}
 
-  std::cout << "\n========== TEST 3: DIFFERENT ITERATORS ==========" << std::endl;
-  {
-    MutantStack<int> mstack;
-    for (int i = 1; i <= 5; i++) {
-        mstack.push(i * 10);
-    }
-    
-    std::cout << "Normal iterator (bottom to top): ";
-    for (MutantStack<int>::iterator it = mstack.begin(); it != mstack.end(); ++it) {
-        std::cout << *it << " ";
-    }
-    std::cout << std::endl;
+template <typename T, typename C>
+void	printValuesUsingConstIterator(MutantStack<T, C> const &ms)
+{
+	typename MutantStack<T, C>::const_iterator	it = ms.begin();
+	typename MutantStack<T, C>::const_iterator	ite = ms.end();
 
-    std::cout << "Reverse iterator (top to bottom): ";
-    for (MutantStack<int>::reverse_iterator rit = mstack.rbegin(); rit != mstack.rend(); ++rit) {
-        std::cout << *rit << " ";
-    }
-    std::cout << std::endl;
+	if (!ms.empty())
+	{
+		std::cout << "SIZE : " << ms.size() << std::endl;
+		std::cout << "TOP : " << ms.top() << std::endl;
+		std::cout << "VALUES : ";
+		while (it != ite)
+		{
+			std::cout << *it << " ";
+			++it;
+		}
+		std::cout << std::endl;
+	}
+	else
+	{
+		std::cout << "SIZE : " << ms.size() << std::endl;
+		std::cout << "VALUES : [EMPTY]";
+	}
+}
 
-    std::cout << "Const iterator: ";
-    const MutantStack<int> const_mstack = mstack;
-    for (MutantStack<int>::const_iterator cit = const_mstack.begin(); cit != const_mstack.end(); ++cit) {
-        std::cout << *cit << " ";
-    }
-    std::cout << std::endl;
-  }
+template <typename T, typename C>
+void	printValuesUsingReverseIterator(MutantStack<T, C> &ms)
+{
+	typename MutantStack<T, C>::reverse_iterator	it = ms.rbegin();
+	typename MutantStack<T, C>::reverse_iterator	ite = ms.rend();
 
-  std::cout << "\n========== TEST 4: CONST REVERSE ITERATOR ==========" << std::endl;
-  {
-    MutantStack<int> mstack;
-    for (int i = 1; i <= 5; i++) mstack.push(i);
-    const MutantStack<int> const_mstack = mstack;
-    std::cout << "Const reverse iterator (top to bottom): ";
-    for (MutantStack<int>::const_reverse_iterator crit = const_mstack.rbegin(); crit != const_mstack.rend(); ++crit) {
-        std::cout << *crit << " ";
-    }
-    std::cout << std::endl;
-  }
+	if (!ms.empty())
+	{
+		std::cout << "SIZE : " << ms.size() << std::endl;
+		std::cout << "TOP : " << ms.top() << std::endl;
+		std::cout << "VALUES : ";
+		while (it != ite)
+		{
+			std::cout << *it << " ";
+			++it;
+		}
+		std::cout << std::endl;
+	}
+	else
+	{
+		std::cout << "SIZE : " << ms.size() << std::endl;
+		std::cout << "VALUES : [EMPTY]";
+	}
+}
 
-  std::cout << "\n========== TEST 5: STD::STACK METHODS ==========" << std::endl;
-  {
-    MutantStack<int> stackMethods;
-    std::cout << "Is empty initially? " << (stackMethods.empty() ? "Yes" : "No") << std::endl;
-    stackMethods.push(99);
-    std::cout << "Pushed 99. Is empty? " << (stackMethods.empty() ? "Yes" : "No") << std::endl;
-    std::cout << "Size: " << stackMethods.size() << std::endl;
-    stackMethods.pop();
-    std::cout << "Popped. Is empty? " << (stackMethods.empty() ? "Yes" : "No") << std::endl;
-  }
-  std::cout << std::endl;
+template <typename T, typename C>
+void	printValuesUsingConstReverseIterator(MutantStack<T, C> const &ms)
+{
+	typename MutantStack<T, C>::const_reverse_iterator	it = ms.rbegin();
+	typename MutantStack<T, C>::const_reverse_iterator	ite = ms.rend();
 
-  return 0;
+	if (!ms.empty())
+	{
+		std::cout << "SIZE : " << ms.size() << std::endl;
+		std::cout << "TOP : " << ms.top() << std::endl;
+		std::cout << "VALUES : ";
+		while (it != ite)
+		{
+			std::cout << *it << " ";
+			++it;
+		}
+		std::cout << std::endl;
+	}
+	else
+	{
+		std::cout << "SIZE : " << ms.size() << std::endl;
+		std::cout << "VALUES : [EMPTY]";
+	}
+}
+/**
+ * END UTILITIES
+ */
+
+void	subjectTest(void)
+{
+	std::cout << "\033[1m\033[33m=================================" << std::endl;
+	std::cout << "|       START SUBJECT TEST      |" << std::endl;
+	std::cout << "=================================\033[0m" << std::endl;
+
+	MutantStack<int>	mstack;
+
+	mstack.push(5);
+	mstack.push(17);
+	std::cout << mstack.top() << std::endl;
+	mstack.pop();
+	std::cout << mstack.size() << std::endl;
+	mstack.push(3);
+	mstack.push(5);
+	mstack.push(737);
+	mstack.push(0);
+	
+	MutantStack<int>::iterator it = mstack.begin();
+	MutantStack<int>::iterator ite = mstack.end();
+	++it;
+	--it;
+	while (it != ite)
+	{
+		std::cout << *it << std::endl;
+		++it;
+	}
+	std::stack<int> s(mstack);
+	std::cout << "\033[1m\033[33m=================================" << std::endl;
+	std::cout << "|        END SUBJECT TEST       |" << std::endl;
+	std::cout << "=================================\033[0m" << std::endl;
+}
+
+void	testWithListSequenceContainer(void)
+{
+	std::cout << "\033[1m\033[32m============================================================" << std::endl;
+	std::cout << "|            START TEST LIST SEQUENCE CONTAINER            |" << std::endl;
+	std::cout << "============================================================\033[0m" << std::endl;
+
+	MutantStack<float, std::list<float> >	mstack;
+
+	std::cout << "\n\033[1m\033[37mInitial state of mstack :\033[0m" << std::endl;
+	printValuesUsingIterator(mstack);
+	std::cout << "\n\033[1m\033[37mPushing -4.2f into mstack :\033[0m" << std::endl;
+	mstack.push(-4.2f);
+	printValuesUsingConstIterator(mstack);
+	std::cout << "\n\033[1m\033[37mPushing 0.0f into mstack :\033[0m" << std::endl;
+	mstack.push(0.0f);
+	printValuesUsingIterator(mstack);
+	std::cout << "\n\033[1m\033[37mRemoving the last added value in the stack (here : 4).\033[0m" << std::endl;
+	mstack.pop();
+	printValuesUsingConstIterator(mstack);
+	std::cout << "\n\033[1m\033[37mPushing .42f, .042f, .0042f and 42.0f into mstack :\033[0m" << std::endl;
+	mstack.push(.42f);
+	mstack.push(.042f);
+	mstack.push(.0042f);
+	mstack.push(42.0f);
+	printValuesUsingIterator(mstack);
+	std::cout << "\n\033[1m\033[37mPrinting values using iterator :\033[0m" << std::endl;
+	printValuesUsingIterator(mstack);
+	std::cout << "\n\033[1m\033[37mPrinting values using const iterator :\033[0m" << std::endl;
+	printValuesUsingConstIterator(mstack);
+	std::cout << "\n\033[1m\033[37mPrinting values using reverse iterator :\033[0m" << std::endl;
+	printValuesUsingReverseIterator(mstack);
+	std::cout << "\n\033[1m\033[37mPrinting values using const reverse iterator :\033[0m" << std::endl;
+	printValuesUsingConstReverseIterator(mstack);
+	std::cout << "\033[1m\033[32m==========================================================" << std::endl;
+	std::cout << "|            END TEST LIST SEQUENCE CONTAINER            |" << std::endl;
+	std::cout << "==========================================================\033[0m" << std::endl;
+}
+
+void	testWithVectorSequenceContainer(void)
+{
+	std::cout << "\033[1m\033[34m==============================================================" << std::endl;
+	std::cout << "|            START TEST VECTOR SEQUENCE CONTAINER            |" << std::endl;
+	std::cout << "==============================================================\033[0m" << std::endl;
+
+	MutantStack<int, std::vector<int> >	mstack;
+
+	std::cout << "\n\033[1m\033[37mInitial state of mstack :\033[0m" << std::endl;
+	printValuesUsingIterator(mstack);
+	std::cout << "\n\033[1m\033[37mPushing 2 into mstack :\033[0m" << std::endl;
+	mstack.push(2);
+	printValuesUsingConstIterator(mstack);
+	std::cout << "\n\033[1m\033[37mPushing 4 into mstack :\033[0m" << std::endl;
+	mstack.push(4);
+	printValuesUsingIterator(mstack);
+	std::cout << "\n\033[1m\033[37mRemoving the last added value in the stack (here : 4).\033[0m" << std::endl;
+	mstack.pop();
+	printValuesUsingConstIterator(mstack);
+	std::cout << "\n\033[1m\033[37mPushing 8, 16, 32 and 0 into mstack :\033[0m" << std::endl;
+	mstack.push(8);
+	mstack.push(16);
+	mstack.push(32);
+	mstack.push(0);
+	printValuesUsingIterator(mstack);
+	std::cout << "\n\033[1m\033[37mPrinting values using iterator :\033[0m" << std::endl;
+	printValuesUsingIterator(mstack);
+	std::cout << "\n\033[1m\033[37mPrinting values using const iterator :\033[0m" << std::endl;
+	printValuesUsingConstIterator(mstack);
+	std::cout << "\n\033[1m\033[37mPrinting values using reverse iterator :\033[0m" << std::endl;
+	printValuesUsingReverseIterator(mstack);
+	std::cout << "\n\033[1m\033[37mPrinting values using const reverse iterator :\033[0m" << std::endl;
+	printValuesUsingConstReverseIterator(mstack);
+	std::cout << "\033[1m\033[34m============================================================" << std::endl;
+	std::cout << "|            END TEST VECTOR SEQUENCE CONTAINER            |" << std::endl;
+	std::cout << "============================================================\033[0m" << std::endl;
+}
+
+void	testWithDequeSequenceContainer(void)
+{
+	std::cout << "\033[1m\033[36m=============================================================" << std::endl;
+	std::cout << "|            START TEST DEQUE SEQUENCE CONTAINER            |" << std::endl;
+	std::cout << "=============================================================\033[0m" << std::endl;
+
+	MutantStack<std::string, std::vector<std::string> >	mstack;
+
+	std::cout << "\n\033[1m\033[37mInitial state of mstack :\033[0m" << std::endl;
+	printValuesUsingIterator(mstack);
+	std::cout << "\n\033[1m\033[37mPushing \"RED\" into mstack :\033[0m" << std::endl;
+	mstack.push("RED");
+	printValuesUsingConstIterator(mstack);
+	std::cout << "\n\033[1m\033[37mPushing \"ORANGE\" into mstack :\033[0m" << std::endl;
+	mstack.push("ORANGE");
+	printValuesUsingIterator(mstack);
+	std::cout << "\n\033[1m\033[37mRemoving the last added value in the stack (here : ORANGE).\033[0m" << std::endl;
+	mstack.pop();
+	printValuesUsingConstIterator(mstack);
+	std::cout << "\n\033[1m\033[37mPushing \"YELLOW\", \"GREEN\", \"BLUE\" and \"INDIGO\" into mstack :\033[0m" << std::endl;
+	mstack.push("YELLOW");
+	mstack.push("GREEN");
+	mstack.push("BLUE");
+	mstack.push("INDIGO");
+	printValuesUsingIterator(mstack);
+	std::cout << "\n\033[1m\033[37mPrinting values using iterator :\033[0m" << std::endl;
+	printValuesUsingIterator(mstack);
+	std::cout << "\n\033[1m\033[37mPrinting values using const iterator :\033[0m" << std::endl;
+	printValuesUsingConstIterator(mstack);
+	std::cout << "\n\033[1m\033[37mPrinting values using reverse iterator :\033[0m" << std::endl;
+	printValuesUsingReverseIterator(mstack);
+	std::cout << "\n\033[1m\033[37mPrinting values using const reverse iterator :\033[0m" << std::endl;
+	printValuesUsingConstReverseIterator(mstack);
+	std::cout << "\033[1m\033[36m===========================================================" << std::endl;
+	std::cout << "|            END TEST DEQUE SEQUENCE CONTAINER            |" << std::endl;
+	std::cout << "===========================================================\033[0m" << std::endl;
+}
+
+int	main(void) {
+	subjectTest();
+	testWithListSequenceContainer();
+	testWithVectorSequenceContainer();
+	testWithDequeSequenceContainer();
+	return (0);
 }
