@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/20 14:50:36 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/03/21 20:13:21 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/03/28 17:54:19 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,5 +39,5 @@ int	main(void)
 	{
 		std::cerr << e.what() << std::endl;
 	}
-	return 0;
+	return (0);
 }
