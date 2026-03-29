@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/20 14:52:25 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/03/21 20:05:17 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/03/29 14:37:29 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 template <typename T>
 int	easyfind(T &container, int i)
 {
-	typename T::iterator	it = std::find(container.begin(), container.end(), i);
+	typename T::const_iterator	it = std::find(container.begin(), container.end(), i);
 	if (it == container.end())
 		throw NotFoundException();
 	return (*it);
