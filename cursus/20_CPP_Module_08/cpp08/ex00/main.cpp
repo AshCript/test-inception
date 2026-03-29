@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/20 14:50:36 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/03/29 13:15:56 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/03/29 14:37:52 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,9 +17,9 @@
 
 int	main(void)
 {
-	int					arr[] = {1, 2, 3, 4, 5};
-	std::vector<int>	vec(arr, arr + 5);
-	std::list<int>		lis(arr, arr + 5);
+	int						arr[] = {1, 2, 3, 4, 5};
+	std::vector<int> const 	vec(arr, arr + 5);
+	std::list<int>			lis(arr, arr + 5);
 
 	try
 	{
