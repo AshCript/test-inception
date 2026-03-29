@@ -6,13 +6,12 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/22 11:51:32 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/03/22 17:08:19 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/03/29 11:38:10 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Span.hpp"
 #include <stdexcept>
-#include <cmath>
 #include <limits>
 #include <algorithm>
 #include <vector>
@@ -52,12 +51,12 @@ unsigned int	Span::getN(void) const
 	return ((*this)._N);
 }
 
-std::vector<int>	Span::getData(void) const
+std::vector<long>	Span::getData(void) const
 {
 	return ((*this)._data);
 }
 
-void	Span::addNumber(unsigned int n)
+void	Span::addNumber(long n)
 {
 	if ((*this)._data.size() < (*this)._N)
 		_data.push_back(n);
@@ -69,8 +68,8 @@ unsigned int	Span::shortestSpan(void) const
 {
 	unsigned int	min_span;
 	unsigned int	current_span;
-	std::vector<int> sorted_span;
-	std::vector<int>::const_iterator it;
+	std::vector<long> sorted_span;
+	std::vector<long>::const_iterator it;
 
 	if ((*this)._data.size() < 2)
 		throw std::logic_error("Add some values into Span to compute shortest span.");
@@ -89,7 +88,7 @@ unsigned int	Span::shortestSpan(void) const
 
 unsigned int	Span::longestSpan(void) const
 {
-	std::vector<int> sorted_span;
+	std::vector<long>	sorted_span;
 
 	if ((*this)._data.size() < 2)
 		throw std::logic_error("Add some values into Span to compute longest span.");
