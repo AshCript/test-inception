@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/20 14:50:36 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/03/28 17:54:19 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/03/29 13:15:56 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,8 @@ int	main(void)
 
 	try
 	{
-		int value1 = easyfind(vec, 3);
-		std::cout << "Element found: " << value1 << std::endl;
+		int vector_value1 = easyfind(vec, 3);
+		std::cout << "Element found: " << vector_value1 << std::endl;
 	}
 	catch (const NotFoundException& e)
 	{
@@ -32,8 +32,26 @@ int	main(void)
 	}
 	try
 	{
-		int value2 = easyfind(vec, 42);
-		std::cout << "Element found: " << value2 << std::endl;
+		int vector_value2 = easyfind(vec, 42);
+		std::cout << "Element found: " << vector_value2 << std::endl;
+	}
+	catch (const NotFoundException& e)
+	{
+		std::cerr << e.what() << std::endl;
+	}
+	try
+	{
+		int list_value1 = easyfind(vec, 1);
+		std::cout << "Element found: " << list_value1 << std::endl;
+	}
+	catch (const NotFoundException& e)
+	{
+		std::cerr << e.what() << std::endl;
+	}
+	try
+	{
+		int list_value2 = easyfind(vec, 42);
+		std::cout << "Element found: " << list_value2 << std::endl;
 	}
 	catch (const NotFoundException& e)
 	{
