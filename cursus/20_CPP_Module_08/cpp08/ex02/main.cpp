@@ -6,13 +6,14 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/22 18:01:13 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/03/28 17:52:13 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/03/29 11:39:32 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <iostream>
 #include <list>
 #include <vector>
+#include <deque>
 
 #include "MutantStack.hpp"
 
@@ -237,7 +238,7 @@ void	testWithDequeSequenceContainer(void)
 	std::cout << "|            START TEST DEQUE SEQUENCE CONTAINER            |" << std::endl;
 	std::cout << "=============================================================\033[0m" << std::endl;
 
-	MutantStack<std::string, std::vector<std::string> >	mstack;
+	MutantStack<std::string, std::deque<std::string> >	mstack;
 
 	std::cout << "\n\033[1m\033[37mInitial state of mstack :\033[0m" << std::endl;
 	printValuesUsingIterator(mstack);
