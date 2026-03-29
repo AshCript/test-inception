@@ -6,13 +6,14 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 20:12:27 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/03/29 11:05:58 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/03/29 13:42:58 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef SPAN_HPP
 # define SPAN_HPP
 # include <vector>
+# include <limits>
 
 class	Span
 {
@@ -31,6 +32,7 @@ class	Span
 		std::vector<long>	getData(void) const;
 
 		void				addNumber(long n);
+		void				fill(unsigned int length, long min = 0, long max = std::numeric_limits<int>::max(), long step = -1);
 		unsigned int		shortestSpan(void) const;
 		unsigned int		longestSpan(void) const;
 };
