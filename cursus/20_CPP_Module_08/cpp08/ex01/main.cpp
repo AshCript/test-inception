@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 20:12:49 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/03/29 14:02:45 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/03/29 14:42:49 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -123,8 +123,7 @@ void	testException(void)
 	try
 	{
 		Span small(2);
-		small.addNumber(1);
-		small.addNumber(2);
+		small.fill(2, 1, 2, 1);
 		small.addNumber(3);
 	}
 	catch (const std::exception& e)
