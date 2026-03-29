@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/22 11:51:32 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/03/29 11:38:10 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/03/29 14:01:03 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,8 @@
 #include <limits>
 #include <algorithm>
 #include <vector>
+#include <ctime>
+#include <iostream>
 
 Span::Span(void) :
 	_N(100)
@@ -62,6 +64,45 @@ void	Span::addNumber(long n)
 		_data.push_back(n);
 	else
 		throw std::out_of_range("Span is full. Impossible to add more elements.");
+}
+
+void	Span::fill(unsigned int length, long min, long max, long step)
+{
+	unsigned int	i = 0;
+	long			value;
+
+	if (min > max)
+	{
+		throw std::logic_error("MIN can't be greater than MAX!");
+	}
+	if ((*this)._N - (*this)._data.size() < length)
+	{
+		std::cout << "Remaining Length = " << (*this)._N - (*this)._data.size() << std::endl;
+		length = (*this)._N - (*this)._data.size();
+	}
+
+	if (step < 0)
+	{
+		std::srand(static_cast<unsigned int>(std::time(NULL)));
+		while (i < length)
+		{
+			value = (std::rand() %  (max - min + 1)) + min;
+			(*this).addNumber(value);
+			i++;
+		}
+	}
+	else
+	{
+		value = min;
+		while (i < length)
+		{
+			(*this).addNumber(value);
+			i++;
+			value += step;
+			if (value > max)
+				value = max;
+		}
+	}
 }
 
 unsigned int	Span::shortestSpan(void) const
