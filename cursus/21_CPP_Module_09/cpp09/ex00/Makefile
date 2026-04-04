@@ -6,7 +6,7 @@
 #    By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/04 15:40:04 by as-rakot          #+#    #+#              #
-#    Updated: 2026/04/04 15:43:33 by as-rakot         ###   ########.fr        #
+#    Updated: 2026/04/04 17:34:27 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,7 +16,7 @@ SRC = main.cpp
 
 OBJ = $(SRC:.cpp=.cpp.o)
 CC = c++
-CFLAGS = -Wall -Wextra -Werror --std=c++98
+CFLAGS = -Wall -Wextra -Werror #--std=c++98
 
 all: $(NAME)
 
