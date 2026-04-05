@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/04 15:46:50 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/05 18:30:08 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/05 23:25:49 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,38 +21,23 @@
 #include <stdexcept>
 
 int	main(int argc, char *argv[]) {
-	// std::map<std::string, float>	exchangeRates;
-	// std::ifstream					dataFile("../../data.csv");
-	// std::string						line;
-
-	// std::getline(dataFile, line);
-
-	// while (std::getline(dataFile, line)) {
-	// 	std::stringstream ss(line);
-	// 	std::string date, rate;
-
-	// 	std::getline(ss, date, ',');
-	// 	std::getline(ss, rate, ',');
-	// 	std::stringstream	ss2(rate);
-
-	// 	ss2 >> exchangeRates[date];
-		
-	// }
-	// for (const auto &pair : exchangeRates) {
-	// 	std::cout << pair.first << ": " << pair.second << std::endl;
-	// }
-
-	(void) argc;
-	(void) argv;
 	BitcoinExchange	be;
+
+	if (argc != 2)
+	{
+		std::cerr << "Usage : ./btc input_file.txt" << std::endl;
+		return (1);
+	}
+
 	try
 	{
-		be.initDatabase("../../data.csv");
-		std::cout << be.getExchangeRateDatabaseByDate("2000-12-02") << std::endl;
+		be.initDatabase("./data.csv");
+		be.processInput(argv[1]);
 	}
 	catch(std::exception const &e)
 	{
 		std::cerr << e.what() << '\n';
+		return (1);
 	}
 	return (0);
 }
