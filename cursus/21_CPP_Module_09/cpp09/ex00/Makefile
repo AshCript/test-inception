@@ -6,13 +6,14 @@
 #    By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/04 15:40:04 by as-rakot          #+#    #+#              #
-#    Updated: 2026/04/04 17:34:27 by as-rakot         ###   ########.fr        #
+#    Updated: 2026/04/05 18:32:47 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = btc
 
-SRC = main.cpp
+SRC =	BitcoinExchange.cpp \
+		main.cpp
 
 OBJ = $(SRC:.cpp=.cpp.o)
 CC = c++
