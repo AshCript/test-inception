@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/04 15:46:45 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/05 23:29:49 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/06 21:03:26 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,7 @@ float	BitcoinExchange::getExchangeRateDatabaseByDate(std::string const &date) co
 
 void	BitcoinExchange::initDatabase(std::string const &filename)
 {
-	std::ifstream	file(filename);
+	std::ifstream	file(filename.c_str());
 	std::string		line;
 	bool			header_loaded;
 
@@ -122,7 +122,7 @@ void	BitcoinExchange::initDatabase(std::string const &filename)
 
 void	BitcoinExchange::processInput(std::string const &filename)
 {
-	std::ifstream	file(filename);
+	std::ifstream	file(filename.c_str());
 	std::string		line;
 	bool			header_loaded;
 
