@@ -6,7 +6,7 @@
 #    By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/04 15:40:04 by as-rakot          #+#    #+#              #
-#    Updated: 2026/04/05 18:32:47 by as-rakot         ###   ########.fr        #
+#    Updated: 2026/04/06 21:01:50 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,7 +17,7 @@ SRC =	BitcoinExchange.cpp \
 
 OBJ = $(SRC:.cpp=.cpp.o)
 CC = c++
-CFLAGS = -Wall -Wextra -Werror #--std=c++98
+CFLAGS = -Wall -Wextra -Werror --std=c++98
 
 all: $(NAME)
 
