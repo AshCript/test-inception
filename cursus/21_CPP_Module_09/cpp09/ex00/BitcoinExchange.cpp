@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/04 15:46:45 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/06 21:03:26 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/06 21:25:02 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,7 @@ BitcoinExchange::BitcoinExchange(BitcoinExchange const &other)
 	*this = other;
 }
 
+// TO EDIT...
 BitcoinExchange	&BitcoinExchange::operator=(BitcoinExchange const &other)
 {
 	static_cast<void>(other);
