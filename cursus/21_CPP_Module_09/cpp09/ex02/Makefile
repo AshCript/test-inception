@@ -6,13 +6,14 @@
 #    By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/07 11:22:07 by as-rakot          #+#    #+#              #
-#    Updated: 2026/04/07 11:22:31 by as-rakot         ###   ########.fr        #
+#    Updated: 2026/04/12 14:19:02 by as-rakot         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = PmergeMe
 
-SRC =	main.cpp
+SRC =	PmergeMe.cpp \
+		main.cpp
 
 OBJ = $(SRC:.cpp=.cpp.o)
 CC = c++
