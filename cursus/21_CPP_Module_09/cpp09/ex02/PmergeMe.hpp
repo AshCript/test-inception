@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/12 12:16:24 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/12 14:22:11 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/12 14:30:34 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,9 @@ class PmergeMe
 		// mergeListSortedSequence();
 		// findListInsertionPosition();
 		// mergeInsertSortList();
+		void	processVector(void);
+		void	processList(void);
+
 	public:
 		PmergeMe(void);
 		PmergeMe(PmergeMe const &other);
@@ -39,12 +42,7 @@ class PmergeMe
 		~PmergeMe(void);
 
 		void	initContainers(char *argv[]);
-		// void processVector(char *argv[]);
-		// void processList(char const *argv[]);
-		// Functions to sort argv here.
-		//sortVector(std::vector<int> &data);
-		//sortList(std::vector<int> &data);
-
+		void	process(void);
 };
 
 #endif
