@@ -40,7 +40,7 @@ class PmergeMe
 		{
 			T		tmp_left;
 			T		tmp_right;
-			size_t	i(0);
+			// size_t	i(0);
 
 			typename T::iterator	it(left);
 
@@ -48,7 +48,7 @@ class PmergeMe
 			{
 				tmp_left.push_back(*it);
 				it++;
-				i++;
+				// i++;
 			}
 			tmp_left.push_back(*middle);
 			it = middle;
@@ -63,11 +63,34 @@ class PmergeMe
 			typename T::iterator	it_tmp_right(tmp_right.begin());
 			typename T::iterator	it_left(left);
 
-			while (it_tmp_left != )
+			while (it_tmp_left != left.end() and it_tmp_right != right.end())
+			{
+				if (it_tmp_left->first <= it_tmp_right->first)
+				{
+					*it_left = *it_tmp_left;
+					it_tmp_left++;
+				}
+				else
+				{
+					*it_left = *it_tmp_right;
+					it_tmp_right++;
+				}
+				it_left++;
+			}
 		}
 
 		template <typename T>
-		void	sortPairs(T &container);
+		void	sortPairs(T &pairs, int left, int right)
+		{
+			int	middle(0);
+
+			if (left < right)
+			{
+				sortPairs(pairs, left, middle);
+				sortPairs(pairs, middle + 1, right);
+				// mergePairs(pairs, left, middle, right);
+			}
+		}
 
 	public:
 		PmergeMe(void);
