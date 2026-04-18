@@ -66,7 +66,7 @@ std::vector<int>	PmergeMe::generateJacobsthalSequence(int n)
 std::vector<int>	PmergeMe::sortVector(std::vector<int> &container)
 {
 	bool	has_leftover(false);
-	int		leftover_value(0);
+	// int		leftover_value(0);
 	size_t	i(0);
 
 	if (container.size() <= 1)
@@ -75,7 +75,7 @@ std::vector<int>	PmergeMe::sortVector(std::vector<int> &container)
 		has_leftover = true;
 	if (has_leftover)
 	{
-		leftover_value = container.back();
+		// leftover_value = container.back();
 		container.pop_back();
 	}
 	std::vector<std::pair<int, int> > pairs;
@@ -87,10 +87,11 @@ std::vector<int>	PmergeMe::sortVector(std::vector<int> &container)
 			pairs.push_back(std::make_pair(container[i], container[i + 1]));
 		i += 2;
 	}
-	// I have to sort all pairs for here pairs 0 pairs.size() - 1.
-	// sortPairs and mergePairs must be generic.
+	sortPairs(pairs, 0, pairs.size() - 1);
+
 	std::vector<int>	main_chain;
 	std::vector<int>	pend_chain;
+
 	main_chain.push_back(pairs[0].second);
 	i = 0;
 	while (i < pairs.size())
@@ -100,11 +101,17 @@ std::vector<int>	PmergeMe::sortVector(std::vector<int> &container)
 		i++;
 	}
 	pend_chain.erase(pend_chain.begin());
+	// 5. Insertion des éléments de pend_chain via Jacobsthal
+    // generateJacobsthalSequence pour choisir l'ordre
+    // et std::lower_bound pour trouver la place exacte.
+	return (container);
 }
 
 std::list<int>	PmergeMe::sortList(std::list<int> &container)
 {
-	
+	(void) container;
+	std::list<int> xxx;
+	return (xxx);
 }
 
 void	PmergeMe::processMergeInsertVector(void)
