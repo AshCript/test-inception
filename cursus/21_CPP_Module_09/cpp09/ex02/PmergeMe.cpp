@@ -31,7 +31,6 @@ PmergeMe::PmergeMe(PmergeMe const &other)
 	*this = other;
 }
 
-// TO EDIT...
 PmergeMe	&PmergeMe::operator=(PmergeMe const &other)
 {
 	if (this != &other)
