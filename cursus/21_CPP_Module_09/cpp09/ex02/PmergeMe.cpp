@@ -6,16 +6,18 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/12 14:10:23 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/12 15:20:41 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/18 12:15:00 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "PmergeMe.hpp"
+#include <iostream>
+#include <vector>
+#include <list>
 #include <cstdlib>
 #include <iterator>
-
-
-#include <iostream>
+// #include <ctime>
+// #include <algorithm>
 
 PmergeMe::PmergeMe(void) :
 	_vector(),
@@ -32,7 +34,11 @@ PmergeMe::PmergeMe(PmergeMe const &other)
 // TO EDIT...
 PmergeMe	&PmergeMe::operator=(PmergeMe const &other)
 {
-	static_cast<void>(other);
+	if (this != &other)
+	{
+		this->_vector = other._vector;
+		this->_list = other._list;
+	}
 	return (*this);
 }
 
@@ -41,20 +47,78 @@ PmergeMe::~PmergeMe(void)
 
 }
 
-void	PmergeMe::processVector(void)
+std::vector<int>	PmergeMe::generateJacobsthalSequence(int n)
+{
+	std::vector<int> jacobsthal_seq;
+
+	if (n <= 0)
+		return (jacobsthal_seq);
+	jacobsthal_seq.push_back(1);
+	jacobsthal_seq.push_back(3);
+	while (jacobsthal_seq.back() < n)
+	{
+		int	jacobsthal_n_1 = jacobsthal_seq[jacobsthal_seq.size() - 1];
+		int	jacobsthal_n_2 = jacobsthal_seq[jacobsthal_seq.size() - 2];
+		jacobsthal_seq.push_back(jacobsthal_n_1 + 2 * jacobsthal_n_2);
+	}
+	return (jacobsthal_seq);
+}
+
+std::vector<int>	PmergeMe::sortVector(std::vector<int> &container)
+{
+	bool	has_leftover(false);
+	int		leftover_value(0);
+	size_t	i(0);
+
+	if (container.size() <= 1)
+		return (container);
+	if (container.size() % 2 != 0)
+		has_leftover = true;
+	if (has_leftover)
+	{
+		leftover_value = container.back();
+		container.pop_back();
+	}
+	std::vector<std::pair<int, int> > pairs;
+	while (i < container.size())
+	{
+		if (container[i] < container[i + 1])
+			pairs.push_back(std::make_pair(container[i + 1], container[i]));
+		else
+			pairs.push_back(std::make_pair(container[i], container[i + 1]));
+		i += 2;
+	}
+	// I have to sort all pairs for here pairs 0 pairs.size() - 1.
+	// sortPairs and mergePairs must be generic.
+	std::vector<int>	main_chain;
+	std::vector<int>	pend_chain;
+	main_chain.push_back(pairs[0].second);
+	i = 0;
+	while (i < pairs.size())
+	{
+		main_chain.push_back(pairs[i].first);
+		pend_chain.push_back(pairs[i].second);
+		i++;
+	}
+	pend_chain.erase(pend_chain.begin());
+}
+
+std::list<int>	PmergeMe::sortList(std::list<int> &container)
 {
 	
 }
 
-void	PmergeMe::processList(void)
+void	PmergeMe::processMergeInsertVector(void)
+{
+	if (this->_vector.size() <= 1)
+		return ;
+	this->_vector = this->sortVector(this->_vector);
+}
+
+void	PmergeMe::processMergeInsertList(void)
 {
 	
 }
-
-// void	PmergeMe::processVector(char const *argv[])
-// {
-	
-// }
 
 void	PmergeMe::initContainers(char *argv[])
 {
@@ -87,6 +151,41 @@ void	PmergeMe::initContainers(char *argv[])
 
 void	PmergeMe::process(void)
 {
-	this->processVector();
-	this->processList();
+	clock_t	start_time_vector;
+	clock_t	end_time_vector;
+	clock_t	start_time_list;
+	clock_t	end_time_list;
+	double	total_time_vector;
+	double	total_time_list;
+
+	std::cout << "Before :" << std::endl;
+	this->printContainer(this->_vector);
+
+	start_time_vector = clock();
+	this->processMergeInsertVector();
+	end_time_vector = clock();
+
+	start_time_list = clock();
+	this->processMergeInsertList();
+	end_time_list = clock();
+
+	std::cout << "After :" << std::endl;
+	this->printContainer(this->_vector);
+
+	total_time_vector = static_cast<double>(end_time_vector - start_time_vector) / CLOCKS_PER_SEC * 1000000;
+	total_time_list = static_cast<double>(end_time_list - start_time_list) / CLOCKS_PER_SEC * 1000000;
+	std::cout
+			<< "Time to process a range of "
+			<< this->_vector.size()
+			<< " elements with std::vector : "
+			<< total_time_vector
+			<< " us"
+			<< std::endl;
+	std::cout
+			<< "Time to process a range of "
+			<< this->_list.size()
+			<< " elements with std::list : "
+			<< total_time_list
+			<< " us"
+			<< std::endl;
 }

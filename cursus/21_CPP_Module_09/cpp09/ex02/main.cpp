@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 11:23:48 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/12 14:58:33 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/18 10:18:29 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,6 @@ int	main(int argc, char *argv[])
 		argv++;
 		p_merge_me.initContainers(argv);
 		p_merge_me.process();
-		// p_merge_me.processList(argv);
 	}
 	catch(const std::exception& e)
 	{
