@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/12 14:10:23 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/18 12:15:00 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/19 09:07:59 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,6 @@
 #include <list>
 #include <cstdlib>
 #include <iterator>
-// #include <ctime>
-// #include <algorithm>
 
 PmergeMe::PmergeMe(void) :
 	_vector(),
@@ -66,8 +64,9 @@ std::vector<int>	PmergeMe::generateJacobsthalSequence(int n)
 std::vector<int>	PmergeMe::sortVector(std::vector<int> &container)
 {
 	bool	has_leftover(false);
-	// int		leftover_value(0);
+	int		leftover_value(0);
 	size_t	i(0);
+
 
 	if (container.size() <= 1)
 		return (container);
@@ -75,7 +74,7 @@ std::vector<int>	PmergeMe::sortVector(std::vector<int> &container)
 		has_leftover = true;
 	if (has_leftover)
 	{
-		// leftover_value = container.back();
+		leftover_value = container.back();
 		container.pop_back();
 	}
 	std::vector<std::pair<int, int> > pairs;
@@ -87,7 +86,7 @@ std::vector<int>	PmergeMe::sortVector(std::vector<int> &container)
 			pairs.push_back(std::make_pair(container[i], container[i + 1]));
 		i += 2;
 	}
-	sortPairs(pairs, 0, pairs.size() - 1);
+	sortPairs(pairs, pairs.begin(), --pairs.end());
 
 	std::vector<int>	main_chain;
 	std::vector<int>	pend_chain;
@@ -104,7 +103,39 @@ std::vector<int>	PmergeMe::sortVector(std::vector<int> &container)
 	// 5. Insertion des éléments de pend_chain via Jacobsthal
     // generateJacobsthalSequence pour choisir l'ordre
     // et std::lower_bound pour trouver la place exacte.
-	return (container);
+	
+	std::vector<int>	jacobsthal_seq(this->generateJacobsthalSequence(pend_chain.size()));
+	size_t				last_insert_index(0);
+	size_t				current_jacobsthal_value;
+	size_t				current_position;
+	size_t				j;
+	
+	// this->printContainer(jacobsthal_seq);
+
+	i = 0;
+	while (i < jacobsthal_seq.size())
+	{
+		current_jacobsthal_value = jacobsthal_seq[i];
+		if (current_jacobsthal_value > pend_chain.size())
+			current_position = pend_chain.size();
+		else
+			current_position = current_jacobsthal_value;
+		j = current_position;
+		while (j > last_insert_index)
+		{
+			std::vector<int>::iterator	it = std::lower_bound(main_chain.begin(), main_chain.end(), pend_chain[j - 1]);
+			main_chain.insert(it, pend_chain[j - 1]);
+			j--;
+		}
+		last_insert_index = current_position;
+		i++;
+	}
+	if (has_leftover)
+	{
+		std::vector<int>::iterator	it = std::lower_bound(main_chain.begin(), main_chain.end(), leftover_value);
+		main_chain.insert(it, leftover_value);
+	}
+	return (main_chain);
 }
 
 std::list<int>	PmergeMe::sortList(std::list<int> &container)
