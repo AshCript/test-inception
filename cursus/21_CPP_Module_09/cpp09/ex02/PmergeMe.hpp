@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/12 12:16:24 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/18 12:46:22 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/18 21:42:09 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,23 +32,21 @@ class PmergeMe
 
 		template <typename T>
 		void	mergePairs(
-			T &pairs,
 			typename T::iterator left,
 			typename T::iterator middle,
 			typename T::iterator right
 		)
 		{
-			T		tmp_left;
-			T		tmp_right;
-			// size_t	i(0);
-
 			typename T::iterator	it(left);
+			T						tmp_left;
+			T						tmp_right;
+			size_t					i(0);
 
 			while (it != middle)
 			{
 				tmp_left.push_back(*it);
 				it++;
-				// i++;
+				i++;
 			}
 			tmp_left.push_back(*middle);
 			it = middle;
@@ -56,6 +54,7 @@ class PmergeMe
 			while (it != right)
 			{
 				tmp_right.push_back(*it);
+				it++;
 			}
 			tmp_right.push_back(*right);
 
@@ -63,7 +62,7 @@ class PmergeMe
 			typename T::iterator	it_tmp_right(tmp_right.begin());
 			typename T::iterator	it_left(left);
 
-			while (it_tmp_left != left.end() and it_tmp_right != right.end())
+			while (it_tmp_left != tmp_left.end() and it_tmp_right != tmp_right.end())
 			{
 				if (it_tmp_left->first <= it_tmp_right->first)
 				{
@@ -77,19 +76,36 @@ class PmergeMe
 				}
 				it_left++;
 			}
+			while (it_tmp_left != tmp_left.end())
+			{
+				*it_left = *it_tmp_left;
+				it_left++;
+				it_tmp_left++;
+			}
+			while (it_tmp_right != tmp_right.end())
+			{
+				*it_left = *it_tmp_right;
+				it_left++;
+				it_tmp_right++;
+			}
 		}
 
 		template <typename T>
-		void	sortPairs(T &pairs, int left, int right)
+		void	sortPairs(T &pairs, typename T::iterator left, typename T::iterator right)
 		{
-			int	middle(0);
+			size_t					distance(std::distance(left, right));
+			typename T::iterator	middle;
+			typename T::iterator	next_middle;
 
-			if (left < right)
-			{
-				sortPairs(pairs, left, middle);
-				sortPairs(pairs, middle + 1, right);
-				// mergePairs(pairs, left, middle, right);
-			}
+			if (distance < 1)
+				return ;
+			middle = left;
+			std::advance(middle, distance / 2);
+			this->sortPairs<T>(pairs, left, middle);
+			next_middle = middle;
+			next_middle++;
+			this->sortPairs<T>(pairs, next_middle, right);
+			this->mergePairs<T>(left, middle, right);
 		}
 
 	public:
