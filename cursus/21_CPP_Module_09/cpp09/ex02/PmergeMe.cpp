@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/12 14:10:23 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/19 15:24:30 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/19 16:02:28 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 #include <vector>
 #include <list>
 #include <cstdlib>
-#include <iterator>
 
 PmergeMe::PmergeMe(void) :
 	_vector(),
@@ -42,23 +41,6 @@ PmergeMe	&PmergeMe::operator=(PmergeMe const &other)
 PmergeMe::~PmergeMe(void)
 {
 
-}
-
-std::vector<int>	PmergeMe::generateJacobsthalSequence(int n)
-{
-	std::vector<int> jacobsthal_seq;
-
-	if (n <= 0)
-		return (jacobsthal_seq);
-	jacobsthal_seq.push_back(1);
-	jacobsthal_seq.push_back(3);
-	while (jacobsthal_seq.back() < n)
-	{
-		int	jacobsthal_n_1 = jacobsthal_seq[jacobsthal_seq.size() - 1];
-		int	jacobsthal_n_2 = jacobsthal_seq[jacobsthal_seq.size() - 2];
-		jacobsthal_seq.push_back(jacobsthal_n_1 + 2 * jacobsthal_n_2);
-	}
-	return (jacobsthal_seq);
 }
 
 void	PmergeMe::processMergeInsertVector(void)
