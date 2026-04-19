@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/12 12:16:24 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/19 14:36:07 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/19 15:40:55 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,12 +25,70 @@ class PmergeMe
 		std::list<int>		_list;
 
 		std::vector<int>	generateJacobsthalSequence(int n);
-		std::vector<int>	sortVector(std::vector<int> &container);
-		std::list<int>		sortList(std::list<int> &container);
 		void				processMergeInsertVector(void);
 		void				processMergeInsertList(void);
 
-		template<typename T>
+		template <typename T, typename P>
+		T	sortContainer(T &container, P &pairs)
+		{
+			bool						has_leftover(false);
+			int							leftover_value(0);
+			typename T::iterator		it;
+
+			if (container.size() <= 1)
+				return (container);
+			if (container.size() % 2 != 0)
+				has_leftover = true;
+			if (has_leftover)
+			{
+				leftover_value = container.back();
+				container.pop_back();
+			}
+			it = container.begin();
+			while (it != container.end())
+			{
+				int	first(*(it++));
+				int	second(*(it++));
+			
+				if (first < second)
+					pairs.push_back(std::make_pair(second, first));
+				else
+					pairs.push_back(std::make_pair(first, second));
+			}
+			// std::list<std::pair<int, int> >::iterator pp = pairs.begin();
+			// while (pp != pairs.end())
+			// {
+			// 	std::cout << "[" << pp->first << ", " << pp->second << "]" << std::endl;
+			// 	pp++;
+			// }
+			this->sortPairs(pairs, pairs.begin(), --pairs.end());
+
+			// pp = pairs.begin();
+			// while (pp != pairs.end())
+			// {
+			// 	std::cout << "[" << pp->first << ", " << pp->second << "]" << std::endl;
+			// 	pp++;
+			// }
+
+			T			main_chain;
+			T			pend_chain;
+			typename P::iterator	pairs_it;
+
+			main_chain.push_back(pairs.begin()->second);
+			pairs_it = pairs.begin();
+			while (pairs_it != pairs.end())
+			{
+				main_chain.push_back(pairs_it->first);
+				pend_chain.push_back(pairs_it->second);
+				pairs_it++;
+			}
+			pend_chain.erase(pend_chain.begin());
+
+			this->processJacobsthalInsertionOptimization<T>(main_chain, pend_chain, leftover_value);
+			return (main_chain);
+		}
+
+		template <typename T>
 		void	processJacobsthalInsertionOptimization(T &main_chain, T &pend_chain, int leftover_value)
 		{
 			std::vector<int>	jacobsthal_seq(this->generateJacobsthalSequence(pend_chain.size()));
@@ -66,6 +124,24 @@ class PmergeMe
 				typename T::iterator	it = std::lower_bound(main_chain.begin(), main_chain.end(), leftover_value);
 				main_chain.insert(it, leftover_value);
 			}
+		}
+
+		template <typename T>
+		void	sortPairs(T &pairs, typename T::iterator left, typename T::iterator right)
+		{
+			size_t					distance(std::distance(left, right));
+			typename T::iterator	middle;
+			typename T::iterator	next_middle;
+
+			if (distance < 1)
+				return ;
+			middle = left;
+			std::advance(middle, distance / 2);
+			this->sortPairs<T>(pairs, left, middle);
+			next_middle = middle;
+			next_middle++;
+			this->sortPairs<T>(pairs, next_middle, right);
+			this->mergePairs<T>(left, middle, right);
 		}
 
 		template <typename T>
@@ -126,24 +202,6 @@ class PmergeMe
 				it_left++;
 				it_tmp_right++;
 			}
-		}
-
-		template <typename T>
-		void	sortPairs(T &pairs, typename T::iterator left, typename T::iterator right)
-		{
-			size_t					distance(std::distance(left, right));
-			typename T::iterator	middle;
-			typename T::iterator	next_middle;
-
-			if (distance < 1)
-				return ;
-			middle = left;
-			std::advance(middle, distance / 2);
-			this->sortPairs<T>(pairs, left, middle);
-			next_middle = middle;
-			next_middle++;
-			this->sortPairs<T>(pairs, next_middle, right);
-			this->mergePairs<T>(left, middle, right);
 		}
 
 	public:
