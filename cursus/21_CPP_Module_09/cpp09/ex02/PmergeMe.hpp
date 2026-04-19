@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/12 12:16:24 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/19 15:40:55 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/19 15:45:13 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,44 +89,6 @@ class PmergeMe
 		}
 
 		template <typename T>
-		void	processJacobsthalInsertionOptimization(T &main_chain, T &pend_chain, int leftover_value)
-		{
-			std::vector<int>	jacobsthal_seq(this->generateJacobsthalSequence(pend_chain.size()));
-			size_t				last_insert_index(0);
-			size_t				current_jacobsthal_value;
-			size_t				current_position;
-			size_t				i;
-			size_t				j;
-
-			i = 0;
-			while (i < jacobsthal_seq.size())
-			{
-				current_jacobsthal_value = jacobsthal_seq[i];
-				if (current_jacobsthal_value > pend_chain.size())
-					current_position = pend_chain.size();
-				else
-					current_position = current_jacobsthal_value;
-				j = current_position;
-				while (j > last_insert_index)
-				{
-					typename T::iterator	it = pend_chain.begin();
-					std::advance(it, j - 1);
-					int	val_to_insert(*it);
-					typename T::iterator	it2 = std::lower_bound(main_chain.begin(), main_chain.end(), val_to_insert);
-					main_chain.insert(it2, val_to_insert);
-					j--;
-				}
-				last_insert_index = current_position;
-				i++;
-			}
-			if (leftover_value)
-			{
-				typename T::iterator	it = std::lower_bound(main_chain.begin(), main_chain.end(), leftover_value);
-				main_chain.insert(it, leftover_value);
-			}
-		}
-
-		template <typename T>
 		void	sortPairs(T &pairs, typename T::iterator left, typename T::iterator right)
 		{
 			size_t					distance(std::distance(left, right));
@@ -201,6 +163,44 @@ class PmergeMe
 				*it_left = *it_tmp_right;
 				it_left++;
 				it_tmp_right++;
+			}
+		}
+
+		template <typename T>
+		void	processJacobsthalInsertionOptimization(T &main_chain, T &pend_chain, int leftover_value)
+		{
+			std::vector<int>	jacobsthal_seq(this->generateJacobsthalSequence(pend_chain.size()));
+			size_t				last_insert_index(0);
+			size_t				current_jacobsthal_value;
+			size_t				current_position;
+			size_t				i;
+			size_t				j;
+
+			i = 0;
+			while (i < jacobsthal_seq.size())
+			{
+				current_jacobsthal_value = jacobsthal_seq[i];
+				if (current_jacobsthal_value > pend_chain.size())
+					current_position = pend_chain.size();
+				else
+					current_position = current_jacobsthal_value;
+				j = current_position;
+				while (j > last_insert_index)
+				{
+					typename T::iterator	it = pend_chain.begin();
+					std::advance(it, j - 1);
+					int	val_to_insert(*it);
+					typename T::iterator	it2 = std::lower_bound(main_chain.begin(), main_chain.end(), val_to_insert);
+					main_chain.insert(it2, val_to_insert);
+					j--;
+				}
+				last_insert_index = current_position;
+				i++;
+			}
+			if (leftover_value)
+			{
+				typename T::iterator	it = std::lower_bound(main_chain.begin(), main_chain.end(), leftover_value);
+				main_chain.insert(it, leftover_value);
 			}
 		}
 
