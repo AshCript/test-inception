@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/12 14:10:23 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/19 09:07:59 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/19 13:25:03 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,7 @@ std::vector<int>	PmergeMe::sortVector(std::vector<int> &container)
 			pairs.push_back(std::make_pair(container[i], container[i + 1]));
 		i += 2;
 	}
-	sortPairs(pairs, pairs.begin(), --pairs.end());
+	this->sortPairs(pairs, pairs.begin(), --pairs.end());
 
 	std::vector<int>	main_chain;
 	std::vector<int>	pend_chain;
@@ -140,9 +140,81 @@ std::vector<int>	PmergeMe::sortVector(std::vector<int> &container)
 
 std::list<int>	PmergeMe::sortList(std::list<int> &container)
 {
-	(void) container;
-	std::list<int> xxx;
-	return (xxx);
+	bool						has_leftover(false);
+	int							leftover_value(0);
+	std::list<int>::iterator	it;
+
+	if (container.size() <= 1)
+		return (container);
+	if (container.size() % 2 != 0)
+		has_leftover = true;
+	if (has_leftover)
+	{
+		leftover_value = container.back();
+		container.pop_back();
+	}
+	it = container.begin();
+	std::list<std::pair<int, int> > pairs;
+	while (it != container.end())
+	{
+		int	first(*(it++));
+		int	second(*(it++));
+
+		if (first < second)
+			pairs.push_back(std::make_pair(second, first));
+		else
+			pairs.push_back(std::make_pair(first, second));
+	}
+	this->sortPairs(pairs, pairs.begin(), --pairs.end());
+
+	std::list<int>								main_chain;
+	std::list<int>								pend_chain;
+	std::list<std::pair<int, int> >::iterator	p_it;
+
+	main_chain.push_back(pairs.begin()->second);
+	p_it = pairs.begin();
+	while (p_it != pairs.end())
+	{
+		main_chain.push_back(p_it->first);
+		pend_chain.push_back(p_it->second);
+		p_it++;
+	}
+	pend_chain.erase(pend_chain.begin());
+
+	std::vector<int>	jacobsthal_seq(this->generateJacobsthalSequence(pend_chain.size()));
+	size_t				last_insert_index(0);
+	size_t				current_jacobsthal_value;
+	size_t				current_position;
+	size_t				i;
+	size_t				j;
+
+	i = 0;
+	while (i < jacobsthal_seq.size())
+	{
+		current_jacobsthal_value = jacobsthal_seq[i];
+		if (current_jacobsthal_value > pend_chain.size())
+			current_position = pend_chain.size();
+		else
+			current_position = current_jacobsthal_value;
+		j = current_position;
+		while (j > last_insert_index)
+		{
+			std::list<int>::iterator	it = pend_chain.begin();
+			std::advance(it, j - 1);
+			int	val_to_insert(*it);
+			std::list<int>::iterator	it2 = std::lower_bound(main_chain.begin(), main_chain.end(), val_to_insert);
+			main_chain.insert(it2, val_to_insert);
+			j--;
+		}
+		last_insert_index = current_position;
+		i++;
+	}
+	if (has_leftover)
+	{
+		std::list<int>::iterator	it = std::lower_bound(main_chain.begin(), main_chain.end(), leftover_value);
+		main_chain.insert(it, leftover_value);
+	}
+	return (main_chain);
 }
 
 void	PmergeMe::processMergeInsertVector(void)
@@ -154,7 +226,9 @@ void	PmergeMe::processMergeInsertVector(void)
 
 void	PmergeMe::processMergeInsertList(void)
 {
-	
+	if (this->_list.size() <= 1)
+		return ;
+	this->_list = this->sortList(this->_list);
 }
 
 void	PmergeMe::initContainers(char *argv[])
