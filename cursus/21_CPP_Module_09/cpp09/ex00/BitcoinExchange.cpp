@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/04 15:46:45 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/06 21:25:02 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/21 18:31:13 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,7 +99,7 @@ void	BitcoinExchange::initDatabase(std::string const &filename)
 		}
 		
 
-		if (std::getline(ss, date_str, ',') && std::getline(ss, rate_str))
+		if (std::getline(ss, date_str, ',') and std::getline(ss, rate_str))
 		{
 			try
 			{
@@ -147,7 +147,7 @@ void	BitcoinExchange::processInput(std::string const &filename)
 		}
 		line.erase(std::remove(line.begin(), line.end(), ' '), line.end());
 		ss << line;
-		if (std::getline(ss, date_str, '|') && std::getline(ss, rate_str))
+		if (std::getline(ss, date_str, '|') and std::getline(ss, rate_str))
 		{
 			if (!isValidDate(date_str))
 			{
@@ -226,7 +226,7 @@ bool	BitcoinExchange::isValidDate(std::string const &date) const
 	}
 	else if (month == 2)
 	{
-		if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))
+		if ((year % 4 == 0 and year % 100 != 0) or (year % 400 == 0))
 		{
 			if (day > 29)
 				return (false);
