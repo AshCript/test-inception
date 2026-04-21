@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 11:23:48 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/18 10:18:29 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/21 18:31:23 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,8 +52,8 @@ static bool	isArgumentsValid(int argc, char *argv[])
 	while (++i < argc)
 	{
 		if (std::atol(argv[i]) <= 0
-			|| std::atol(argv[i]) > std::numeric_limits<int>::max()
-			|| !isPositiveInteger(argv[i])
+			or std::atol(argv[i]) > std::numeric_limits<int>::max()
+			or !isPositiveInteger(argv[i])
 		)
 		{
 			std::cerr << "Error" << std::endl;
