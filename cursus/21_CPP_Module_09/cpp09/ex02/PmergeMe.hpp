@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/12 12:16:24 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/19 16:05:43 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/25 12:26:28 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,16 +115,13 @@ class PmergeMe
 			typename T::iterator	it(left);
 			T						tmp_left;
 			T						tmp_right;
-			size_t					i(0);
 
 			while (it != middle)
 			{
 				tmp_left.push_back(*it);
 				it++;
-				i++;
 			}
 			tmp_left.push_back(*middle);
-			it = middle;
 			it++;
 			while (it != right)
 			{
