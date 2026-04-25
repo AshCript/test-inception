@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/04 15:46:45 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/21 18:31:13 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/25 15:41:38 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,10 +32,12 @@ BitcoinExchange::BitcoinExchange(BitcoinExchange const &other)
 	*this = other;
 }
 
-// TO EDIT...
 BitcoinExchange	&BitcoinExchange::operator=(BitcoinExchange const &other)
 {
-	static_cast<void>(other);
+	if (this != &other)
+	{
+		this->_exchange_rate_database = other._exchange_rate_database;
+	}
 	return (*this);
 }
 
@@ -121,6 +123,19 @@ void	BitcoinExchange::initDatabase(std::string const &filename)
 	}
 }
 
+std::string	BitcoinExchange::trim(std::string const &str) const
+{
+	std::string	s("");
+	size_t		i(0);
+	size_t		j(str.length() - 1);
+
+	while (isblank(str[i]))
+		i++;
+	while (isblank(str[j]))
+		j--;
+	return (str.substr(i, j - i + 1));
+}
+
 void	BitcoinExchange::processInput(std::string const &filename)
 {
 	std::ifstream	file(filename.c_str());
@@ -136,8 +151,6 @@ void	BitcoinExchange::processInput(std::string const &filename)
 		std::string			date_str;
 		std::string			rate_str;
 
-		if (!line.find(','))
-			throw std::runtime_error("Error: BAD FORMAT");
 		if (!header_loaded)
 		{
 			header_loaded = true;
@@ -145,10 +158,11 @@ void	BitcoinExchange::processInput(std::string const &filename)
 				throw std::runtime_error("Error: Invalid header for the input file.");
 			continue;
 		}
-		line.erase(std::remove(line.begin(), line.end(), ' '), line.end());
 		ss << line;
 		if (std::getline(ss, date_str, '|') and std::getline(ss, rate_str))
 		{
+			date_str = this->trim(date_str);
+			rate_str = this->trim(rate_str);
 			if (!isValidDate(date_str))
 			{
 				std::cerr << "Error: invalid date => " << date_str << std::endl;
@@ -162,7 +176,7 @@ void	BitcoinExchange::processInput(std::string const &filename)
 			try
 			{
 				std::stringstream	ss_rate_value;
-				double				d_rate_value;
+				long double			d_rate_value;
 				float				result;
 
 				ss_rate_value << rate_str;
@@ -170,12 +184,17 @@ void	BitcoinExchange::processInput(std::string const &filename)
 				if (d_rate_value < 0)
 				{
 					std::cerr << "Error: not a positive number." << std::endl;
-					continue;
+					continue ;
 				}
 				else if (d_rate_value > std::numeric_limits<int>::max())
 				{
 					std::cerr << "Error: too large number." << std::endl;
-					continue;
+					continue ;
+				}
+				else if(d_rate_value > 1000)
+				{
+					std::cerr << "Error: invalid exchange rate => " << rate_str << std::endl;
+					continue ;
 				}
 				result = d_rate_value * this->getExchangeRateDatabaseByDate(date_str);
 				std::cout << date_str << " => " << d_rate_value << " = " << result << std::endl;
