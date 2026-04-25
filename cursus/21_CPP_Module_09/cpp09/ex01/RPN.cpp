@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/06 21:08:38 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/25 14:03:37 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/25 17:17:58 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,14 +88,22 @@ void	RPN::checkArgument(std::string const &argv) const
 		)
 			throw std::runtime_error("Error");
 		else if (std::isdigit(argv[index]))
+		{
+			if (index + 1 < argv.length() and !std::isspace(argv[index + 1]))
+				throw std::runtime_error("Error");
 			count_operands++;
+		}
 		else if (
 			argv[index] == '+'
 			or argv[index] == '-'
 			or argv[index] == '*'
 			or argv[index] == '/'
 		)
+		{
+			if (index + 1 < argv.length() and !std::isspace(argv[index + 1]))
+				throw std::runtime_error("Error");
 			count_operators++;
+		}
 		index++;
 	}
 	if (count_operands - 1 != count_operators
