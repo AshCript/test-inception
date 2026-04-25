@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/04 15:46:23 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/05 23:27:39 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/25 15:40:12 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,9 @@ class BitcoinExchange
 	private:
 		std::map<std::string, float>	_exchange_rate_database;
 
-		bool	isValidDate(std::string const &date) const;
-		bool	isValidRate(std::string const &date) const;
+		bool		isValidDate(std::string const &date) const;
+		bool		isValidRate(std::string const &date) const;
+		std::string	trim(std::string const &str) const;
 
 	public:
 		BitcoinExchange(void);
