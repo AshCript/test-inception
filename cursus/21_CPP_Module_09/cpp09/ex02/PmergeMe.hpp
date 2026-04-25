@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/12 12:16:24 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/25 12:26:28 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/25 17:26:51 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,20 +54,7 @@ class PmergeMe
 				else
 					pairs.push_back(std::make_pair(first, second));
 			}
-			// std::list<std::pair<int, int> >::iterator pp = pairs.begin();
-			// while (pp != pairs.end())
-			// {
-			// 	std::cout << "[" << pp->first << ", " << pp->second << "]" << std::endl;
-			// 	pp++;
-			// }
 			this->sortPairs(pairs, pairs.begin(), --pairs.end());
-
-			// pp = pairs.begin();
-			// while (pp != pairs.end())
-			// {
-			// 	std::cout << "[" << pp->first << ", " << pp->second << "]" << std::endl;
-			// 	pp++;
-			// }
 
 			T						main_chain;
 			T						pend_chain;
