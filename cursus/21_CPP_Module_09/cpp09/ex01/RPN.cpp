@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/06 21:08:38 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/07 10:46:11 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/25 14:03:37 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,10 +26,13 @@ RPN::RPN(RPN const &other)
 	*this = other;
 }
 
-// TO EDIT...
 RPN	&RPN::operator=(RPN const &other)
 {
-	static_cast<void>(other);
+	if (this != &other)
+	{
+		this->_operands = other._operands;
+		this->_argv_index = other._argv_index;
+	}
 	return (*this);
 }
 
