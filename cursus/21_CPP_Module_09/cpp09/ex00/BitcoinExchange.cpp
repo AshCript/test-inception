@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/04 15:46:45 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/26 16:31:13 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/26 16:35:06 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -170,7 +170,7 @@ void	BitcoinExchange::processInput(std::string const &filename)
 				rate_str.find("\n") != std::string::npos
 			)
 			{
-				std::cerr << "Error: bad input => " << line << std::endl;
+				std::cerr << "Error: bad input (contains blank) => \"" << line << "\""<< std::endl;
 				continue ;
 			}
 			if (!isValidDate(date_str))
