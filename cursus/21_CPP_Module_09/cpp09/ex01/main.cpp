@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/06 21:07:27 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/06 23:30:39 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/26 11:51:59 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 int	main(int argc, char *argv[])
 {
-	RPN			rpn;
+	RPN	rpn;
 
 	if (argc != 2)
 	{
