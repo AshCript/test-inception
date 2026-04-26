@@ -6,12 +6,13 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/04 15:46:45 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/26 11:49:53 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/26 13:18:46 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "BitcoinExchange.hpp"
 #include <iostream>
+#include <iomanip>
 #include <fstream>
 #include <sstream>
 #include <string>
@@ -20,6 +21,7 @@
 #include <algorithm>
 #include <map>
 #include <limits>
+#include <cmath>
 
 BitcoinExchange::BitcoinExchange(void) :
 	_exchange_rate_database()
@@ -157,18 +159,31 @@ void	BitcoinExchange::processInput(std::string const &filename)
 			continue ;
 		}
 		ss << line;
+		if (line.find(" | ") == std::string::npos)
+		{
+			std::cerr << "Error: bad input => " << line << std::endl;
+			continue ;
+		}
 		if (std::getline(ss, date_str, '|') and std::getline(ss, rate_str))
 		{
 			date_str = this->trim(date_str);
 			rate_str = this->trim(rate_str);
 			if (!isValidDate(date_str))
 			{
-				std::cerr << "Error: invalid date => " << date_str << std::endl;
+				if (date_str.substr(0, 4) < "2009" or (date_str.substr(0, 4) == "2009" and date_str.substr(5, 2) == "01" and date_str.substr(8, 2) == "01"))
+					std::cerr << "Error: date lower than the initial date allowed : " << date_str << std::endl;
+				else
+					std::cerr << "Error: invalid date => " << date_str << std::endl;
 				continue ;
 			}
-			if (!isValidRate(rate_str))
+			if (!isValidRate(rate_str) or rate_str == ".")
 			{
 				std::cerr << "Error: invalid exchange rate => " << rate_str << std::endl;
+				continue ;
+			}
+			else if (rate_str == "")
+			{
+				std::cerr << "Error: bad input => " << line << std::endl;
 				continue ;
 			}
 			try
@@ -195,17 +210,29 @@ void	BitcoinExchange::processInput(std::string const &filename)
 					continue ;
 				}
 				result = d_rate_value * this->getExchangeRateDatabaseByDate(date_str);
-				std::cout << date_str << " => " << d_rate_value << " = " << result << std::endl;
+				std::cout << date_str << " => " << d_rate_value << " = ";
+				if (result > (int)result)
+				{
+					if (round((result - (int)result) * 100) < 10 )
+						std::cout << std::fixed << std::setprecision(2) << result << std::endl;
+					else if (((int)round((result - (int)result) * 100)) % 10 == 0)
+						std::cout << std::fixed << std::setprecision(1) << result << std::endl;
+					else
+						std::cout << std::fixed << std::setprecision(2) << result << std::endl;
+				}
+				else
+					std::cout << result << std::endl;
 			}
 			catch(const std::exception& e)
 			{
-				throw std::runtime_error("Error: Invalid rate value: " + rate_str);
+				throw std::runtime_error("Error: invalid rate value: " + rate_str);
 			}
 		}
 		else
 		{
-			std::cerr << "Error: bad input => " + line << std::endl;
+			std::cerr << "Error: bad input => " << line << std::endl;
 		}
+		std::cout << std::fixed << std::setprecision(0);
 	}
 }
 
@@ -254,6 +281,8 @@ bool	BitcoinExchange::isValidDate(std::string const &date) const
 				return (false);
 		}
 	}
+	if (year < 2009 or (year == 2009 and month == 1 and day == 1))
+		return (false);
 	return (true);
 }
 
@@ -266,6 +295,8 @@ bool	BitcoinExchange::isValidRate(std::string const &rate) const
 	len = rate.length();
 	i = 0;
 	count_dot = 0;
+	if (rate[i] == '+' || rate[i] == '-')
+		i++;
 	while (i < len)
 	{
 		if (!std::isdigit(rate[i]))
