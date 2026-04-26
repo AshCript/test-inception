@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 11:23:48 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/21 18:31:23 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/26 16:29:51 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ static bool	isArgumentsValid(int argc, char *argv[])
 	
 	if (argc < 2)
 	{
-		std::cerr << "Usage : ./PmergeMe args" << std::atol("234a") << std::endl;
+		std::cerr << "Usage : ./PmergeMe args" << std::endl;
 		return (false);
 	}
 	while (++i < argc)
