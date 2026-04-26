@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/04 15:46:45 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/25 15:41:38 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/26 11:49:53 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,8 +99,6 @@ void	BitcoinExchange::initDatabase(std::string const &filename)
 				throw std::runtime_error("Error: Invalid header for the database file.");
 			continue;
 		}
-		
-
 		if (std::getline(ss, date_str, ',') and std::getline(ss, rate_str))
 		{
 			try
@@ -115,7 +113,7 @@ void	BitcoinExchange::initDatabase(std::string const &filename)
 			catch(const std::exception& e)
 			{
 				std::string	error_message;
-	
+
 				error_message = "Error: Invalid rate value: " + rate_str;
 				throw std::runtime_error(error_message);
 			}
@@ -156,7 +154,7 @@ void	BitcoinExchange::processInput(std::string const &filename)
 			header_loaded = true;
 			if (line != "date | value")
 				throw std::runtime_error("Error: Invalid header for the input file.");
-			continue;
+			continue ;
 		}
 		ss << line;
 		if (std::getline(ss, date_str, '|') and std::getline(ss, rate_str))
@@ -166,12 +164,12 @@ void	BitcoinExchange::processInput(std::string const &filename)
 			if (!isValidDate(date_str))
 			{
 				std::cerr << "Error: invalid date => " << date_str << std::endl;
-				continue;
+				continue ;
 			}
 			if (!isValidRate(rate_str))
 			{
 				std::cerr << "Error: invalid exchange rate => " << rate_str << std::endl;
-				continue;
+				continue ;
 			}
 			try
 			{
