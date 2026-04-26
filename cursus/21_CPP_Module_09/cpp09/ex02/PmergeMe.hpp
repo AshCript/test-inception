@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/12 12:16:24 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/26 22:55:00 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/26 23:15:32 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ class PmergeMe
 				if (*it_first < *it_second)
 					std::iter_swap(it_first, it_second);
 			}
-			this->sortPairs(container, container.begin(), --(--container.end()));
+			this->sortPairs(container, container.begin(), --container.end());
 			if (leftover_value)
 			{
 				typename T::iterator	it = std::lower_bound(container.begin(), container.end(), leftover_value);
@@ -65,12 +65,12 @@ class PmergeMe
 		template <typename T>
 		void	sortPairs(T &sequence, typename T::iterator left, typename T::iterator right)
 		{
-			size_t					distance(std::distance(left, right) / 2);
-			typename T::iterator	middle;
-			typename T::iterator	next_middle;
-			typename T::iterator		it;
+			typename T::iterator		middle;
+ 			typename T::iterator		next_middle;
+ 			typename T::iterator		it(sequence.begin());
+			size_t						pair_count(std::distance(left, right) / 2 + 1);
+			size_t						left_pairs(pair_count / 2);
 
-			it = sequence.begin();
 			while (it != sequence.end())
 			{
 				typename T::iterator	it_first = it++;
@@ -79,22 +79,15 @@ class PmergeMe
 				if (*it_first < *it_second)
 					std::iter_swap(it_first, it_second);
 			}
-			std::cout << "d = " << distance << std::endl;
-			if (distance % 2 == 1)
-				distance--;
-			if (distance < 1)
+
+			if (pair_count < 2)
 				return ;
 			middle = left;
-			std::advance(middle, distance);
-			if (middle == right)
-				return ;
-			std::cout << "xxxL M R : " << *left << " " << *middle << " " << *right << std::endl;
+			std::advance(middle, left_pairs * 2 - 1);
 			this->sortPairs<T>(sequence, left, middle);
 			next_middle = middle;
-			(next_middle++)++;
+			next_middle++;
 			this->sortPairs<T>(sequence, next_middle, right);
-			std::cout << "yyyL M R : " << *left << " " << *middle << " " << *right << std::endl;
-			this->printContainer(sequence);
 			this->mergePairs<T>(left, middle, right);
 
 			T						main_chain;
@@ -113,8 +106,6 @@ class PmergeMe
 
 			this->processJacobsthalInsertionOptimization<T>(main_chain, pend_chain);
 			sequence = main_chain;
-			std::cout << "AFTER JAC" << std::endl;
-			this->printContainer(main_chain);
 		}
 
 		template <typename T>
@@ -124,92 +115,55 @@ class PmergeMe
 			typename T::iterator right
 		)
 		{
-			typename T::iterator	it(left);
-			T						tmp_left;
-			T						tmp_right;
+			T					tmp;
+			typename T::iterator	it_left_begin(left);
+			typename T::iterator	it_left_end(middle);
+			typename T::iterator	it_right_begin(middle);
+			typename T::iterator	it_right_end(right);
 
-			std::cout << "L M R : " << *left << " " << *middle << " " << *right << std::endl;
-			while (it != middle)
-			{
-				tmp_left.push_back(*it);
-				it++;
-				tmp_left.push_back(*it);
-				it++;
-			}
-			tmp_left.push_back(*middle);
-			middle++;
-			tmp_left.push_back(*middle);
-			it++;
-			std::cout << "TMP LEFT " << std::endl;
-			this->printContainer(tmp_left);
-			right--;
-			while (it != right)
-			{
-				tmp_right.push_back(*it);
-				it++;
-				tmp_right.push_back(*it);
-				it++;
-			}
-			right++;
-			tmp_right.push_back(*right);
-			right++;
-			tmp_right.push_back(*right);
-			std::cout << "TMP RIGHT" << std::endl;
-			this->printContainer(tmp_right);
+			it_left_end++;
+			it_right_begin++;
+			it_right_end++;
 
-			typename T::iterator	it_tmp_left(tmp_left.begin());
-			typename T::iterator	it_tmp_right(tmp_right.begin());
-			typename T::iterator	it_left(left);
-			typename T::iterator x = it_left;
-
-			while (it_tmp_left != tmp_left.end() and it_tmp_right != tmp_right.end())
+			while (it_left_begin != it_left_end && it_right_begin != it_right_end)
 			{
-				if (*it_tmp_left <= *it_tmp_right)
+				if (*it_left_begin <= *it_right_begin)
 				{
-					*it_left = *it_tmp_left;
-					it_left++;
-					it_tmp_left++;
-					*it_left = *it_tmp_left;
-					it_tmp_left++;
-					
+					tmp.push_back(*it_left_begin);
+					++it_left_begin;
+					tmp.push_back(*it_left_begin);
+					++it_left_begin;
 				}
 				else
 				{
-					*it_left = *it_tmp_right;
-					it_left++;
-					it_tmp_right++;
-					*it_left = *it_tmp_right;
-					it_tmp_right++;
+					tmp.push_back(*it_right_begin);
+					++it_right_begin;
+					tmp.push_back(*it_right_begin);
+					++it_right_begin;
 				}
-				it_left++;
 			}
-			while (it_tmp_left != tmp_left.end())
+			while (it_left_begin != it_left_end)
 			{
-				*it_left = *it_tmp_left;
-				it_left++;
-				it_tmp_left++;
-				*it_left = *it_tmp_left;
-				it_left++;
-				it_tmp_left++;
+				tmp.push_back(*it_left_begin);
+				++it_left_begin;
+				tmp.push_back(*it_left_begin);
+				++it_left_begin;
 			}
-			while (it_tmp_right != tmp_right.end())
+			while (it_right_begin != it_right_end)
 			{
-				*it_left = *it_tmp_right;
-				it_left++;
-				it_tmp_right++;
-				*it_left = *it_tmp_right;
-				it_left++;
-				it_tmp_right++;
+				tmp.push_back(*it_right_begin);
+				++it_right_begin;
+				tmp.push_back(*it_right_begin);
+				++it_right_begin;
 			}
-			std::cout << "LEFT" << std::endl;
-			int i = 0;
-			while (i < 6)
+
+			typename T::iterator	it_dest(left);
+
+			for (typename T::iterator it_tmp = tmp.begin(); it_tmp != tmp.end(); ++it_tmp)
 			{
-				std::cout << *x << " ";
-				x++;
-				i++;
+				*it_dest = *it_tmp;
+				it_dest++;
 			}
-			std::cout << std::endl;
 		}
 
 		template <typename T>
