@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/04 15:46:45 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/26 13:18:46 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/26 13:22:47 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -295,7 +295,7 @@ bool	BitcoinExchange::isValidRate(std::string const &rate) const
 	len = rate.length();
 	i = 0;
 	count_dot = 0;
-	if (rate[i] == '+' || rate[i] == '-')
+	if (rate[i] == '+' or rate[i] == '-')
 		i++;
 	while (i < len)
 	{
