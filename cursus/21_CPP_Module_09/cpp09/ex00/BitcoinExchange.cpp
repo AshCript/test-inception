@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/04 15:46:45 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/26 13:22:47 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/26 16:31:13 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -123,19 +123,6 @@ void	BitcoinExchange::initDatabase(std::string const &filename)
 	}
 }
 
-std::string	BitcoinExchange::trim(std::string const &str) const
-{
-	std::string	s("");
-	size_t		i(0);
-	size_t		j(str.length() - 1);
-
-	while (isblank(str[i]))
-		i++;
-	while (isblank(str[j]))
-		j--;
-	return (str.substr(i, j - i + 1));
-}
-
 void	BitcoinExchange::processInput(std::string const &filename)
 {
 	std::ifstream	file(filename.c_str());
@@ -166,8 +153,26 @@ void	BitcoinExchange::processInput(std::string const &filename)
 		}
 		if (std::getline(ss, date_str, '|') and std::getline(ss, rate_str))
 		{
-			date_str = this->trim(date_str);
-			rate_str = this->trim(rate_str);
+			date_str = date_str.substr(0, date_str.length() - 1);
+			rate_str = rate_str.substr(1, rate_str.length());
+			if (
+				date_str.find(" ") != std::string::npos or
+				date_str.find("\r") != std::string::npos or
+				date_str.find("\t") != std::string::npos or
+				date_str.find("\f") != std::string::npos or
+				date_str.find("\v") != std::string::npos or
+				date_str.find("\n") != std::string::npos or
+				rate_str.find(" ") != std::string::npos or
+				rate_str.find("\r") != std::string::npos or
+				rate_str.find("\t") != std::string::npos or
+				rate_str.find("\f") != std::string::npos or
+				rate_str.find("\v") != std::string::npos or
+				rate_str.find("\n") != std::string::npos
+			)
+			{
+				std::cerr << "Error: bad input => " << line << std::endl;
+				continue ;
+			}
 			if (!isValidDate(date_str))
 			{
 				if (date_str.substr(0, 4) < "2009" or (date_str.substr(0, 4) == "2009" and date_str.substr(5, 2) == "01" and date_str.substr(8, 2) == "01"))
@@ -210,7 +215,7 @@ void	BitcoinExchange::processInput(std::string const &filename)
 					continue ;
 				}
 				result = d_rate_value * this->getExchangeRateDatabaseByDate(date_str);
-				std::cout << date_str << " => " << d_rate_value << " = ";
+				std::cout << date_str << " => " << rate_str << " = ";
 				if (result > (int)result)
 				{
 					if (round((result - (int)result) * 100) < 10 )
