@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/04 15:46:23 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/25 15:40:12 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/26 11:48:25 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,6 @@ class BitcoinExchange
 		~BitcoinExchange(void);
 
 		float	getExchangeRateDatabaseByDate(std::string const &date) const;
-
 		void	initDatabase(std::string const &filename);
 		void	processInput(std::string const &filename);
 };
