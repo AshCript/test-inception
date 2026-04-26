@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/12 14:10:23 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/19 16:02:28 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/26 20:44:00 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,16 +47,14 @@ void	PmergeMe::processMergeInsertVector(void)
 {
 	if (this->_vector.size() <= 1)
 		return ;
-	std::vector<std::pair<int, int> > pairs;
-	this->_vector = this->sortContainer(this->_vector, pairs);
+	this->sortContainer(this->_vector);
 }
 
 void	PmergeMe::processMergeInsertList(void)
 {
 	if (this->_list.size() <= 1)
 		return ;
-	std::list<std::pair<int, int> > pairs;
-	this->_list = this->sortContainer(this->_list, pairs);
+	this->sortContainer(this->_list);
 }
 
 void	PmergeMe::initContainers(char *argv[])
