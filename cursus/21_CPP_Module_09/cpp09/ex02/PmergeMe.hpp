@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/12 12:16:24 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/25 17:26:51 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/26 11:55:42 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,8 @@ class PmergeMe
 		std::vector<int>	_vector;
 		std::list<int>		_list;
 
-		void				processMergeInsertVector(void);
-		void				processMergeInsertList(void);
+		void	processMergeInsertVector(void);
+		void	processMergeInsertList(void);
 
 		template <typename T, typename P>
 		T	sortContainer(T &container, P &pairs)
@@ -152,7 +152,7 @@ class PmergeMe
 		template <typename T>
 		void	processJacobsthalInsertionOptimization(T &main_chain, T &pend_chain, int leftover_value)
 		{
-			T	jacobsthal_seq(this->generateJacobsthalSequence<T>(pend_chain.size()));
+			T					jacobsthal_seq(this->generateJacobsthalSequence<T>(pend_chain.size()));
 			size_t				last_insert_index(0);
 			size_t				current_jacobsthal_value;
 			size_t				current_position;
@@ -174,11 +174,12 @@ class PmergeMe
 				while (j > last_insert_index)
 				{
 					typename T::iterator	it = pend_chain.begin();
+					typename T::iterator	it2;
 
 					std::advance(it, j - 1);
 					int	val_to_insert(*it);
 
-					typename T::iterator	it2 = std::lower_bound(main_chain.begin(), main_chain.end(), val_to_insert);
+					it2 = std::lower_bound(main_chain.begin(), main_chain.end(), val_to_insert);
 
 					main_chain.insert(it2, val_to_insert);
 					j--;
@@ -207,11 +208,13 @@ class PmergeMe
 			{
 				typename T::iterator	it_1 = jacobsthal_seq.begin();
 				typename T::iterator	it_2 = jacobsthal_seq.begin();
+				int						jacobsthal_n_1;
+				int						jacobsthal_n_2;
 
 				std::advance(it_1, jacobsthal_seq.size() - 1);
 				std::advance(it_2, jacobsthal_seq.size() - 2);
-				int	jacobsthal_n_1 = *it_1;
-				int	jacobsthal_n_2 = *it_2;
+				jacobsthal_n_1 = *it_1;
+				jacobsthal_n_2 = *it_2;
 				jacobsthal_seq.push_back(jacobsthal_n_1 + 2 * jacobsthal_n_2);
 			}
 			return (jacobsthal_seq);
