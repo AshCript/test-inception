@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/12 12:16:24 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/26 11:55:42 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/04/27 21:44:03 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,6 @@ class PmergeMe
 			T						pend_chain;
 			typename P::iterator	pairs_it;
 
-			main_chain.push_back(pairs.begin()->second);
 			pairs_it = pairs.begin();
 			while (pairs_it != pairs.end())
 			{
@@ -68,7 +67,6 @@ class PmergeMe
 				pend_chain.push_back(pairs_it->second);
 				pairs_it++;
 			}
-			pend_chain.erase(pend_chain.begin());
 
 			this->processJacobsthalInsertionOptimization<T>(main_chain, pend_chain, leftover_value);
 			return (main_chain);
@@ -158,6 +156,7 @@ class PmergeMe
 			size_t				current_position;
 			size_t				i;
 			size_t				j;
+			T					main_chain_copy(main_chain);
 
 			i = 0;
 			while (i < jacobsthal_seq.size())
@@ -171,18 +170,28 @@ class PmergeMe
 				else
 					current_position = current_jacobsthal_value;
 				j = current_position;
+
+				typename T::iterator	it_main_chain_copy = main_chain_copy.begin();
+
+				std::advance(it_main_chain_copy, j - 1);
 				while (j > last_insert_index)
 				{
-					typename T::iterator	it = pend_chain.begin();
+					typename T::iterator	it_pend_insert = pend_chain.begin();
 					typename T::iterator	it2;
 
-					std::advance(it, j - 1);
-					int	val_to_insert(*it);
-
-					it2 = std::lower_bound(main_chain.begin(), main_chain.end(), val_to_insert);
-
-					main_chain.insert(it2, val_to_insert);
+					std::advance(it_pend_insert, j - 1);
+					it2 = std::lower_bound(
+						main_chain.begin(),
+						std::lower_bound(
+							main_chain.begin(),
+							main_chain.end(),
+							*it_main_chain_copy
+						),
+						*it_pend_insert
+					);
+					main_chain.insert(it2, *it_pend_insert);
 					j--;
+					it_main_chain_copy--;
 				}
 				last_insert_index = current_position;
 				i++;
