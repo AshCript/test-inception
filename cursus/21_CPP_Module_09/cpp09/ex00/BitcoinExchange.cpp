@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/04 15:46:45 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/26 16:44:23 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/05/01 13:50:07 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -173,10 +173,7 @@ void	BitcoinExchange::processInput(std::string const &filename)
 			}
 			if (!isValidDate(date_str))
 			{
-				if (date_str.substr(0, 4) < "2009" or (date_str.substr(0, 4) == "2009" and date_str.substr(5, 2) == "01" and date_str.substr(8, 2) == "01"))
-					std::cerr << "Error: date lower than the initial date allowed : " << date_str << std::endl;
-				else
-					std::cerr << "Error: invalid date => " << date_str << std::endl;
+				std::cerr << "Error: invalid date => " << date_str << std::endl;
 				continue ;
 			}
 			if (!isValidRate(rate_str) or rate_str == ".")
@@ -194,10 +191,14 @@ void	BitcoinExchange::processInput(std::string const &filename)
 				std::stringstream	ss_rate_value;
 				long double			d_rate_value;
 				float				result;
+				size_t				decimal;
+				size_t				floating_point_index;
 
 				ss_rate_value << rate_str;
 				ss_rate_value >> d_rate_value;
-				if (d_rate_value < 0)
+				ss_rate_value.clear();
+				
+				if (d_rate_value < 0 or rate_str[0] == '-')
 				{
 					std::cerr << "Error: not a positive number." << std::endl;
 					continue ;
@@ -205,12 +206,23 @@ void	BitcoinExchange::processInput(std::string const &filename)
 				else if (d_rate_value > std::numeric_limits<int>::max())
 				{
 					std::cerr << "Error: too large number." << std::endl;
-					continue ;
+					continue;
 				}
-				else if(d_rate_value > 1000)
+				else if (d_rate_value >= 1000)
 				{
-					std::cerr << "Error: invalid exchange rate => " << rate_str << std::endl;
-					continue ;
+					floating_point_index = rate_str.find('.');
+					if (floating_point_index != std::string::npos)
+					{
+						ss_rate_value << rate_str.substr(++floating_point_index, rate_str.length());
+						ss_rate_value >> decimal;
+						ss_rate_value.clear();
+						if (decimal > 0)
+						{
+							std::cerr << "Error: too large number." << std::endl;
+							continue ;
+						}
+							
+					}
 				}
 				result = d_rate_value * this->getExchangeRateDatabaseByDate(date_str);
 				std::cout << date_str << " => " << rate_str << " = ";
