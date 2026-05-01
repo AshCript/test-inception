@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/12 14:10:23 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/19 16:02:28 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/05/01 14:00:45 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,7 +93,7 @@ void	PmergeMe::process(void)
 	double	total_time_vector;
 	double	total_time_list;
 
-	std::cout << "Before :" << std::endl;
+	std::cout << "Before:\t";
 	this->printContainer(this->_vector);
 
 	start_time_vector = clock();
@@ -104,7 +104,7 @@ void	PmergeMe::process(void)
 	this->processMergeInsertList();
 	end_time_list = clock();
 
-	std::cout << "After :" << std::endl;
+	std::cout << "After:\t";
 	this->printContainer(this->_vector);
 
 	total_time_vector = static_cast<double>(end_time_vector - start_time_vector) / CLOCKS_PER_SEC * 1000000;
