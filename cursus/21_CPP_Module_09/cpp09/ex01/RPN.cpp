@@ -6,13 +6,14 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/06 21:08:38 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/25 17:17:58 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/05/01 22:35:51 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "RPN.hpp"
 #include <stdexcept>
 #include <iostream>
+#include <limits>
 
 RPN::RPN(void) :
 	_operands(),
@@ -121,8 +122,9 @@ void	RPN::addOperandIntoStack(std::string const &operand)
 
 void	RPN::compute(std::string const &op)
 {
-	int	operand_1;
-	int	operand_2;
+	long long	operand_1;
+	long long	operand_2;
+	long long	result;
 
 	if (this->_operands.size() < 2)
 		throw std::runtime_error("Error");
@@ -131,15 +133,18 @@ void	RPN::compute(std::string const &op)
 	operand_1 = this->_operands.top();
 	this->_operands.pop();
 	if (op == "+")
-		this->_operands.push(operand_1 + operand_2);
+		result = operand_1 + operand_2;
 	else if (op == "-")
-		this->_operands.push(operand_1 - operand_2);
+		result = operand_1 - operand_2;
 	else if (op == "*")
-		this->_operands.push(operand_1 * operand_2);
+		result = operand_1 * operand_2;
 	else if (op == "/")
 	{
 		if (operand_2 == 0)
 			throw std::runtime_error("Error");
-		this->_operands.push(operand_1 / operand_2);
+		result = operand_1 / operand_2;
 	}
+	if (result > std::numeric_limits<int>::max() or result < std::numeric_limits<int>::min())
+		throw std::runtime_error("Error");
+	this->_operands.push(result);
 }
