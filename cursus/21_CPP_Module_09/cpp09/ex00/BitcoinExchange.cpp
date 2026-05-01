@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/04 15:46:45 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/05/01 13:50:07 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/05/01 22:11:44 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -222,6 +222,11 @@ void	BitcoinExchange::processInput(std::string const &filename)
 							continue ;
 						}
 							
+					}
+					else if (d_rate_value > 1000)
+					{
+						std::cerr << "Error: too large number." << std::endl;
+						continue ;
 					}
 				}
 				result = d_rate_value * this->getExchangeRateDatabaseByDate(date_str);
