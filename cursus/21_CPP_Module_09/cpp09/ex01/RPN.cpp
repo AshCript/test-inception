@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/06 21:08:38 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/05/01 22:35:51 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/05/03 12:25:22 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -138,7 +138,7 @@ void	RPN::compute(std::string const &op)
 		result = operand_1 - operand_2;
 	else if (op == "*")
 		result = operand_1 * operand_2;
-	else if (op == "/")
+	else
 	{
 		if (operand_2 == 0)
 			throw std::runtime_error("Error");
