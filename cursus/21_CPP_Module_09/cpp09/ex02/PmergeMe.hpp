@@ -6,7 +6,7 @@
 /*   By: as-rakot <as-rakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/12 12:16:24 by as-rakot          #+#    #+#             */
-/*   Updated: 2026/04/27 21:44:03 by as-rakot         ###   ########.fr       */
+/*   Updated: 2026/05/03 12:00:18 by as-rakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,216 +18,32 @@
 #include <vector>
 #include <list>
 
+typedef std::vector<int>	vector;
+typedef std::list<int>		list;
+typedef std::pair<int, int>	pair;
+typedef std::vector<pair>	pair_vector;
+typedef std::list<pair>	pair_list;
+
 class PmergeMe
 {
 	private:
-		std::vector<int>	_vector;
-		std::list<int>		_list;
+		vector	_vector;
+		list	_list;
 
+		
 		void	processMergeInsertVector(void);
+		vector	sortContainerVector(vector &container, pair_vector &pairs);
+		void	sortPairsVector(pair_vector &pairs, pair_vector::iterator left, pair_vector::iterator right);
+		void	mergePairsVector(pair_vector::iterator left, pair_vector::iterator middle, pair_vector::iterator right);
+		void	insertPendVector(vector &main_chain, vector &pend_chain, int leftover_value);
+		vector	generateJacobsthalVectorSequence(int n);
+
 		void	processMergeInsertList(void);
-
-		template <typename T, typename P>
-		T	sortContainer(T &container, P &pairs)
-		{
-			bool						has_leftover(false);
-			int							leftover_value(0);
-			typename T::iterator		it;
-
-			if (container.size() <= 1)
-				return (container);
-			if (container.size() % 2 != 0)
-				has_leftover = true;
-			if (has_leftover)
-			{
-				leftover_value = container.back();
-				container.pop_back();
-			}
-			it = container.begin();
-			while (it != container.end())
-			{
-				int	first(*(it++));
-				int	second(*(it++));
-			
-				if (first < second)
-					pairs.push_back(std::make_pair(second, first));
-				else
-					pairs.push_back(std::make_pair(first, second));
-			}
-			this->sortPairs(pairs, pairs.begin(), --pairs.end());
-
-			T						main_chain;
-			T						pend_chain;
-			typename P::iterator	pairs_it;
-
-			pairs_it = pairs.begin();
-			while (pairs_it != pairs.end())
-			{
-				main_chain.push_back(pairs_it->first);
-				pend_chain.push_back(pairs_it->second);
-				pairs_it++;
-			}
-
-			this->processJacobsthalInsertionOptimization<T>(main_chain, pend_chain, leftover_value);
-			return (main_chain);
-		}
-
-		template <typename T>
-		void	sortPairs(T &pairs, typename T::iterator left, typename T::iterator right)
-		{
-			size_t					distance(std::distance(left, right));
-			typename T::iterator	middle;
-			typename T::iterator	next_middle;
-
-			if (distance < 1)
-				return ;
-			middle = left;
-			std::advance(middle, distance / 2);
-			this->sortPairs<T>(pairs, left, middle);
-			next_middle = middle;
-			next_middle++;
-			this->sortPairs<T>(pairs, next_middle, right);
-			this->mergePairs<T>(left, middle, right);
-		}
-
-		template <typename T>
-		void	mergePairs(
-			typename T::iterator left,
-			typename T::iterator middle,
-			typename T::iterator right
-		)
-		{
-			typename T::iterator	it(left);
-			T						tmp_left;
-			T						tmp_right;
-
-			while (it != middle)
-			{
-				tmp_left.push_back(*it);
-				it++;
-			}
-			tmp_left.push_back(*middle);
-			it++;
-			while (it != right)
-			{
-				tmp_right.push_back(*it);
-				it++;
-			}
-			tmp_right.push_back(*right);
-
-			typename T::iterator	it_tmp_left(tmp_left.begin());
-			typename T::iterator	it_tmp_right(tmp_right.begin());
-			typename T::iterator	it_left(left);
-
-			while (it_tmp_left != tmp_left.end() and it_tmp_right != tmp_right.end())
-			{
-				if (it_tmp_left->first <= it_tmp_right->first)
-				{
-					*it_left = *it_tmp_left;
-					it_tmp_left++;
-				}
-				else
-				{
-					*it_left = *it_tmp_right;
-					it_tmp_right++;
-				}
-				it_left++;
-			}
-			while (it_tmp_left != tmp_left.end())
-			{
-				*it_left = *it_tmp_left;
-				it_left++;
-				it_tmp_left++;
-			}
-			while (it_tmp_right != tmp_right.end())
-			{
-				*it_left = *it_tmp_right;
-				it_left++;
-				it_tmp_right++;
-			}
-		}
-
-		template <typename T>
-		void	processJacobsthalInsertionOptimization(T &main_chain, T &pend_chain, int leftover_value)
-		{
-			T					jacobsthal_seq(this->generateJacobsthalSequence<T>(pend_chain.size()));
-			size_t				last_insert_index(0);
-			size_t				current_jacobsthal_value;
-			size_t				current_position;
-			size_t				i;
-			size_t				j;
-			T					main_chain_copy(main_chain);
-
-			i = 0;
-			while (i < jacobsthal_seq.size())
-			{
-				typename T::iterator it = jacobsthal_seq.begin();
-
-				std::advance(it, i);
-				current_jacobsthal_value = *it;
-				if (current_jacobsthal_value > pend_chain.size())
-					current_position = pend_chain.size();
-				else
-					current_position = current_jacobsthal_value;
-				j = current_position;
-
-				typename T::iterator	it_main_chain_copy = main_chain_copy.begin();
-
-				std::advance(it_main_chain_copy, j - 1);
-				while (j > last_insert_index)
-				{
-					typename T::iterator	it_pend_insert = pend_chain.begin();
-					typename T::iterator	it2;
-
-					std::advance(it_pend_insert, j - 1);
-					it2 = std::lower_bound(
-						main_chain.begin(),
-						std::lower_bound(
-							main_chain.begin(),
-							main_chain.end(),
-							*it_main_chain_copy
-						),
-						*it_pend_insert
-					);
-					main_chain.insert(it2, *it_pend_insert);
-					j--;
-					it_main_chain_copy--;
-				}
-				last_insert_index = current_position;
-				i++;
-			}
-			if (leftover_value)
-			{
-				typename T::iterator	it = std::lower_bound(main_chain.begin(), main_chain.end(), leftover_value);
-
-				main_chain.insert(it, leftover_value);
-			}
-		}
-
-		template <typename T>
-		T	generateJacobsthalSequence(int n)
-		{
-			T	jacobsthal_seq;
-
-			if (n <= 0)
-				return (jacobsthal_seq);
-			jacobsthal_seq.push_back(1);
-			jacobsthal_seq.push_back(3);
-			while (jacobsthal_seq.back() < n)
-			{
-				typename T::iterator	it_1 = jacobsthal_seq.begin();
-				typename T::iterator	it_2 = jacobsthal_seq.begin();
-				int						jacobsthal_n_1;
-				int						jacobsthal_n_2;
-
-				std::advance(it_1, jacobsthal_seq.size() - 1);
-				std::advance(it_2, jacobsthal_seq.size() - 2);
-				jacobsthal_n_1 = *it_1;
-				jacobsthal_n_2 = *it_2;
-				jacobsthal_seq.push_back(jacobsthal_n_1 + 2 * jacobsthal_n_2);
-			}
-			return (jacobsthal_seq);
-		}	
+		list	sortContainerList(list &container, pair_list &pairs);
+		void	sortPairsList(pair_list &pairs, pair_list::iterator left, pair_list::iterator right);
+		void	mergePairsList(pair_list::iterator left, pair_list::iterator middle, pair_list::iterator right);
+		void	insertPendList(list &main_chain, list &pend_chain, int leftover_value);
+		list	generateJacobsthalListSequence(int n);
 
 	public:
 		PmergeMe(void);
