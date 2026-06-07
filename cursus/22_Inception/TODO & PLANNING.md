@@ -15,7 +15,7 @@
   - [X] Créer l'architecture stricte des dossiers : `srcs/requirements/{nginx,mariadb,wordpress}`, `secrets/`.
   - [X] **Sécurité immédiate :** Écrire le `.gitignore` pour exclure `srcs/.env` et `secrets/`.
 - [ ] **Jour 2 : Certificats SSL et Dockerfile NGINX**
-  - [ ] Écrire un script ou utiliser des commandes OpenSSL pour générer des certificats auto-signés (clé privée et certificat).
+  - [X] Écrire un script ou utiliser des commandes OpenSSL pour générer des certificats auto-signés (clé privée et certificat).
   - [ ] Commencer l'écriture du `Dockerfile` pour NGINX.
 - [ ] **Jour 3 : Configuration TLS et premier serveur NGINX**
   - [ ] Rédiger le fichier de configuration NGINX (`nginx.conf`) : Écoute exclusive sur le port 443, protocoles TLSv1.2 ou TLSv1.3 uniquement.
