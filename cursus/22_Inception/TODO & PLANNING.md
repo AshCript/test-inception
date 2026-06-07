@@ -8,12 +8,12 @@
 **Objectif de la phase :** Obtenir une machine virtuelle fonctionnelle avec un premier conteneur NGINX sécurisé répondant exclusivement sur le port 443 en TLS.
 
 ### 📅 Calendrier Quotidien
-- [ ] **Jour 1 : Préparation de l'environnement et de l'arborescence**
+- [X] **Jour 1 : Préparation de l'environnement et de l'arborescence**
   - [X] Installer et configurer une machine virtuelle Debian (avant-dernière version stable).
   - [X] Installer le moteur Docker et le plugin Docker Compose moderne.
   - [X] Configurer le fichier `/etc/hosts` de la VM : `127.0.0.1  login.42.fr`.
-  - [ ] Créer l'architecture stricte des dossiers : `srcs/requirements/{nginx,mariadb,wordpress}`, `secrets/`.
-  - [ ] **Sécurité immédiate :** Écrire le `.gitignore` pour exclure `srcs/.env` et `secrets/`.
+  - [X] Créer l'architecture stricte des dossiers : `srcs/requirements/{nginx,mariadb,wordpress}`, `secrets/`.
+  - [X] **Sécurité immédiate :** Écrire le `.gitignore` pour exclure `srcs/.env` et `secrets/`.
 - [ ] **Jour 2 : Certificats SSL et Dockerfile NGINX**
   - [ ] Écrire un script ou utiliser des commandes OpenSSL pour générer des certificats auto-signés (clé privée et certificat).
   - [ ] Commencer l'écriture du `Dockerfile` pour NGINX.
