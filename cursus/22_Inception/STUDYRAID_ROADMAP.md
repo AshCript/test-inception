@@ -13,12 +13,20 @@
 - ✅ Générer des certificats SSL auto-signés ave OpenSSL.
 - ✅ Rédiger le Dockerfile pour le conteneur NGINX.
 - ✅ Configurer NGINX pour l'écoute sur le port 443 (TLS).
-- ❌ Forcer l'utilisation des protocoles TLSv1.2/v1.3.
-- ❌ Configurer NGINX pour qu'il s'exécute au premier plan.
+- ✅ Forcer l'utilisation des protocoles TLSv1.2/v1.3.
+- ✅ Configurer NGINX pour qu'il s'exécute au premier plan.
 
 ### 3. Déploiement et Validation Initiale. [3 chapitres]
 
+- ❌ Créer un docker-compose.yml minimal pour NGINX.
+- ❌ Lancer et tester le conteneur NGINX.
+- ❌ Vérifier la configuration du serveur et la redirection.
+
 ### 4. Création du Conteneur MariaDB.
+
+- ❌
+- ❌
+- ❌
 
 ### 5. Sécurisation et Initialisation de la Base de Données.
 
