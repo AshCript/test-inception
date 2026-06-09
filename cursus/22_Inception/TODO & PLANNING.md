@@ -21,7 +21,7 @@
   - [X] Rédiger le fichier de configuration NGINX (`nginx.conf`) : Écoute exclusive sur le port 443, protocoles TLSv1.2 ou TLSv1.3 uniquement.
   - [X] Configurer NGINX pour tourner au premier plan (`nginx -g "daemon off;"`).
 - [ ] **Jour 4 : Premier test de déploiement (Docker Compose minimal)**
-  - [ ] Créer un `docker-compose.yml` temporaire ne contenant que le service NGINX.
+  - [X] Créer un `docker-compose.yml` temporaire ne contenant que le service NGINX.
   - [ ] Lancer le conteneur et tester l'accès depuis le navigateur de la VM sur `https://login.42.fr`.
 
 ### 🔍 Checklist de Validation Phase 1
