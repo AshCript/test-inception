@@ -17,8 +17,8 @@
 - [X] **Jour 2 : Certificats SSL et Dockerfile NGINX**
   - [X] Écrire un script ou utiliser des commandes OpenSSL pour générer des certificats auto-signés (clé privée et certificat).
   - [X] Commencer l'écriture du `Dockerfile` pour NGINX.
-- [ ] **Jour 3 : Configuration TLS et premier serveur NGINX**
-  - [ ] Rédiger le fichier de configuration NGINX (`nginx.conf`) : Écoute exclusive sur le port 443, protocoles TLSv1.2 ou TLSv1.3 uniquement.
+- [X] **Jour 3 : Configuration TLS et premier serveur NGINX**
+  - [X] Rédiger le fichier de configuration NGINX (`nginx.conf`) : Écoute exclusive sur le port 443, protocoles TLSv1.2 ou TLSv1.3 uniquement.
   - [ ] Configurer NGINX pour tourner au premier plan (`nginx -g "daemon off;"`).
 - [ ] **Jour 4 : Premier test de déploiement (Docker Compose minimal)**
   - [ ] Créer un `docker-compose.yml` temporaire ne contenant que le service NGINX.
