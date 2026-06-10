@@ -26,7 +26,7 @@
 
 - ✅ Rédiger le Dockerfile pour le conteneur MariaDB. 
 - ✅ Modifier la configuration de MariaDB (bind-address).
-- ❌ S'assurer que MariaDB n'expose aucun port sur l'hôte.
+- ✅ S'assurer que MariaDB n'expose aucun port sur l'hôte.
 
 ### 5. Sécurisation et Initialisation de la Base de Données. [4 chapitres]
 
