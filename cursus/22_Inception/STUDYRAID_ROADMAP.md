@@ -22,28 +22,79 @@
 - ✅ Lancer et tester le conteneur NGINX.
 - ✅ Vérifier la configuration du serveur et la redirection.
 
-### 4. Création du Conteneur MariaDB.
+### 4. Création du Conteneur MariaDB. [3 chapitres]
 
-- ❌ 
+- ✅ Rédiger le Dockerfile pour le conteneur MariaDB. 
+- ❌ Modifier la configuration de MariaDB (bind-address).
+- ❌ S'assurer que MariaDB n'expose aucun port sur l'hôte.
+
+### 5. Sécurisation et Initialisation de la Base de Données. [4 chapitres]
+
+- ❌ Créer et gérer les secrets (mots de passe).
+- ❌ Développer un script d'initialisation pour la base de données.
+- ❌ Automatiser la création de la base et des utilisateurs.
+- ❌ Configurer l'accès restreint pour l'utilisateur WordPress.
+
+### 6. Intégration et Tests de MariaDB. [4 chapitres]
+
+- ❌
+- ❌
 - ❌
 - ❌
 
-### 5. Sécurisation et Initialisation de la Base de Données.
+### 7. Configuration de WordPress et PHP-FPM. [3 chapitres]
 
-### 6. Intégration et Tests de MariaDB.
+- ❌
+- ❌
+- ❌
 
-### 7. Configuration de WordPress et PHP-FPM.
+### 8. Automatisation de l'installation de Wordpress. [5 chapitres]
 
-### 8. Automatisation de l'installation de Wordpress.
+- ❌
+- ❌
+- ❌
+- ❌
+- ❌
 
-### 9. Connexion de la Stack et Déploiement Final.
+### 9. Connexion de la Stack et Déploiement Final. [4 chapitres]
 
-### 10. Gestion de la Persistance des Données.
+- ❌
+- ❌
+- ❌
+- ❌
 
-### 11. Automatisation avec Makefile.
+### 10. Gestion de la Persistance des Données. [4 chapitres]
 
-### 12. Tests de Résilience de l'Infrastructure.
+- ❌
+- ❌
+- ❌
+- ❌
 
-### 13. Rédaction de la Documentation du Projet.
+### 11. Automatisation avec Makefile. [6 chapitres]
 
-### 14. Vérification Finale et Sécurité du Dépôt.
+- ❌
+- ❌
+- ❌
+- ❌
+- ❌
+- ❌
+
+### 12. Tests de Résilience de l'Infrastructure. [3 chapitres]
+
+- ❌
+- ❌
+- ❌
+
+### 13. Rédaction de la Documentation du Projet. [5 chapitres]
+
+- ❌
+- ❌
+- ❌
+- ❌
+- ❌
+
+### 14. Vérification Finale et Sécurité du Dépôt. [3 chapitres]
+
+- ❌
+- ❌
+- ❌
