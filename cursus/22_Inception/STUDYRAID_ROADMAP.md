@@ -19,7 +19,7 @@
 ### 3. Déploiement et Validation Initiale. [3 chapitres]
 
 - ✅ Créer un docker-compose.yml minimal pour NGINX.
-- ❌ Lancer et tester le conteneur NGINX.
+- ✅ Lancer et tester le conteneur NGINX.
 - ❌ Vérifier la configuration du serveur et la redirection.
 
 ### 4. Création du Conteneur MariaDB.
