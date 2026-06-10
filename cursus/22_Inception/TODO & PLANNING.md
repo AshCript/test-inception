@@ -40,7 +40,7 @@
 ### 📅 Calendrier Quotidien
 - [X] **Jour 5 : Dockerfile de MariaDB**
   - [X] Écrire le `Dockerfile` pour MariaDB (basé sur l'image Debian/Alpine propre choisie).
-  - [ ] Modifier la configuration globale de MariaDB (`my.cnf` ou `50-server.cnf`) pour changer le `bind-address` à `0.0.0.0`.
+  - [X] Modifier la configuration globale de MariaDB (`my.cnf` ou `50-server.cnf`) pour changer le `bind-address` à `0.0.0.0`.
 - [ ] **Jour 6 : Création des secrets et variables locaux**
   - [ ] Remplir le fichier `srcs/.env` et créer les fichiers de mots de passe dans `secrets/` (`db_password.txt`, `db_root_password.txt`).
   - [ ] Écrire l'ébauche du script d'initialisation de la base de données (`tools/entrypoint.sh`).
