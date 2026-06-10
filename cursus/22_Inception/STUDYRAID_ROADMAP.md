@@ -20,11 +20,11 @@
 
 - ✅ Créer un docker-compose.yml minimal pour NGINX.
 - ✅ Lancer et tester le conteneur NGINX.
-- ❌ Vérifier la configuration du serveur et la redirection.
+- ✅ Vérifier la configuration du serveur et la redirection.
 
 ### 4. Création du Conteneur MariaDB.
 
-- ❌
+- ❌ 
 - ❌
 - ❌
 
