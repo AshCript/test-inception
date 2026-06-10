@@ -25,12 +25,12 @@
   - [X] Lancer le conteneur et tester l'accès depuis le navigateur de la VM sur `https://login.42.fr`.
 
 ### 🔍 Checklist de Validation Phase 1
-- [ ] La VM tourne sur une version stable/pénultième propre (Debian/Alpine).
-- [ ] Le fichier `/etc/hosts` redirige correctement `votre_login.42.fr` vers `127.0.0.1`.
-- [ ] Le `Dockerfile` de NGINX est écrit à la main et n'utilise pas le tag `:latest`.
-- [ ] Le serveur NGINX n'écoute **que** sur le port 443.
-- [ ] Les protocoles de sécurité sont limités à **TLSv1.2** ou **TLSv1.3**.
-- [ ] NGINX tourne de manière native au premier plan (sans astuce de type `tail -f` ou boucle infinie).
+- [X] La VM tourne sur une version stable/pénultième propre (Debian/Alpine).
+- [X] Le fichier `/etc/hosts` redirige correctement `votre_login.42.fr` vers `127.0.0.1`.
+- [X] Le `Dockerfile` de NGINX est écrit à la main et n'utilise pas le tag `:latest`.
+- [X] Le serveur NGINX n'écoute **que** sur le port 443.
+- [X] Les protocoles de sécurité sont limités à **TLSv1.2** ou **TLSv1.3**.
+- [X] NGINX tourne de manière native au premier plan (sans astuce de type `tail -f` ou boucle infinie).
 
 ---
 
