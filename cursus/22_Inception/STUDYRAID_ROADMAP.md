@@ -31,8 +31,8 @@
 ### 5. Sécurisation et Initialisation de la Base de Données. [4 chapitres]
 
 - ✅ Créer et gérer les secrets (mots de passe).
-- ❌ Développer un script d'initialisation pour la base de données.
-- ❌ Automatiser la création de la base et des utilisateurs.
+- ✅ Développer un script d'initialisation pour la base de données.
+- ✅ Automatiser la création de la base et des utilisateurs.
 - ❌ Configurer l'accès restreint pour l'utilisateur WordPress.
 
 ### 6. Intégration et Tests de MariaDB. [4 chapitres]
