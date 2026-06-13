@@ -37,47 +37,47 @@
 
 ### 6. Intégration et Tests de MariaDB. [4 chapitres]
 
-- ❌
-- ❌
-- ❌
-- ❌
+- ❌ Configurer MariaDB pour son exécution au premier plan.
+- ❌ Intégrer le service MariaDB dans docker-compose.yml.
+- ❌ Définir un réseau Docker interne personnalisé.
+- ❌ Tester le bon démarrage et l'isolement du conteneur.
 
 ### 7. Configuration de WordPress et PHP-FPM. [3 chapitres]
 
-- ❌
-- ❌
-- ❌
+- ❌ Rédiger le Dockerfile pour le conteneur WordPress.
+- ❌ Configurer PHP-FPM pour écouter sur le port 9000.
+- ❌ Intégrer l'outil en ligne de commande WP-CLI.
 
 ### 8. Automatisation de l'installation de Wordpress. [5 chapitres]
 
-- ❌
-- ❌
-- ❌
-- ❌
-- ❌
+- ❌ Développer un script d'initialisation pour WordPress.
+- ❌ Automatiser le téléchargement du coeur de WordPress.
+- ❌ Utiliser WP-CLI pour la configuration (wp config create).
+- ❌ Utiliser WP-CLI pour l'installation (wp core install).
+- ❌ Créer automatiquement les deux utilisateurs requis.
 
 ### 9. Connexion de la Stack et Déploiement Final. [4 chapitres]
 
-- ❌
-- ❌
-- ❌
-- ❌
+- ❌ Lier NGINX à PHP-FPM via FastCGI.
+- ❌ Mettre à jour docker-compose.yml avec le service WordPress.
+- ❌ Lancer le stack complète pour un premier test.
+- ❌ Valider l'accès au site et au panneau d'administration.
 
 ### 10. Gestion de la Persistance des Données. [4 chapitres]
 
-- ❌
-- ❌
-- ❌
-- ❌
+- ❌ Déclarer les volumes Docker nommés pour les données.
+- ❌ Configurer le chemin de stockage des volumes sur l'hôte.
+- ❌ Associer le volume MariaDB à sa base de données.
+- ❌ Associer le volume WordPress aux fichiers du site.
 
 ### 11. Automatisation avec Makefile. [6 chapitres]
 
-- ❌
-- ❌
-- ❌
-- ❌
-- ❌
-- ❌
+- ❌ Créer un Makefile à la racine du projet.
+- ❌ Implémenter la règle 'all' pour construire et lancer.
+- ❌ Implémenter la règle 'down' pour arrêter.
+- ❌ Implémenter la règle 'clean' pour nettoyer les conteneurs.
+- ❌ Implémenter la règle 'fclean' pour un nettoyage complet.
+- ❌ Implémenter la règle 're' pour reconstruire et relancer.
 
 ### 12. Tests de Résilience de l'Infrastructure. [3 chapitres]
 
