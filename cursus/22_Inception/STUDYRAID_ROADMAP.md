@@ -37,9 +37,9 @@
 
 ### 6. Intégration et Tests de MariaDB. [4 chapitres]
 
-- ❌ Configurer MariaDB pour son exécution au premier plan.
-- ❌ Intégrer le service MariaDB dans docker-compose.yml.
-- ❌ Définir un réseau Docker interne personnalisé.
+- ✅ Configurer MariaDB pour son exécution au premier plan.
+- ✅ Intégrer le service MariaDB dans docker-compose.yml.
+- ✅ Définir un réseau Docker interne personnalisé.
 - ❌ Tester le bon démarrage et l'isolement du conteneur.
 
 ### 7. Configuration de WordPress et PHP-FPM. [3 chapitres]
