@@ -44,17 +44,17 @@
 
 ### 7. Configuration de WordPress et PHP-FPM. [3 chapitres]
 
-- ❌ Rédiger le Dockerfile pour le conteneur WordPress.
-- ❌ Configurer PHP-FPM pour écouter sur le port 9000.
-- ❌ Intégrer l'outil en ligne de commande WP-CLI.
+- ✅ Rédiger le Dockerfile pour le conteneur WordPress.
+- ✅ Configurer PHP-FPM pour écouter sur le port 9000.
+- ✅ Intégrer l'outil en ligne de commande WP-CLI.
 
 ### 8. Automatisation de l'installation de Wordpress. [5 chapitres]
 
-- ❌ Développer un script d'initialisation pour WordPress.
-- ❌ Automatiser le téléchargement du coeur de WordPress.
-- ❌ Utiliser WP-CLI pour la configuration (wp config create).
-- ❌ Utiliser WP-CLI pour l'installation (wp core install).
-- ❌ Créer automatiquement les deux utilisateurs requis.
+- ✅ Développer un script d'initialisation pour WordPress.
+- ✅ Automatiser le téléchargement du coeur de WordPress.
+- ✅ Utiliser WP-CLI pour la configuration (wp config create).
+- ✅ Utiliser WP-CLI pour l'installation (wp core install).
+- ✅ Créer automatiquement les deux utilisateurs requis.
 
 ### 9. Connexion de la Stack et Déploiement Final. [4 chapitres]
 
