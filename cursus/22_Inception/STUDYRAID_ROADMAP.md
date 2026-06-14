@@ -58,17 +58,17 @@
 
 ### 9. Connexion de la Stack et Déploiement Final. [4 chapitres]
 
-- ❌ Lier NGINX à PHP-FPM via FastCGI.
-- ❌ Mettre à jour docker-compose.yml avec le service WordPress.
-- ❌ Lancer le stack complète pour un premier test.
-- ❌ Valider l'accès au site et au panneau d'administration.
+- ✅ Lier NGINX à PHP-FPM via FastCGI.
+- ✅ Mettre à jour docker-compose.yml avec le service WordPress.
+- ✅ Lancer le stack complète pour un premier test.
+- ✅ Valider l'accès au site et au panneau d'administration.
 
 ### 10. Gestion de la Persistance des Données. [4 chapitres]
 
-- ❌ Déclarer les volumes Docker nommés pour les données.
-- ❌ Configurer le chemin de stockage des volumes sur l'hôte.
-- ❌ Associer le volume MariaDB à sa base de données.
-- ❌ Associer le volume WordPress aux fichiers du site.
+- ✅ Déclarer les volumes Docker nommés pour les données.
+- ✅ Configurer le chemin de stockage des volumes sur l'hôte.
+- ✅ Associer le volume MariaDB à sa base de données.
+- ✅ Associer le volume WordPress aux fichiers du site.
 
 ### 11. Automatisation avec Makefile. [6 chapitres]
 
